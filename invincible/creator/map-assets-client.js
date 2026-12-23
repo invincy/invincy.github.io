@@ -1,10 +1,11 @@
+import {publicAssetUrl} from './asset-libraries/public-url.mjs';
 export async function mapAssetCall(name,data){
  const [{getFunctions,httpsCallable},{firebaseApp,authReady}]=await Promise.all([import('https://www.gstatic.com/firebasejs/10.14.1/firebase-functions.js'),import('../shared/firebase-client.js')]);await authReady;
  return (await httpsCallable(getFunctions(firebaseApp,'asia-south1'),name)(data)).data;
 }
 export async function resolveMapAsset(asset){
  if(asset.cloudAssetId){const [{createMediaClient},{auth,authReady}]=await Promise.all([import('./media-library.js?v=2026112201'),import('../shared/firebase-client.js')]);await authReady;if(!auth.currentUser)throw Error('Sign in to retrieve cloud artwork.');return createMediaClient(auth.currentUser.uid).read(asset.cloudAssetId);}
- if(asset.url)return asset.url;
+ if(asset.url)return publicAssetUrl(asset.url);
  const assetId=asset.storagePath.split('/').at(-1),result=await mapAssetCall('creatorMapAssetUrl',{projectId:asset.storageProjectId,assetId});return result.url;
 }
 export async function uploadMapAsset(projectId,file,assetId,credit='',name=file.name){

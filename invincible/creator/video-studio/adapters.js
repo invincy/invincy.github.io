@@ -1,3 +1,4 @@
+import {publicAssetUrl} from '../asset-libraries/public-url.mjs';
 import {MAX_MODEL_BYTES} from './three-scene.js';
 import {drawCanvasBackground,drawCanvasLayer} from './canvas.js?v=2026111813';
 import {ensureDocumentaryFonts} from '../map-fonts.js';
@@ -26,7 +27,7 @@ export async function createStudioRenderer(canvas,manifest,timeline,brand,{getFi
   const required=new Set([brand.logoAssetId,...timeline.scenes.flatMap(scene=>[...scene.overlays.filter(layer=>layer.type==='image').map(layer=>layer.assetId),...(scene.engineData.backgroundAssetId?[scene.engineData.backgroundAssetId]:[]),...(['image','video'].includes(scene.engineType)?[scene.engineData.assetId]:[]),...(scene.engineData.formations||[]).map(f=>f.assetId)])]);
   const videoIds=new Set(timeline.scenes.filter(s=>s.engineType==='video').map(s=>s.engineData.assetId));
   for(const asset of manifest.assets.filter(asset=>required.has(asset.id))){
-   signal?.throwIfAborted();let url=asset.url;
+   signal?.throwIfAborted();let url=publicAssetUrl(asset.url);
    try{
    if(asset.fileId){const file=await getFile(asset.fileId);if(!file)throw Error(`Upload missing image again: ${asset.name}`);url=URL.createObjectURL(file);ownedUrls.push(url);}
    if(asset.libraryId){const ref=mapAssets.find(a=>a.id===asset.libraryId);if(!ref)throw Error('Missing image in existing map library: '+asset.libraryId);url=await resolveMapAsset(ref);}

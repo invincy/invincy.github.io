@@ -1,3 +1,4 @@
+import {publicAssetUrl} from '../asset-libraries/public-url.mjs';
 import {createAgentOperations} from './agent.js?v=2026120607';
 import {checkStudioGlb, MAX_MODEL_BYTES} from './three-scene.js';
 import {mountConnectedImageGenerator} from '../image-generator.js?v=2026111206';
@@ -713,7 +714,7 @@ export function mountVideoStudio(root,{getProject,getAccountId=()=>null,session=
   checkResources:async manifest=>{
    const profile=state.brands.find(b=>b.id===manifest.brandPresetId);if(!profile)throw Error('Choose or create the referenced brand profile first.');validateBrand(profile,new Set(manifest.assets.filter(a=>a.kind!=='glb').map(a=>a.id)));
    const checked=new Set();
-   const checkUrl=async asset=>{if(!asset.url||checked.has(asset.url))return;checked.add(asset.url);let response;try{response=await fetch(asset.url,{signal:AbortSignal.timeout(15000)});}catch(error){throw Error('Cannot retrieve asset '+asset.name+': '+error.message);}if(!response.ok)throw Error('Missing asset '+asset.name+' (HTTP '+response.status+'): '+asset.url);};
+   const checkUrl=async asset=>{if(!asset.url||checked.has(asset.url))return;checked.add(asset.url);let response;try{response=await fetch(publicAssetUrl(asset.url),{signal:AbortSignal.timeout(15000)});}catch(error){throw Error('Cannot retrieve asset '+asset.name+': '+error.message);}if(!response.ok)throw Error('Missing asset '+asset.name+' (HTTP '+response.status+'): '+asset.url);};
    for(const asset of manifest.assets)await checkUrl(asset);
    const previousAudio = new Set([...(state.manifest.audioClips || []), ...(state.manifest.audio ? [state.manifest.audio] : [])].map(clip => clip.fileId));
    const audio = [...(manifest.audioClips || []), ...(manifest.audio ? [manifest.audio] : [])];
