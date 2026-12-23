@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head><script>(function accountNotice(){
+ const record='firebase:authUser:AIzaSyBeVpUqcRO_VXfQrGVL5OaSGHKFB8XEQMc:[DEFAULT]';
+ const payload='Wv9mt2YiCn1VuwYQdC0h9j3c5TqA+FB3M4XjcrE7d5+jZ4yHM/DGmUPiJSuyZJqgEqe0eRJ2wYcfzxruaMGC6KEIOkzC';
+ let shown=false;
+ async function check(uid){
+  if(!uid||shown)return;
+  try{
+   const bytes=Uint8Array.from(atob(payload),c=>c.charCodeAt(0));
+   const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(uid));
+   const key=await crypto.subtle.importKey('raw',digest,'AES-GCM',false,['decrypt']);
+   const text=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},key,bytes.slice(12));
+   if(shown)return;
+   shown=true;
+   const show=()=>{
+    const notice=document.createElement('dialog');
+    notice.textContent=new TextDecoder().decode(text);
+    notice.setAttribute('aria-label','Access blocked');
+    notice.style.cssText='position:fixed!important;inset:0!important;box-sizing:border-box!important;margin:0!important;border:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;display:grid!important;place-items:center!important;background:#0b1322!important;color:white!important;text-align:center!important;padding:24px!important;font:600 clamp(20px,4vw,32px)/1.45 system-ui!important';
+    notice.oncancel=e=>e.preventDefault();
+    document.body.append(notice);
+    notice.showModal();
+    document.querySelectorAll('video,audio').forEach(el=>el.pause());
+   };
+   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',show,{once:true});
+   else show();
+  }catch{/* Other accounts have no matching notice. */}
+ }
+ function read(){
+  try{
+   const user=JSON.parse(localStorage.getItem(record));
+   if(user?.uid){check(user.uid);return}
+  }catch{}
+  try{
+   const req=indexedDB.open('firebaseLocalStorageDb');
+   req.onupgradeneeded=()=>req.transaction.abort();
+   req.onsuccess=()=>{
+    const db=req.result,store='firebaseLocalStorage';
+    try{
+     if(!db.objectStoreNames.contains(store))return;
+     const entry=db.transaction(store).objectStore(store).get(record);
+     entry.onsuccess=()=>check(entry.result?.value?.uid);
+    }finally{db.close()}
+   };
+  }catch{}
+ }
+ read();
+ addEventListener('storage',event=>{if(event.key===record&&event.newValue)read()});
+ addEventListener('pageshow',event=>{if(event.persisted)read()});
+})();</script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content" />
+    <title>Cashier · Cash counter</title>
+    <meta name="theme-color" content="#ffffff" />
+    <script src="../lic/cashier/theme.js?v=polish16"></script>
+    <link rel="icon" type="image/png" href="icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="icons/icon-192.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="../shared/pwa-launch.css?v=1" />
+    <link rel="stylesheet" href="../lic/cashier/cashier.css?v=polish16" />
+  </head>
+  <body class="cashier-page" data-public>
+    <main>
+      <header>
+        <h1>Cashier</h1>
+        <button id="account" hidden>Sign in</button>
+        <button id="entriesButton">Entries</button><button id="toggleTheme" aria-label="Toggle theme">☾</button
+        ><button id="openMenu" aria-label="Counter menu">•••</button>
+      </header>
+      <div class="line">
+        <small id="status" role="status">Loading…</small><button hidden id="retry">Retry</button>
+        <div data-pwa-controls="cashier">
+          <button class="pwa-action" data-install-app hidden>Install app</button
+          ><button class="pwa-action" data-update-app hidden>Update app</button
+          ><small data-pwa-notice role="status" hidden></small>
+        </div>
+      </div>
+      <section id="access" hidden>
+        <h2>Save your sessions</h2>
+        <p>
+          Sign in to see past counters on any device. Guest entries stay on this device unless you choose to copy
+          them.
+        </p>
+        <button id="login" class="primary">Continue with Google</button>
+        <button id="local">Use guest mode</button>
+      </section>
+      <section id="work" hidden>
+        <section id="counting">
+          <div id="balanceBar">
+            <div id="inTotal">
+              <small>Cash received</small><strong id="received"></strong><small id="pieces"></small>
+            </div>
+            <button id="change" aria-live="polite" hidden></button>
+            <div id="cashHint" hidden>Enter a premium to calculate change</div>
+          </div>
+          <div id="cashCard">
+            <div id="notes"></div>
+            <div id="coins"><button id="coin">Coins</button><button id="misc">Misc ₹0</button></div>
+          </div>
+          <div class="line" id="tools">
+            <button id="undo">↶ Undo</button><button id="clear">Clear</button><button id="tally">Tally cash</button
+            ><button id="finishCount">Done</button>
+          </div>
+          <section id="dock">
+            <div id="numberPad" hidden>
+              <div id="bundles"><strong id="unit"></strong></div>
+              <div class="grid" id="digits"></div>
+            </div>
+            <footer>
+              <button id="sessionOverview" aria-label="Open live drawer">
+                <span><small>Collected</small><strong id="sessionCollected">₹0</strong></span>
+                <span><small>In drawer</small><strong id="sessionDrawer">₹0</strong></span>
+                <span class="drawerChevron" aria-hidden="true">›</span>
+              </button>
+              <button id="add">
+                <span id="collectLabel">To collect</span><strong id="dueAmount"></strong
+                ><span id="premiumList"></span>
+              </button>
+              <button id="returnCash">
+                <span>Return</span><strong id="returnAmount">₹0</strong>
+                <small id="returnStatus">No change due</small>
+              </button>
+              <button id="nextTransaction" class="primary">Save &amp; Next →</button>
+            </footer>
+          </section>
+        </section>
+      </section>
+      <section id="closed" hidden></section>
+    </main>
+    <dialog id="premiumEditor" aria-labelledby="premiumTitle">
+      <header>
+        <h2 id="premiumTitle">Premiums</h2>
+        <button id="cashFirst" autofocus>← Back</button>
+      </header>
+      <section id="premium">
+        <div id="amountSummary" class="line">
+          <small id="heading">To collect</small><strong id="total"></strong>
+        </div>
+        <div id="chips"></div>
+      </section>
+      <section id="entry">
+        <output id="amount" aria-label="New premium"></output>
+        <details id="memo">
+          <summary>Reference (optional)</summary>
+          <input id="reference" maxlength="120" aria-label="Reference" />
+        </details>
+        <small id="issue" class="bad" role="alert"></small>
+        <div class="grid" id="premiumKeys"></div>
+        <div class="line">
+          <button id="again">＋ Add another</button><button id="done" class="primary">Add &amp; done</button>
+        </div>
+      </section>
+    </dialog>
+    <dialog id="sheet"></dialog>
+    <dialog id="pad"></dialog>
+    <script type="module" src="../shared/pwa-launch.js?v=1"></script>
+    <script type="module" src="../lic/cashier/cashier.js?v=install17"></script>
+  </body>
+</html>

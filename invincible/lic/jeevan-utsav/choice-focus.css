@@ -1,0 +1,121 @@
+/* Narration is the animation clock. Decorative motion stops with the MP3. */
+.choice-stage .scene [data-focus]{transform:translateY(calc(10px * (1 - var(--focus-enter,1)))) scale(calc(.96 + .04 * var(--focus-enter,1)));transform-origin:center}
+.choice-stage .scene [data-focus=future]{opacity:.24;filter:grayscale(1)}
+.choice-stage .scene [data-focus=past]{opacity:.48;filter:grayscale(.9)}
+.choice-stage .scene [data-focus=current]{opacity:1;filter:none}
+.choice-stage .scene [data-focus=current] b,.choice-stage .scene [data-focus=current] strong{color:var(--lic-blue)}
+
+/* Two independently travelling rings and satellites surround the premium. */
+.choice-stage .commitment-orbit{overflow:hidden;position:relative}
+.choice-stage .commitment-orbit[data-focus]{opacity:1;filter:none;transform:none}
+.choice-stage .commitment-orbit:before{width:66%;height:72%;border:2px dashed #1d4e9e48;transform:rotate(var(--orbit-turn,0deg));background:radial-gradient(ellipse,#1d4e9e08,transparent 70%);z-index:-1}
+.choice-stage .commitment-orbit:after{width:85%;height:90%;border:1px solid #1d4e9e24;border-top:3px solid var(--lic-yellow);border-bottom:3px solid #1d4e9e50;transform:rotate(var(--orbit-counterturn,0deg));z-index:-1}
+.premium-satellite{position:absolute;inset:13% 17%;transform:rotate(var(--orbit-turn,0deg));pointer-events:none;z-index:-1}
+.premium-satellite:before{content:'';position:absolute;left:0;top:50%;width:9px;height:9px;border-radius:50%;background:var(--lic-yellow);box-shadow:0 0 0 5px #fbc70720}
+.premium-satellite.secondary{inset:5% 7.5%;transform:rotate(var(--orbit-counterturn,0deg))}
+.premium-satellite.secondary:before{width:6px;height:6px;background:var(--lic-blue);box-shadow:0 0 0 4px #1d4e9e12}
+.commitment-stack{position:relative;padding:12px 20px;border-radius:20px;background:color-mix(in srgb,var(--lic-paper) 94%,transparent);transform:scale(calc(.94 + .06 * var(--focus-enter,1)))}
+.commitment-orbit[data-focus=past] .commitment-stack{opacity:.48}
+.commitment-orbit[data-focus=past]:before,.commitment-orbit[data-focus=past]:after,.commitment-orbit[data-focus=past] .premium-satellite{opacity:.28}
+.cover-chip{position:absolute;right:5px;bottom:3px;display:flex;align-items:center;gap:5px;padding:4px 8px;border-radius:14px;background:var(--lic-wash);color:var(--lic-blue);font-size:12px;font-weight:700}
+.cover-chip svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8}
+.choice-stage .cover-chip[data-focus=current]{box-shadow:0 0 0 2px #1d4e9e30;background:#fff2bf}
+.choice-stage .choice-timeline>div{padding-bottom:8px;border-radius:12px;transition:none}
+.choice-stage .choice-timeline>div[data-focus=current]{background:var(--lic-wash);box-shadow:0 5px 20px #1d4e9e0e}
+.choice-timeline:after{content:'₹';position:absolute;left:calc(16% + 68% * var(--cash-flight,0));top:-5px;font-size:14px;color:var(--lic-blue);opacity:.6;pointer-events:none}
+.scene-1[data-focus-stage=wait] .choice-timeline:after{content:'»'}
+.scene-1[data-focus-stage=cover] .choice-timeline:after{opacity:0}
+.choice-stage .scene-1 .choice-start[data-focus=current]{padding:8px 12px;border-radius:12px;background:#fff2bf;color:var(--lic-ink)}
+
+/* The equation resolves into a benefit, then three annual receipts arrive. */
+.scene-amount{position:relative;isolation:isolate}
+.scene-amount:before{content:'';position:absolute;inset:-10px -18px;background:radial-gradient(ellipse,#1d4e9e10,transparent 70%);z-index:-1}
+.benefit-cash{position:absolute;left:48%;top:70%;font-size:22px;opacity:calc(.7 * (1 - var(--cash-flight,0)));transform:translateY(calc(48px * var(--cash-flight,0)));pointer-events:none}
+.scene-amount:not([data-focus=current]) .benefit-cash{display:none}
+.choice-stage .benefit-payouts>span[data-focus=current]{border-color:var(--lic-blue);background:linear-gradient(var(--lic-wash),transparent);border-radius:0 0 12px 12px}
+.choice-stage .scene-2 .equation-rate[data-focus=current]{text-shadow:0 5px 20px #fbc70755}
+
+/* Speech focus and the selected option are independent, so narration never
+   switches the customer's chosen option or restarts its audio. */
+.choice-stage .scene-3 .policy-card[data-focus=past]{opacity:.32;filter:grayscale(1);transform:scale(.95);box-shadow:none}
+.choice-stage .scene-3 .policy-card[data-focus=current]{opacity:1;filter:none;transform:translateY(calc(12px * (1 - var(--focus-enter,1)))) scale(calc(.95 + .05 * var(--focus-enter,1)));border-color:var(--lic-blue);box-shadow:0 10px 28px #1d4e9e1a,inset 0 3px var(--lic-yellow)}
+.choice-stage .policy-card[data-focus=current] .mini-cylinder{box-shadow:0 0 0 5px #1d4e9e08,0 8px 20px #1d4e9e12}
+.choice-stage .scene-3[data-option-stage=rate] [data-policy=flexi]{border-color:#cda820;box-shadow:0 8px 30px #fbc70730,inset 0 3px var(--lic-yellow)}
+.payout-receipt{display:grid;place-items:center;width:38px;height:38px;background:var(--lic-wash);border-radius:12px;color:var(--lic-blue)}
+.payout-receipt svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.6}
+.choice-stage .regular-stream>div{gap:8px;border-radius:12px}
+.regular-stream>div small{margin-right:auto}
+.choice-stage .scene-4[data-flow=credit] .flow-values>div:not(:first-child),.choice-stage .scene-4[data-flow=interest] .flow-values>div:not(:nth-child(2)),.choice-stage .scene-4[data-flow=withdrawal] .flow-values>div:not(:last-child){opacity:.38;filter:grayscale(1)}
+.choice-stage .scene-4[data-flow=interest] .choice-cylinder svg{filter:drop-shadow(0 0 12px #fbc70744)}
+
+/* Closing is a dated outcome receipt, distinct from the cylinder demonstration. */
+.choice-stage .summary-journey .summary-step{border-radius:4px 16px 16px 4px;opacity:.26;transform:translateY(calc(8px * (1 - var(--summary-enter,0))));transition:none;border-left:3px solid var(--lic-edge)}
+.choice-stage .summary-journey .summary-step.current{opacity:1;transform:translateY(calc(8px * (1 - var(--summary-enter,0))));border-left:3px solid var(--lic-blue);box-shadow:0 8px 24px #1d4e9e12}
+.choice-stage .summary-journey .summary-step.complete{opacity:.58;transform:none}
+.choice-stage .summary-journey .summary-step[data-summary-key=build]{background:var(--lic-wash)}
+.summary-marker{border:0;background:none;width:29px;height:32px;border-radius:0}
+.summary-marker svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.6}
+.summary-step.current .summary-marker{background:none;color:var(--lic-blue);border:0}
+.summary-journey:before,.summary-journey:after{left:28px}
+.choice-stage .summary-journey .summary-step strong{letter-spacing:-.025em}
+.choice-stage .connected-summary .summary-details span:last-child{display:none}
+.choice-stage .connected-summary:not([data-summary-stage=remain]) .summary-actions{opacity:.4}
+.choice-stage .connected-summary[data-summary-stage=remain] .summary-actions{opacity:1;transform:translateY(calc(5px * (1 - var(--summary-enter,1))))}
+
+@media(max-height:640px){.commitment-stack{gap:3px;padding:9px 14px}.cover-chip{font-size:12px;bottom:0;right:0}.choice-stage .summary-journey .summary-step{padding-block:6px}.choice-stage .summary-journey .summary-step-period,.choice-stage .summary-journey .summary-step-detail{font-size:12px;line-height:1.2}.choice-stage .summary-journey .summary-step strong{font-size:22px}.choice-stage .summary-journey .summary-step{min-height:76px}.choice-stage .summary-journey{gap:6px}}
+@media(max-height:450px){.choice-stage .summary-journey .summary-step{min-height:70px;padding-block:4px}.summary-step-content{gap:1px}.choice-stage .scene-1 .commitment-orbit{height:150px}.choice-stage .scene-1 .choice-timeline{grid-column:2;grid-row:1/3}.choice-stage .scene-1 .choice-start{grid-column:2;grid-row:3}.choice-stage .scene-1 .commitment-orbit{grid-column:1;grid-row:2/4}.choice-stage .regular-stream b{font-size:24px}}
+@media(prefers-reduced-motion:reduce){.choice-stage .scene [data-focus],.choice-stage .scene-3 .policy-card[data-focus],.choice-stage .summary-journey .summary-step,.choice-stage .summary-journey .summary-step.current,.commitment-stack{transform:none!important}.choice-stage .commitment-orbit:before,.choice-stage .commitment-orbit:after,.premium-satellite{transform:none!important}.choice-stage .policy-card .policy-symbol i{transform:none!important}.benefit-cash,.choice-timeline:after{display:none}}
+@media(max-height:450px){.choice-stage .summary-journey .summary-step{padding-block:2px;min-height:64px}.summary-step-content{gap:0}.choice-stage .summary-journey .summary-step strong{font-size:20px}}
+
+/* A dated illustration becomes a lifetime message, never a lifetime total. */
+.choice-stage .summary-snapshot{margin:0;font-size:12px;line-height:1.35;color:var(--lic-secondary);text-align:center}
+.lifetime-banner{display:grid;grid-template-columns:66px minmax(0,1fr);align-items:center;gap:8px 12px;width:100%;padding:14px;border-radius:18px;background:linear-gradient(135deg,var(--lic-wash),#fff7d9);border:1px solid #d5dfef;text-align:left}
+.lifetime-symbol{width:66px;height:50px;overflow:visible;fill:none;stroke-width:5;stroke-linecap:round}
+.infinity-track{stroke:#1d4e9e20}
+.infinity-light{stroke:var(--lic-blue);stroke-dasharray:.2 .8;stroke-dashoffset:calc(-1 * var(--lifetime-travel,0));filter:drop-shadow(0 0 3px #1d4e9e30)}
+.lifetime-copy{display:grid;gap:3px;min-width:0}
+.choice-stage .lifetime-copy h2{font-size:clamp(22px,6vw,29px);line-height:1.25;margin:0;color:var(--lic-blue);letter-spacing:-.025em}
+.lifetime-copy strong{font-size:clamp(20px,5.6vw,27px);line-height:1.2;color:var(--lic-ink);overflow-wrap:anywhere}
+.lifetime-copy span{font-size:12px;color:var(--lic-secondary)}
+.lifetime-years{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:5px;padding-top:8px;border-top:1px solid #1d4e9e20;color:var(--lic-blue);font-size:13px}
+.lifetime-years span{opacity:clamp(.2,calc(3 * var(--lifetime-progress,0) - var(--year-slot,0)),1);transform:translateX(calc(8px * (1 - var(--lifetime-progress,0))))}
+.lifetime-years b{font-size:21px;color:var(--lic-blue);white-space:nowrap}
+.choice-stage .lifetime-condition{grid-column:1/-1;font-size:12px;line-height:1.35;color:var(--lic-secondary)}
+.choice-stage .scene-5.lifetime-finale{gap:10px;padding:4px 0}
+.choice-stage .scene-5.lifetime-finale>.choice-title{font-size:27px;line-height:1.25}
+.choice-stage .lifetime-finale .summary-journey{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.lifetime-finale .summary-journey:before,.lifetime-finale .summary-journey:after,.lifetime-finale .summary-marker,.lifetime-finale .summary-step-period,.lifetime-finale .summary-step-detail{display:none}
+.choice-stage .lifetime-finale .summary-step{min-height:70px;padding:8px 5px;gap:0;border-radius:12px;border-width:1px;text-align:center;opacity:.85;transform:none;box-shadow:none}
+.lifetime-finale .summary-step-content{gap:6px;width:100%}
+.choice-stage .lifetime-finale .summary-step-label{font-size:12px;line-height:1.2}
+.choice-stage .lifetime-finale .summary-step strong{font-size:clamp(15px,4.2vw,21px);line-height:1.2}
+.choice-stage .lifetime-finale .summary-actions{opacity:1!important;transform:none!important}
+.choice-stage .lifetime-finale>.choice-sub,.choice-stage .lifetime-finale>.summary-profile:not(.summary-details){display:none}
+.choice-stage .lifetime-finale .summary-details span:last-child{display:none}
+.choice-stage .lifetime-finale .summary-figures:not(.summary-journey){gap:6px}
+.choice-stage .lifetime-finale .summary-figures:not(.summary-journey)>div{padding:9px 6px;gap:5px}
+.choice-stage .lifetime-finale .summary-figures:not(.summary-journey) strong{font-size:22px}
+@media(max-height:640px){.choice-stage .scene-5.lifetime-finale{gap:6px}.lifetime-banner{padding:10px;gap:6px 10px}.choice-stage .lifetime-copy h2{font-size:23px}.choice-stage .lifetime-finale .summary-step{min-height:61px;padding:7px 4px}.choice-stage .lifetime-finale .summary-step-content{gap:4px}.lifetime-years{padding-top:5px}.choice-stage .lifetime-finale .footnote-link{min-height:30px}}
+@media(max-height:450px){.choice-stage .scene-5.lifetime-finale{grid-template-columns:1fr 1fr;column-gap:20px;row-gap:5px}.choice-stage .lifetime-finale>.choice-title{grid-column:1;grid-row:1}.choice-stage .lifetime-finale>.summary-profile{grid-column:1;grid-row:2}.choice-stage .lifetime-finale>.summary-figures{grid-column:1;grid-row:3}.choice-stage .lifetime-finale>.summary-snapshot{grid-column:1;grid-row:4}.choice-stage .lifetime-finale>.lifetime-banner{grid-column:2;grid-row:1/4}.choice-stage .lifetime-finale>.summary-actions{grid-column:2;grid-row:4}.choice-stage .lifetime-finale>.footnote-link{grid-column:1/-1;grid-row:5}.lifetime-banner{padding:9px;gap:5px 9px}}
+@media(prefers-reduced-motion:reduce){.infinity-light{stroke-dasharray:none;stroke-dashoffset:0;filter:none}.lifetime-years span{transform:none}}
+@media(max-height:450px){.lifetime-banner{padding:7px}.choice-stage .lifetime-copy h2{font-size:22px}.lifetime-copy strong{font-size:22px;line-height:1.15}.lifetime-years b{font-size:18px}}
+
+/* Options are a simple receive/save decision. The next scene owns the drum. */
+.usage-label{font-size:14px;color:var(--lic-secondary);padding:5px 12px;background:var(--lic-wash);border-radius:20px}
+.summary-step[data-summary-key=build]:not(button){cursor:default}
+
+/* One-way receipt and wallet transfers; audio time drives a finite sequence. */
+.option-transfer{position:relative;display:block;flex-shrink:0;width:120px;height:84px;overflow:hidden;color:var(--lic-blue)}
+.choice-stage .option-transfer svg{display:block;width:120px;height:84px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.transfer-route{stroke-dasharray:2 5;stroke-opacity:.28}
+.transfer-coins{position:absolute;inset:0;z-index:1;pointer-events:none}
+.transfer-coins i{position:absolute;left:0;top:0;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;font-size:14px;font-style:normal;font-weight:750;line-height:1;color:var(--lic-blue);background:#fff3bd;box-shadow:0 1px 4px #15366b20;opacity:0;will-change:transform,opacity}
+.choice-stage .option-transfer .transfer-front{position:absolute;inset:0;z-index:2;pointer-events:none}
+.wallet-face{fill:var(--lic-wash)}
+.wallet-level{stroke-width:3;opacity:var(--wallet-charge,0)}
+.transfer-flexi{filter:drop-shadow(0 2px 4px rgb(29 78 158 / calc(.12 * var(--wallet-charge,0))))}
+.reserve-history span{display:block;line-height:1.35}.choice-stage .reserve-history span:first-child{font-size:13px;color:var(--lic-blue);font-weight:650}.choice-stage .reserve-history span:last-child{font-size:12px;color:var(--lic-secondary)}
+.choice-stage .scene-4[data-flow=accumulating] .flow-values>div:not(:last-child){background:var(--lic-wash);border-color:var(--lic-blue);opacity:1;filter:none}
+.choice-stage .scene-4[data-flow=accumulating] .flow-values>div:last-child{opacity:.35;filter:grayscale(1)}
+.choice-stage .reserve-cinema[data-flow=accumulating] #choiceFill,.choice-stage .reserve-cinema[data-flow=accumulating] #choiceSurface,.choice-stage .reserve-cinema[data-flow=accumulating] .rail-list{transition:none}
+@media(prefers-reduced-motion:reduce){.transfer-coins{display:none}.wallet-level{opacity:1}.transfer-flexi{filter:none}}

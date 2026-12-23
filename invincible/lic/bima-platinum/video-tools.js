@@ -1,0 +1,1 @@
+globalThis.mountBimaVideoTools=(host,getResult)=>globalThis.mountPlanVideoTools(host,getResult,{sharing:globalThis.BimaSharing,title:'Bima Platinum',filename:'Bima-Platinum-plan.mp4',note:'Booster deferral remains available in the interactive link.',loadVideo:()=>import('./video.mjs?v=2')});

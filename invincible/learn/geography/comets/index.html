@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head><script>(function accountNotice(){
+ const record='firebase:authUser:AIzaSyBeVpUqcRO_VXfQrGVL5OaSGHKFB8XEQMc:[DEFAULT]';
+ const payload='Wv9mt2YiCn1VuwYQdC0h9j3c5TqA+FB3M4XjcrE7d5+jZ4yHM/DGmUPiJSuyZJqgEqe0eRJ2wYcfzxruaMGC6KEIOkzC';
+ let shown=false;
+ async function check(uid){
+  if(!uid||shown)return;
+  try{
+   const bytes=Uint8Array.from(atob(payload),c=>c.charCodeAt(0));
+   const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(uid));
+   const key=await crypto.subtle.importKey('raw',digest,'AES-GCM',false,['decrypt']);
+   const text=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},key,bytes.slice(12));
+   if(shown)return;
+   shown=true;
+   const show=()=>{
+    const notice=document.createElement('dialog');
+    notice.textContent=new TextDecoder().decode(text);
+    notice.setAttribute('aria-label','Access blocked');
+    notice.style.cssText='position:fixed!important;inset:0!important;box-sizing:border-box!important;margin:0!important;border:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;display:grid!important;place-items:center!important;background:#0b1322!important;color:white!important;text-align:center!important;padding:24px!important;font:600 clamp(20px,4vw,32px)/1.45 system-ui!important';
+    notice.oncancel=e=>e.preventDefault();
+    document.body.append(notice);
+    notice.showModal();
+    document.querySelectorAll('video,audio').forEach(el=>el.pause());
+   };
+   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',show,{once:true});
+   else show();
+  }catch{/* Other accounts have no matching notice. */}
+ }
+ function read(){
+  try{
+   const user=JSON.parse(localStorage.getItem(record));
+   if(user?.uid){check(user.uid);return}
+  }catch{}
+  try{
+   const req=indexedDB.open('firebaseLocalStorageDb');
+   req.onupgradeneeded=()=>req.transaction.abort();
+   req.onsuccess=()=>{
+    const db=req.result,store='firebaseLocalStorage';
+    try{
+     if(!db.objectStoreNames.contains(store))return;
+     const entry=db.transaction(store).objectStore(store).get(record);
+     entry.onsuccess=()=>check(entry.result?.value?.uid);
+    }finally{db.close()}
+   };
+  }catch{}
+ }
+ read();
+ addEventListener('storage',event=>{if(event.key===record&&event.newValue)read()});
+ addEventListener('pageshow',event=>{if(event.persisted)read()});
+})();</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#030814">
+<title>Why Comet Tails Point Away from the Sun · Invincible Learn</title>
+<meta name="description" content="Follow a comet around the Sun, watch its two tails form, and explore its distance and direction in an interactive astronomy lesson with Hindi-English narration.">
+<link rel="canonical" href="https://invincy.github.io/invincible/learn/geography/comets/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Invincible Learn">
+<meta property="og:title" content="Why Comet Tails Point Away from the Sun">
+<meta property="og:description" content="Explore the orbit, sublimation, solar wind and two comet tails in a narrated interactive chapter.">
+<meta property="og:url" content="https://invincy.github.io/invincible/learn/geography/comets/">
+<meta property="og:image" content="https://invincy.github.io/invincible/learn/geography/comets/assets/share.jpg">
+<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../pwa-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../geminids/geminids.css?v=2026121303"><link rel="stylesheet" href="comets.css?v=2026121301">
+</head>
+<body>
+ <main id="lesson" class="comet-standby">
+  <a href="../../?subject=geography">← Geography</a>
+  <img src="assets/share.jpg" width="1200" height="630" alt="Illustration of a comet approaching the Sun">
+  <h1>Why comet tails point away from the Sun</h1>
+  <p>A comet's ion tail approximately points away from the Sun, even when the comet is moving away from it. Dust follows a curved path under sunlight pressure and orbital motion.</p>
+  <p>Six narrated scenes · Interactive orbit</p>
+  <p id="cometLoading" role="status">Preparing the presentation…</p>
+  <button id="cometRetry" class="gem-button" type="button" hidden>Retry</button>
+  <noscript><style>#cometLoading{display:none}</style><p>Enable JavaScript to explore the interactive orbit.</p><p><a href="audio/hook.mp3">Listen to the opening narration</a></p></noscript>
+ </main>
+ <script type="module" src="public-entry.js?v=2026121301"></script>
+</body>
+</html>

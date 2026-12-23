@@ -1,0 +1,41 @@
+name: Publish reviewed public files
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: account-pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Package the website only
+        run: |
+          mkdir site
+          cp -R invincible site/
+          cp index.html site/
+          cp invincible/pages-release.txt site/pages-release.txt
+          test -f site/invincible/plugins/invincible-video-director/.mcp.json
+          test -f site/invincible/index.html
+          test -f site/invincible/creator/index.html
+          test -f site/invincible/learn/index.html
+          test ! -e site/invincible/learn/geography/audio
+          test ! -e site/invincible/learn/company-to-crown.js
+      - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
+        with:
+          path: site
+          include-hidden-files: true
+      - id: publish
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e

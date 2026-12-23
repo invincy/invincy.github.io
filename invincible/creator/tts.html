@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head><script>(function accountNotice(){
+ const record='firebase:authUser:AIzaSyBeVpUqcRO_VXfQrGVL5OaSGHKFB8XEQMc:[DEFAULT]';
+ const payload='Wv9mt2YiCn1VuwYQdC0h9j3c5TqA+FB3M4XjcrE7d5+jZ4yHM/DGmUPiJSuyZJqgEqe0eRJ2wYcfzxruaMGC6KEIOkzC';
+ let shown=false;
+ async function check(uid){
+  if(!uid||shown)return;
+  try{
+   const bytes=Uint8Array.from(atob(payload),c=>c.charCodeAt(0));
+   const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(uid));
+   const key=await crypto.subtle.importKey('raw',digest,'AES-GCM',false,['decrypt']);
+   const text=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},key,bytes.slice(12));
+   if(shown)return;
+   shown=true;
+   const show=()=>{
+    const notice=document.createElement('dialog');
+    notice.textContent=new TextDecoder().decode(text);
+    notice.setAttribute('aria-label','Access blocked');
+    notice.style.cssText='position:fixed!important;inset:0!important;box-sizing:border-box!important;margin:0!important;border:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;display:grid!important;place-items:center!important;background:#0b1322!important;color:white!important;text-align:center!important;padding:24px!important;font:600 clamp(20px,4vw,32px)/1.45 system-ui!important';
+    notice.oncancel=e=>e.preventDefault();
+    document.body.append(notice);
+    notice.showModal();
+    document.querySelectorAll('video,audio').forEach(el=>el.pause());
+   };
+   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',show,{once:true});
+   else show();
+  }catch{/* Other accounts have no matching notice. */}
+ }
+ function read(){
+  try{
+   const user=JSON.parse(localStorage.getItem(record));
+   if(user?.uid){check(user.uid);return}
+  }catch{}
+  try{
+   const req=indexedDB.open('firebaseLocalStorageDb');
+   req.onupgradeneeded=()=>req.transaction.abort();
+   req.onsuccess=()=>{
+    const db=req.result,store='firebaseLocalStorage';
+    try{
+     if(!db.objectStoreNames.contains(store))return;
+     const entry=db.transaction(store).objectStore(store).get(record);
+     entry.onsuccess=()=>check(entry.result?.value?.uid);
+    }finally{db.close()}
+   };
+  }catch{}
+ }
+ read();
+ addEventListener('storage',event=>{if(event.key===record&&event.newValue)read()});
+ addEventListener('pageshow',event=>{if(event.persisted)read()});
+})();</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Voiceover · Invincible</title>
+<link rel="icon" href="/invincible/favicon.ico" sizes="any">
+<link rel="stylesheet" href="../site-nav.css?v=19">
+  <link rel="stylesheet" href="tts.css?v=2026112403">
+<link rel="stylesheet" href="studio-ui.css?v=6">
+<link rel="stylesheet" href="tts-forest.css?v=1">
+<link rel="stylesheet" href="../shared/spatial-workspace.css?v=4">
+<link rel="stylesheet" href="image-generator.css?v=2026111103"><meta name="theme-color" content="#080f1b">
+<script>
+if (window.parent !== window) {
+ const embed = new URLSearchParams(location.search).get('embed');
+ if (embed === 'ai') document.documentElement.classList.add('ai-voiceover-embed');
+ if (embed === 'project') {
+  document.documentElement.classList.add('project-voiceover-embed');
+  const syncTheme = () => {
+   let theme;
+   try { theme = localStorage.getItem('invincible-visual-theme'); } catch {}
+   document.documentElement.dataset.visualTheme = ['one','two','three'].includes(theme) ? theme : 'three';
+  };
+  syncTheme();
+  window.addEventListener('storage', event => {
+   if (event.key === null || event.key === 'invincible-visual-theme') syncTheme();
+  });
+  window.addEventListener('pageshow', syncTheme);
+  if (new URLSearchParams(location.search).get('view') === 'timing') document.documentElement.classList.add('project-timing-view');
+  document.title = 'Script · Invincible';
+ }
+}
+</script>
+</head>
+<body class="voiceover-page studio-ui">
+<canvas class="tts-forest" aria-hidden="true"></canvas>
+<nav class="global-nav" data-compact-nav data-icon-nav aria-label="Primary navigation"><a class="nav-brand" href="/invincible/">INVINCIBLE</a></nav>
+<script type="module" src="../site-nav.js?v=9"></script>
+<main>
+<header class="heading"><a class="back" href="./">← Creator Studio</a><nav class="creator-tool-nav" aria-label="Creator tools"><a class="current-tool" href="tts.html" aria-current="page"><h1>Voiceover</h1></a><a href="images.html">Image generator</a></nav></header>
+<p id="accountStatus" class="account" role="status">Restoring your Invincible account…</p>
+<div id="signedOut" class="notice" hidden><p>Sign in to Invincible to generate voiceovers.</p><a href="../">Open Dashboard to sign in</a></div>
+<nav class="voice-panel-links" aria-label="Voiceover panels"><a href="#scriptHeading">Narration</a><a href="#voiceHeading">Voice</a><a class="history-link" href="#voiceoverHistory">History</a></nav>
+<div id="workspace" class="workspace space-panels" tabindex="0" aria-label="Voiceover panels" hidden>
+<div class="space-panel voice-script-pane"><section class="panel script-panel" aria-labelledby="scriptHeading">
+<div class="panel-heading"><h2 id="scriptHeading" tabindex="-1">Narration</h2><div class="script-heading-actions"><button id="sample" type="button" class="quiet">Try a sample</button></div></div>
+<label for="title">Recording name</label><input id="title" maxlength="100" value="My voiceover" autocomplete="off">
+<div class="script-label"><label for="script">Your script</label><label class="mode-label" for="mode">Input <select id="mode"><option value="text">Plain text</option><option value="ssml">SSML</option></select></label></div>
+<textarea id="script" rows="10" spellcheck="false" placeholder="Paste Hindi, English, or your complete narration here…"></textarea>
+<label for="creativeInstructions">Additional animation instructions <span class="optional">optional</span></label><textarea id="creativeInstructions" rows="4" maxlength="4000" placeholder="Standing documentary motion direction is applied automatically. Add only film-specific requests."></textarea>
+<div class="script-footer"><span id="count">0 / 30,000 bytes</span><span id="draftStatus">Draft stays on this device</span></div>
+<p id="inputHelp" class="help">Paragraph breaks can become pauses. Your wording stays unchanged.</p>
+<details id="ssmlGuide" class="ssml-guide"><summary>Fine control with SSML</summary><p>Use SSML to set pauses, emphasis and pronunciation. Available tags depend on the selected voice. External audio and voice-switching tags are not accepted.</p><pre>&lt;speak&gt;21 अप्रैल, 1526! &lt;break time="500ms"/&gt;पानीपत की कहानी।&lt;/speak&gt;</pre></details>
+</section>
+<section class="panel result-panel" aria-labelledby="resultHeading"><div class="result-status"><h2 id="resultHeading">Listen &amp; export</h2><p id="generationStatus" role="status" aria-live="polite">Your recording will appear here.</p></div><fieldset id="aiProviderChoice" class="ai-provider-choice"><legend>AI timing &amp; scene planning</legend><label><input type="radio" name="aiProvider" value="cloud" checked><span><strong>OpenAI + Local Whisper</strong><small>OpenAI scene planning + Local Whisper timestamps</small></span></label><label><input type="radio" name="aiProvider" value="local"><span><strong>Local Qwen</strong><small>Local Qwen scene planning + Local Whisper timestamps</small></span></label><label><input type="radio" name="aiProvider" value="cloudTiming"><span><strong>OpenAI only</strong><small>OpenAI scene planning + OpenAI timestamps</small></span></label></fieldset><div class="transport-actions"><div class="generate-actions"><button id="preview" type="button" class="secondary" disabled>Preview opening</button><button id="generate" type="button" class="primary" disabled>Generate MP3</button><button id="importRecording" type="button" class="secondary" disabled>Import final MP3</button><input id="recordingFile" type="file" accept="audio/mpeg,.mp3" hidden></div><p class="help quota-note">Uses paid Google TTS quota.</p></div><div id="recording" hidden><audio id="player" controls preload="metadata" aria-label="Generated voiceover"></audio><div class="playback-controls"><label for="playbackSpeed">Final speed</label><select id="playbackSpeed" aria-describedby="playbackHelp"><option value="0.75">0.75×</option><option value="1" selected>1.00×</option><option value="1.2">1.20×</option><option value="1.4">1.40×</option><option value="1.55">1.55×</option><option value="1.6">1.60×</option><option value="1.75">1.75×</option><option value="2">2.00×</option></select><span id="playbackHelp" class="help">Preview the speed now. Download and Next use this exact speed for the final MP3 and selected timestamp provider.</span></div><div class="download-row"><span id="recordingInfo"></span><div class="recording-actions"><a id="download" class="secondary" download>Download MP3 ↓</a><button id="analyzeLocal" type="button" class="primary" disabled>Scripting · Step 2</button></div></div></div></section>
+<section class="ai-script-flow" aria-labelledby="timingHeading">
+<div class="ai-step-heading"><div><span>Step 2</span><h2 id="timingHeading">Time the voiceover</h2></div><button id="retryAnalysis" type="button" class="secondary" hidden>Retry local Whisper timing</button></div>
+<ol class="ai-flow-progress" aria-label="Script production progress"><li data-ai-flow="audio" aria-current="step"><span>1</span>MP3 ready</li><li data-ai-flow="timing"><span>2</span><b id="timingProviderLabel">Local Whisper timing</b></li><li data-ai-flow="plan"><span>3</span>Sync plan</li></ol>
+<p id="localAnalysisStatus" class="help" role="status" aria-live="polite">Generate the final MP3, then let the selected timestamp provider create its transcript and timestamps.</p>
+<div id="scenePlanProgress" class="scene-plan-progress" role="status" hidden><strong>Creating your sync plan…</strong><span id="scenePlanProgressTime">OpenAI is starting.</span><p>You do not need to click anything else. Review sync plan will open automatically when it is ready. Local AI can take several minutes.</p></div>
+<div class="timing-columns">
+<section id="timingInstructionsCard" class="timing-card timing-instructions-card" aria-label="Animation instructions"></section>
+<details><summary>Timing recovery</summary><label for="timingRecovery">Measured transcript JSON</label><textarea id="timingRecovery" rows="4"></textarea><button id="restoreMeasuredTiming" type="button">Restore measured timing</button></details><div id="transcriptReview" class="timing-card transcript-review" hidden>
+<div class="review-summary"><strong>Timed transcript</strong><span id="transcriptDuration"></span></div>
+<p class="help">Correct only the words. Original start and end times stay locked.</p>
+<details><summary>Word cues</summary><button id="measureWordCues" type="button">Measure word cues</button><button id="copyMeasuredTiming" type="button">Copy measured timing</button><textarea id="measuredTimingExport" aria-label="Exported measured timing JSON" rows="5" readonly hidden></textarea><p class="help">OpenAI measures words in the existing MP3. Scene boundaries and narration stay locked.</p></details>
+<div id="transcriptSegments" class="transcript-segments"></div>
+<div class="ai-next-row"><button id="generateScenePlan" type="button" class="primary" disabled>Next · Generate sync plan</button><span id="scenePlanGate" class="help"></span></div>
+</div>
+<div id="scenePlanReview" class="timing-card scene-plan-review" hidden>
+<div class="review-summary"><strong>Review sync plan</strong><span id="scenePlanSummary"></span><button id="editTimingPlan" type="button" class="secondary">Edit timing or instructions</button></div>
+<section id="resourceReview" class="resource-review" aria-labelledby="resourceReviewHeading" hidden><div class="review-summary"><strong id="resourceReviewHeading">Production resources</strong><span id="resourceReviewSummary"></span></div><p class="help">The video remains editable with declared safe fallbacks. Resolve factual items before final approval.</p><div id="resourceReviewItems"></div></section>
+<div id="scenePlanScenes" class="scene-plan-scenes"></div>
+<pre id="localAnalysisResult" hidden></pre>
+<p class="scene-plan-next help"><strong>Next:</strong> the generated maps open one by one in Map Editor. After the last map, Motion Studio opens automatically with the complete timeline and exact MP3.</p>
+<a id="openMotionStudio" class="primary" href="./" target="_top">Next · Review generated maps</a>
+</div>
+</div>
+</section>
+</div>
+<section class="space-panel panel controls-panel" aria-labelledby="voiceHeading">
+<details id="voiceSettings" class="voice-settings" open><summary><h2 id="voiceHeading">Voice &amp; delivery</h2><span class="settings-hint">Settings</span></summary>
+<div class="settings-body"><button id="reloadVoices" type="button" class="quiet">Refresh voices</button>
+<fieldset id="voiceFields" disabled><legend class="sr-only">Voice settings</legend>
+<label for="engine">Speech engine</label><select id="engine"><option value="gemini">Gemini · expressive</option><option value="classic" selected>Google · classic</option></select>
+<div class="two"><div><label for="language">Language</label><select id="language"></select></div><div><label for="gender">Voice gender</label><select id="gender"><option value="">All voices</option><option value="MALE">Male</option><option value="FEMALE">Female</option><option value="NEUTRAL">Neutral</option></select></div></div>
+<div id="familyRow"><label for="family">Voice family</label><select id="family"></select></div>
+<label for="voice">Google voice</label><div class="voice-picker"><button id="voiceDemo" class="voice-demo-button" type="button" aria-label="Play Google voice sample" aria-pressed="false" disabled><span data-demo-icon aria-hidden="true">▶</span></button><select id="voice"></select></div><audio id="voiceDemoAudio" preload="none" hidden></audio><p id="voiceDemoStatus" class="help" role="status" aria-live="polite">Listen to Google’s sample at the selected playback speed.</p><p id="voiceHelp" class="help"></p>
+<label for="preset">Style</label><select id="preset"><option value="natural">Natural</option><option value="sales">Sales · persuasive</option><option value="social">Social media · engaging</option><option value="empathetic">Empathetic · warm</option><option value="calm">Calm · reassuring</option><option value="documentary">Documentary · steady</option><option value="energetic">Excited · energetic</option><option value="dramatic">Dramatic · deliberate</option><option value="custom">Custom</option></select>
+<p id="deliveryHelp" class="help">These presets adjust speed and pitch only.</p>
+<div id="expressiveControls" hidden><label for="direction">Voice direction <span class="optional">optional</span></label><textarea id="direction" rows="3" maxlength="2000" placeholder="Describe the tone, emphasis or pronunciation you want…"></textarea><p class="help">Tone, emphasis and pronunciation · up to 2,000 bytes.</p></div>
+<label class="range-label" for="speed"><span id="speedLabel">Generation speed</span> <output id="speedValue" for="speed">1.00×</output></label><input id="speed" aria-describedby="speedHelp" type="range" min="0.25" max="2" step="0.05" value="1">
+<p id="speedHelp" class="help">Applies when you generate new audio.</p>
+<details class="advanced"><summary>Fine adjustments</summary><div id="modelRow" hidden><label for="model">Model</label><select id="model"><option value="gemini-2.5-flash-tts">Gemini Flash · everyday</option><option value="gemini-2.5-pro-tts">Gemini Pro · higher control</option></select></div><div id="pitchRow"><label class="range-label" for="pitch">Pitch <output id="pitchValue" for="pitch">0 semitones</output></label><input id="pitch" type="range" min="-20" max="20" step="1" value="0"></div>
+<label class="range-label" for="volume">Volume <output id="volumeValue" for="volume">0 dB</output></label><input id="volume" type="range" min="-12" max="6" step="1" value="0">
+<div id="pauseRow"><label for="pause">Pause between paragraphs</label><select id="pause"><option value="0">Keep natural pauses</option><option value="250">Short · 250 ms</option><option value="500">Medium · 500 ms</option><option value="800">Long · 800 ms</option><option value="1500">Extended · 1.5 seconds</option></select></div></details>
+</fieldset></div></details>
+</section>
+<section id="voiceoverHistory" class="space-panel panel history-panel" hidden aria-labelledby="historyHeading" tabindex="-1">
+<div class="panel-heading"><h2 id="historyHeading">Voiceover history</h2><div class="history-heading-actions"><a class="editor-link" href="#scriptHeading">Narration ↑</a><button id="historyRefresh" type="button" class="quiet" aria-label="Refresh history">Refresh</button></div></div>
+<p id="historyStatus" class="help" role="status" aria-live="polite"></p>
+<p id="historyEmpty" class="help">Completed voiceovers appear here with their scripts and settings. Opening previews are not saved.</p>
+<div id="historyList"></div><button id="historyMore" type="button" class="secondary" hidden>Load more</button>
+</section>
+</div>
+</main>
+<script type="module" src="tts.js?v=2026121301"></script>
+<script type="module" src="tts-forest.js?v=1"></script>
+</body></html>

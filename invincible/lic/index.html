@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head><script>(function accountNotice(){
+ const record='firebase:authUser:AIzaSyBeVpUqcRO_VXfQrGVL5OaSGHKFB8XEQMc:[DEFAULT]';
+ const payload='Wv9mt2YiCn1VuwYQdC0h9j3c5TqA+FB3M4XjcrE7d5+jZ4yHM/DGmUPiJSuyZJqgEqe0eRJ2wYcfzxruaMGC6KEIOkzC';
+ let shown=false;
+ async function check(uid){
+  if(!uid||shown)return;
+  try{
+   const bytes=Uint8Array.from(atob(payload),c=>c.charCodeAt(0));
+   const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(uid));
+   const key=await crypto.subtle.importKey('raw',digest,'AES-GCM',false,['decrypt']);
+   const text=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},key,bytes.slice(12));
+   if(shown)return;
+   shown=true;
+   const show=()=>{
+    const notice=document.createElement('dialog');
+    notice.textContent=new TextDecoder().decode(text);
+    notice.setAttribute('aria-label','Access blocked');
+    notice.style.cssText='position:fixed!important;inset:0!important;box-sizing:border-box!important;margin:0!important;border:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;display:grid!important;place-items:center!important;background:#0b1322!important;color:white!important;text-align:center!important;padding:24px!important;font:600 clamp(20px,4vw,32px)/1.45 system-ui!important';
+    notice.oncancel=e=>e.preventDefault();
+    document.body.append(notice);
+    notice.showModal();
+    document.querySelectorAll('video,audio').forEach(el=>el.pause());
+   };
+   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',show,{once:true});
+   else show();
+  }catch{/* Other accounts have no matching notice. */}
+ }
+ function read(){
+  try{
+   const user=JSON.parse(localStorage.getItem(record));
+   if(user?.uid){check(user.uid);return}
+  }catch{}
+  try{
+   const req=indexedDB.open('firebaseLocalStorageDb');
+   req.onupgradeneeded=()=>req.transaction.abort();
+   req.onsuccess=()=>{
+    const db=req.result,store='firebaseLocalStorage';
+    try{
+     if(!db.objectStoreNames.contains(store))return;
+     const entry=db.transaction(store).objectStore(store).get(record);
+     entry.onsuccess=()=>check(entry.result?.value?.uid);
+    }finally{db.close()}
+   };
+  }catch{}
+ }
+ read();
+ addEventListener('storage',event=>{if(event.key===record&&event.newValue)read()});
+ addEventListener('pageshow',event=>{if(event.persisted)read()});
+})();</script>
+  <link rel="icon" href="/invincible/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="../shared/pwa-launch.css?v=1">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-192.png"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>LIC · Invincible</title><meta name="theme-color" content="#000000"><meta name="description" content="Your LIC workspace: staff follow-ups, customer records and agent tools."><link rel="stylesheet" href="../site-nav.css?v=19"><link rel="stylesheet" href="workspace.css?v=7"><link rel="stylesheet" href="hub.css?v=1"></head>
+<body class="lic-hub"><nav class="global-nav" aria-label="Primary navigation"><a class="nav-brand" href="/invincible/">INVINCIBLE</a></nav><main class="hub"><header class="lic-hub-heading"><h1>LIC<span class="hub-heading-line" aria-hidden="true"></span></h1></header>
+<div id="licPwa" data-pwa-controls="lic"><button class="pwa-action" data-install-app hidden>Install LIC</button><button class="pwa-action" data-update-app hidden>Update app</button><small data-pwa-notice role="status" hidden></small></div>
+<section class="lic-workspaces" aria-label="LIC shortcuts">
+<div class="lic-shortcuts">
+<a class="lic-shortcut staff" href="follow-up/"><span class="shortcut-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5H5v16h14V5h-4M9 3h6v4H9zM8 12l2 2 5-5M8 18h7"/></svg></span><h2>My Follow-ups</h2></a>
+<a class="lic-shortcut customers" href="crm/agent.html"><span class="shortcut-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3M16 5a3 3 0 0 1 0 6M21 21v-3a6 6 0 0 0-4-5"/></svg></span><h2>Agent CRM</h2></a>
+<a class="lic-shortcut agent" href="agent/"><span class="shortcut-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5h18v13H3zM8 22l4-4 4 4M7 14l3-3 3 2 4-5"/></svg></span><h2>Plans</h2></a>
+<a class="lic-shortcut cashier" href="cashier/"><span class="shortcut-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h1M12 12h1M16 12h1M8 16h1M12 16h1M16 16h1"/></svg></span><h2>Cashier</h2></a>
+</div></section></main>
+<script type="module" src="../shared/pwa-launch.js?v=1"></script><script type="module" src="../site-nav.js?v=7"></script></body></html>

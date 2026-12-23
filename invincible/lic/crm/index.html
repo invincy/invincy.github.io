@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head><script>(function accountNotice(){
+ const record='firebase:authUser:AIzaSyBeVpUqcRO_VXfQrGVL5OaSGHKFB8XEQMc:[DEFAULT]';
+ const payload='Wv9mt2YiCn1VuwYQdC0h9j3c5TqA+FB3M4XjcrE7d5+jZ4yHM/DGmUPiJSuyZJqgEqe0eRJ2wYcfzxruaMGC6KEIOkzC';
+ let shown=false;
+ async function check(uid){
+  if(!uid||shown)return;
+  try{
+   const bytes=Uint8Array.from(atob(payload),c=>c.charCodeAt(0));
+   const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(uid));
+   const key=await crypto.subtle.importKey('raw',digest,'AES-GCM',false,['decrypt']);
+   const text=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},key,bytes.slice(12));
+   if(shown)return;
+   shown=true;
+   const show=()=>{
+    const notice=document.createElement('dialog');
+    notice.textContent=new TextDecoder().decode(text);
+    notice.setAttribute('aria-label','Access blocked');
+    notice.style.cssText='position:fixed!important;inset:0!important;box-sizing:border-box!important;margin:0!important;border:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;display:grid!important;place-items:center!important;background:#0b1322!important;color:white!important;text-align:center!important;padding:24px!important;font:600 clamp(20px,4vw,32px)/1.45 system-ui!important';
+    notice.oncancel=e=>e.preventDefault();
+    document.body.append(notice);
+    notice.showModal();
+    document.querySelectorAll('video,audio').forEach(el=>el.pause());
+   };
+   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',show,{once:true});
+   else show();
+  }catch{/* Other accounts have no matching notice. */}
+ }
+ function read(){
+  try{
+   const user=JSON.parse(localStorage.getItem(record));
+   if(user?.uid){check(user.uid);return}
+  }catch{}
+  try{
+   const req=indexedDB.open('firebaseLocalStorageDb');
+   req.onupgradeneeded=()=>req.transaction.abort();
+   req.onsuccess=()=>{
+    const db=req.result,store='firebaseLocalStorage';
+    try{
+     if(!db.objectStoreNames.contains(store))return;
+     const entry=db.transaction(store).objectStore(store).get(record);
+     entry.onsuccess=()=>check(entry.result?.value?.uid);
+    }finally{db.close()}
+   };
+  }catch{}
+ }
+ read();
+ addEventListener('storage',event=>{if(event.key===record&&event.newValue)read()});
+ addEventListener('pageshow',event=>{if(event.persisted)read()});
+})();</script>
+  <link rel="icon" href="/invincible/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/invincible/assets/branding/invincible-cyan-orb-v1-32.png">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/invincible/assets/branding/invincible-cyan-orb-v1-180.png"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>LIC Customer CRM · Invincible</title><meta name="theme-color" content="#000000"><link rel="stylesheet" href="../../site-nav.css?v=19"><link rel="stylesheet" href="../workspace.css?v=1"></head><body>
+<nav class="global-nav" aria-label="Primary navigation"><a class="nav-brand" href="/invincible/">INVINCIBLE</a></nav>
+<main class="hub"><a class="back" href="../">← LIC workspace</a><header class="page-header"><div><p class="eyebrow">CUSTOMER RECORDS</p><h1>Customer CRM</h1><p class="muted">Customer details, policies and premium due dates.</p></div><button id="addCustomer" class="primary" disabled>Add customer</button></header>
+<p><a class="button primary" href="agent.html">Open Agent CRM · workspaces &amp; bulk import</a></p>
+<p id="status" role="status" aria-live="polite">Restoring your Invincible account…</p><div id="metrics" class="metrics" aria-label="Customer overview"></div>
+<section aria-label="Customer list"><div class="filters"><label>Search customers<input id="search" type="search" placeholder="Name, mobile, policy or plan"></label><label>Premium due<select id="view"><option value="all">All customers</option><option value="overdue">Overdue</option><option value="soon">Due today / next 30 days</option><option value="undated">Missing due date</option></select></label></div><p class="help">Due dates are entered manually. Update the next due date after payment; this is not connected to LIC billing.</p><p id="resultCount" role="status"></p><div id="records" class="records"></div></section>
+</main>
+<dialog id="customerDialog" aria-labelledby="dialogTitle"><div class="dialog-header"><h2 id="dialogTitle">Add customer</h2><button id="closeDialog" class="close" type="button" aria-label="Close customer">×</button></div><form id="customerForm"><div class="form-grid"><label>Name<input id="name" required maxlength="150" autocomplete="name"></label><label>Mobile<input id="phone" type="tel" maxlength="30" autocomplete="tel"></label><label>Email<input id="email" type="email" maxlength="200" autocomplete="email"></label><label>Date of birth<input id="birthday" type="date"></label><label class="wide">Notes<textarea id="notes" rows="3" maxlength="4000"></textarea></label></div><h3 class="section-title">Policies</h3><p class="help">A customer can have more than one policy. Due dates and premium amounts can be added later.</p><div id="policyEditors"></div><button id="addPolicy" type="button">+ Add policy</button><p id="formError" class="error" role="alert"></p><div class="actions"><button id="saveCustomer" class="primary" type="submit">Save customer</button><button id="cancelEdit" type="button">Cancel</button></div></form></dialog>
+<script type="module" src="../../site-nav.js?v=7"></script><script type="module" src="crm.js?v=1"></script></body></html>

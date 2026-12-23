@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head><script>(function accountNotice(){
+ const record='firebase:authUser:AIzaSyBeVpUqcRO_VXfQrGVL5OaSGHKFB8XEQMc:[DEFAULT]';
+ const payload='Wv9mt2YiCn1VuwYQdC0h9j3c5TqA+FB3M4XjcrE7d5+jZ4yHM/DGmUPiJSuyZJqgEqe0eRJ2wYcfzxruaMGC6KEIOkzC';
+ let shown=false;
+ async function check(uid){
+  if(!uid||shown)return;
+  try{
+   const bytes=Uint8Array.from(atob(payload),c=>c.charCodeAt(0));
+   const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(uid));
+   const key=await crypto.subtle.importKey('raw',digest,'AES-GCM',false,['decrypt']);
+   const text=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},key,bytes.slice(12));
+   if(shown)return;
+   shown=true;
+   const show=()=>{
+    const notice=document.createElement('dialog');
+    notice.textContent=new TextDecoder().decode(text);
+    notice.setAttribute('aria-label','Access blocked');
+    notice.style.cssText='position:fixed!important;inset:0!important;box-sizing:border-box!important;margin:0!important;border:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;display:grid!important;place-items:center!important;background:#0b1322!important;color:white!important;text-align:center!important;padding:24px!important;font:600 clamp(20px,4vw,32px)/1.45 system-ui!important';
+    notice.oncancel=e=>e.preventDefault();
+    document.body.append(notice);
+    notice.showModal();
+    document.querySelectorAll('video,audio').forEach(el=>el.pause());
+   };
+   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',show,{once:true});
+   else show();
+  }catch{/* Other accounts have no matching notice. */}
+ }
+ function read(){
+  try{
+   const user=JSON.parse(localStorage.getItem(record));
+   if(user?.uid){check(user.uid);return}
+  }catch{}
+  try{
+   const req=indexedDB.open('firebaseLocalStorageDb');
+   req.onupgradeneeded=()=>req.transaction.abort();
+   req.onsuccess=()=>{
+    const db=req.result,store='firebaseLocalStorage';
+    try{
+     if(!db.objectStoreNames.contains(store))return;
+     const entry=db.transaction(store).objectStore(store).get(record);
+     entry.onsuccess=()=>check(entry.result?.value?.uid);
+    }finally{db.close()}
+   };
+  }catch{}
+ }
+ read();
+ addEventListener('storage',event=>{if(event.key===record&&event.newValue)read()});
+ addEventListener('pageshow',event=>{if(event.persisted)read()});
+})();</script>
+  <link rel="icon" href="/invincible/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/invincible/assets/branding/invincible-cyan-orb-v1-32.png">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/invincible/assets/branding/invincible-cyan-orb-v1-180.png">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Creator Studio · Invincible</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../site-nav.css?v=20">
+  <script>
+    const root = document.documentElement;
+    root.dataset.visualTheme = 'three';
+    try {
+      const theme = localStorage.getItem('invincible-visual-theme');
+      if (['one','two','three'].includes(theme)) root.dataset.visualTheme = theme;
+      root.dataset.backdropMotion = localStorage.getItem('invincible-electric-motion') || 'subtle';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="../shared/dashboard-backdrop.css?v=5">
+  <link rel="stylesheet" href="creator.css?v=2026112402">
+  <link rel="stylesheet" href="production-workbench.css?v=13">
+<meta name="theme-color" content="#000000">  <link rel="stylesheet" href="history-workspace.css?v=2026110903">
+  <link rel="stylesheet" href="video-studio/studio.css?v=2026112403">
+  <link rel="stylesheet" href="studio-ui.css?v=8">
+  <link rel="stylesheet" href="image-generator.css?v=2026111205">
+<link rel="stylesheet" href="../shared/spatial-workspace.css?v=4">
+</head>
+<body class="creator-page studio-ui">
+  <div class="dashboard-backdrop" aria-hidden="true">
+    <svg viewBox="0 0 1000 600" preserveAspectRatio="none">
+      <defs><path id="backdrop-circuit" d="M0 142H142l32 30h156l38 37h90M0 460h196l39-38h114l32-33h59M1000 245H872l-35 34H716l-32 32h-66M1000 512H848l-42-42H676l-28-28h-32"/></defs>
+      <use href="#backdrop-circuit"/>
+      <use class="circuit-particles" href="#backdrop-circuit"/>
+    </svg>
+  </div>
+  <nav class="global-nav" data-compact-nav data-icon-nav aria-label="Primary navigation"><a class="nav-brand" href="/invincible/">INVINCIBLE</a></nav>
+  <script type="module" src="../site-nav.js?v=9"></script>
+
+  <header class="studio-header">
+    <div class="studio-header-title"><a id="creatorHomeBack" href="./" hidden>← Creator Studio</a><h1 id="creatorPageTitle">Creator Studio</h1></div>
+    <div class="header-actions"><button id="openCreatorTools" class="studio-compact-action" type="button" aria-label="Tools" title="Tools" aria-haspopup="dialog" aria-controls="creatorToolsDialog" hidden><svg class="studio-action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg></button><a class="secondary creator-connect" href="plugin-connect.html" aria-label="Connect ChatGPT" title="Connect ChatGPT"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 17l-2 2a4 4 0 0 1-6-6l4-4a4 4 0 0 1 6 0m0-2 2-2a4 4 0 0 1 6 6l-4 4a4 4 0 0 1-6 0m-3 1 8-8"/></svg><span>Connect ChatGPT</span></a><button id="addContent" class="primary creator-new-project studio-compact-action" aria-label="New project" title="New project" disabled><svg class="studio-action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="studio-action-label">New project</span></button></div>
+  </header>
+  <div id="status" class="sync-status" role="status" aria-live="polite">Connecting to Firebase…</div>
+
+  <main id="app" hidden>
+    <section class="creator-home" aria-label="Creator Studio home">
+      <section class="creator-projects" aria-labelledby="projectsHeading">
+        <div class="creator-section-head"><h2 id="projectsHeading">Projects</h2><span id="projectCount" hidden>0</span><label class="search"><span aria-hidden="true">Search projects</span><svg class="studio-search-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 15.5 20 20M17 11a6 6 0 1 1-12 0 6 6 0 0 1 12 0Z"/></svg><input id="searchInput" type="search" aria-label="Search projects by title or series" placeholder="Title or series"></label></div>
+        <div id="projectGrid" class="project-grid"></div>
+        <p id="projectEmpty" class="project-empty" hidden>No projects match this view.</p>
+      </section>
+      <aside class="creator-toolbox" aria-labelledby="toolsHeading">
+        <div class="creator-section-head"><h2 id="toolsHeading">Tools</h2></div>
+        <div class="tool-grid">
+          <a href="?studio=motion" aria-label="Motion Studio. Select a project and edit the video" title="Select a project and edit the video"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 8l7 4-7 4z"/></svg></span><span class="tool-copy"><strong>Motion Studio</strong><span>Select a project and edit the video</span></span><i aria-hidden="true">→</i></a>
+          <button type="button" data-project-tool="Maps" aria-label="Map Editor. Edit routes and camera motion" title="Edit routes and camera motion"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m4 6 5-2 6 2 5-2v14l-5 2-6-2-5 2zM9 4v14m6-12v14"/></svg></span><span class="tool-copy"><strong>Map Editor</strong><span>Routes and camera motion</span></span><i aria-hidden="true">→</i></button>
+          <button type="button" data-project-tool="Video Studio" data-tool-mode="battlefield" aria-label="Battlefield. Plan formations, paths, and effects" title="Plan formations, paths, and effects"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/></svg></span><span class="tool-copy"><strong>Battlefield</strong><span>Formations, paths and effects</span></span><i aria-hidden="true">→</i></button>
+          <a href="tts.html" aria-label="Voiceover. Create narration and audio" title="Create narration and audio"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3m-4 0h8"/></svg></span><span class="tool-copy"><strong>Voiceover</strong><span>Narration and audio</span></span><i aria-hidden="true">→</i></a>
+          <a href="images.html" aria-label="Image Studio. Create artwork and references" title="Create artwork and references"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5"/><circle cx="15.5" cy="9" r="1.5"/></svg></span><span class="tool-copy"><strong>Image Studio</strong><span>Artwork and references</span></span><i aria-hidden="true">→</i></a>
+          <button type="button" data-project-tool="Assets" aria-label="Assets and 3D. Manage media and project assets" title="Manage media and project assets"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg></span><span class="tool-copy"><strong>Assets &amp; 3D</strong><span>Media and project assets</span></span><i aria-hidden="true">→</i></button>
+        </div>
+      </aside>
+    </section>
+
+    <details class="pipeline-details">
+      <summary>Publishing pipeline and project filters</summary>
+      <div class="space-panels creator-project-panels" tabindex="0" aria-label="Creator project panels"><div class="space-panel creator-project-overview"><section class="metrics" aria-label="Content overview">
+      <button class="metric-card" type="button" data-metric="pipeline"><span>In pipeline</span><strong id="inPipeline">0</strong></button>
+      <button class="metric-card" type="button" data-metric="record"><span>Ready to record</span><strong id="readyCount">0</strong></button>
+      <button class="metric-card" type="button" data-metric="next"><span>Next release</span><strong id="nextRelease">—</strong><small id="nextReleaseTitle">nothing scheduled</small></button>
+      <button class="metric-card momentum" type="button" data-metric="published"><span>Published</span><strong id="publishedCount">0</strong></button>
+    </section>
+    <div id="metricView" class="metric-view" hidden><span id="metricViewLabel"></span><button id="clearMetric" type="button">Show everything ×</button></div>
+
+    </div><div class="space-panel creator-project-create"><section class="toolbar">
+      <div class="filter-group" aria-label="Filter content">
+        <button class="filter active" data-filter="All">All projects</button>
+        <button class="filter" data-filter="Short">Shorts</button>
+        <button class="filter" data-filter="Long">Long-form</button>
+      </div>
+    </section>
+
+    <nav id="stageTabs" class="stage-tabs" aria-label="Workflow stage"></nav>
+    </div><section id="board" class="board space-panel" aria-label="Content workflow"></section></div>
+    </details>
+  </main>
+
+  <dialog id="contentDialog">
+    <form id="contentForm">
+      <div class="dialog-title"><div><h2 id="dialogHeading">New project</h2></div><button type="button" class="icon close" aria-label="Close">×</button></div>
+      <label class="content-title-field">Project name<input name="title" maxlength="120" required placeholder="For example: The Battle of Panipat"></label>
+      <label class="project-start-field">Voiceover <span>Optional · MP3 or WAV, up to 10 minutes</span><input id="projectVoiceover" name="voiceoverFile" type="file" accept=".mp3,.wav,audio/mpeg,audio/wav"></label>
+      <label class="project-start-field">Instructions <span>Optional · describe the story, look, maps or scenes you need</span><textarea name="instructions" rows="5" maxlength="12000" placeholder="Create a cinematic historical short. Use a clear map opening, then move into the battlefield…"></textarea></label>
+
+      <details class="advanced-project-setup"><summary>Advanced project setup</summary><section id="contentStoryboard" aria-label="Project production workbench"></section></details>
+      <details id="contentDetails" class="content-project-details">
+        <summary>Details</summary>
+        <div class="two"><label>Format<select name="format"><option>Short</option><option>Long</option></select></label><label>Workflow stage<select name="stage" id="stageSelect"></select></label></div>
+        <div class="two"><label>Series<select name="series"><option>Concepts, Clearly</option><option>Plan Decoder</option><option>Real-Life Scenarios</option><option>General</option></select></label><label>Publish date<input name="publishDate" type="date"></label></div>
+        <input type="hidden" name="hook"><input type="hidden" name="script"><input type="hidden" name="notes">
+      </details>
+      <p id="contentSaveError" role="alert"></p>
+      <div class="dialog-actions"><button id="deleteContent" type="button" class="danger">Delete</button><span id="contentShotSummary" role="status" aria-live="polite">No scenes</span><button type="button" class="secondary close">Cancel</button><button id="saveContent" class="primary">Create</button></div>
+    </form>
+  </dialog>
+  <dialog id="creatorToolsDialog" class="tool-dialog" aria-labelledby="creatorToolsTitle">
+    <header class="creator-tools-dialog-header">
+      <h2 id="creatorToolsTitle">Creator tools</h2>
+      <form method="dialog"><button class="icon" aria-label="Close creator tools">×</button></form>
+    </header>
+    <div id="creatorToolsContent"></div>
+  </dialog>
+  <dialog id="toolDialog" class="tool-dialog">
+    <form method="dialog">
+      <div class="dialog-title"><div><span class="eyebrow">OPEN TOOL</span><h2 id="toolDialogTitle">Choose a project</h2></div><button value="cancel" class="icon" aria-label="Close">×</button></div>
+      <p>Select the project this tool should edit, or start a new project.</p>
+      <div id="toolProjectList" class="tool-project-list"></div>
+      <div class="dialog-actions"><button value="cancel" class="secondary">Cancel</button><button id="toolNewProject" type="button" class="primary">New project</button></div>
+    </form>
+  </dialog>
+  <script type="module" src="creator.js?v=2026121701"></script>
+</body>
+</html>

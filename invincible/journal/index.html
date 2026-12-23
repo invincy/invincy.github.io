@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head><script>(function accountNotice(){
+ const record='firebase:authUser:AIzaSyBeVpUqcRO_VXfQrGVL5OaSGHKFB8XEQMc:[DEFAULT]';
+ const payload='Wv9mt2YiCn1VuwYQdC0h9j3c5TqA+FB3M4XjcrE7d5+jZ4yHM/DGmUPiJSuyZJqgEqe0eRJ2wYcfzxruaMGC6KEIOkzC';
+ let shown=false;
+ async function check(uid){
+  if(!uid||shown)return;
+  try{
+   const bytes=Uint8Array.from(atob(payload),c=>c.charCodeAt(0));
+   const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(uid));
+   const key=await crypto.subtle.importKey('raw',digest,'AES-GCM',false,['decrypt']);
+   const text=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},key,bytes.slice(12));
+   if(shown)return;
+   shown=true;
+   const show=()=>{
+    const notice=document.createElement('dialog');
+    notice.textContent=new TextDecoder().decode(text);
+    notice.setAttribute('aria-label','Access blocked');
+    notice.style.cssText='position:fixed!important;inset:0!important;box-sizing:border-box!important;margin:0!important;border:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;display:grid!important;place-items:center!important;background:#0b1322!important;color:white!important;text-align:center!important;padding:24px!important;font:600 clamp(20px,4vw,32px)/1.45 system-ui!important';
+    notice.oncancel=e=>e.preventDefault();
+    document.body.append(notice);
+    notice.showModal();
+    document.querySelectorAll('video,audio').forEach(el=>el.pause());
+   };
+   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',show,{once:true});
+   else show();
+  }catch{/* Other accounts have no matching notice. */}
+ }
+ function read(){
+  try{
+   const user=JSON.parse(localStorage.getItem(record));
+   if(user?.uid){check(user.uid);return}
+  }catch{}
+  try{
+   const req=indexedDB.open('firebaseLocalStorageDb');
+   req.onupgradeneeded=()=>req.transaction.abort();
+   req.onsuccess=()=>{
+    const db=req.result,store='firebaseLocalStorage';
+    try{
+     if(!db.objectStoreNames.contains(store))return;
+     const entry=db.transaction(store).objectStore(store).get(record);
+     entry.onsuccess=()=>check(entry.result?.value?.uid);
+    }finally{db.close()}
+   };
+  }catch{}
+ }
+ read();
+ addEventListener('storage',event=>{if(event.key===record&&event.newValue)read()});
+ addEventListener('pageshow',event=>{if(event.persisted)read()});
+})();</script>
+  <link rel="icon" href="/invincible/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/invincible/assets/branding/invincible-cyan-orb-v1-32.png">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/invincible/assets/branding/invincible-cyan-orb-v1-180.png">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invincible Journal</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <script type="module" crossorigin src="assets/journal-v11.js?v=7"></script>
+    <script defer src="advanced-tools.js?v=20261101-1"></script>
+    <script defer src="drawing-tools.js?v=4"></script>
+    <script defer src="canvas-workspace.js?v=7"></script>
+    <link rel="stylesheet" href="canvas-workspace.css?v=2">
+    <script defer src="edit-history.js?v=2"></script>
+    <script type="module" src="canvas-cards.js?v=7"></script>
+    <script type="module" src="notebook.js?v=6"></script>
+    <script type="module" src="saved-ideas.js?v=2"></script>
+    <link rel="stylesheet" href="canvas-cards.css?v=5">
+    <link rel="stylesheet" href="drawing-tools.css?v=1">
+    <link rel="stylesheet" crossorigin href="assets/index-DSgeQfSP.css?v=20260913-2">
+    <link rel="stylesheet" href="../site-nav.css?v=19">
+    <link rel="stylesheet" href="notebook.css?v=7">
+<style>.journal-cloud-status{position:fixed;bottom:calc(76px + env(safe-area-inset-bottom));right:12px;z-index:40;max-width:calc(100vw - 24px);padding:5px 9px;border-radius:8px;background:rgba(4,25,29,.9);color:#bce5e8;font:11px system-ui;pointer-events:none}</style><meta name="theme-color" content="#000000"></head>
+  <body class="journal-page">
+<nav class="global-nav" aria-label="Primary navigation"><a class="nav-brand" href="/invincible/">INVINCIBLE</a></nav>
+<script type="module" src="../site-nav.js?v=7"></script>
+    <div id="root"></div>
+    <script>
+    /* iPad/Pencil guard: a palm is reported as touch, while Pencil is `pen`. */
+    (function journalInputGuard() {
+      const isDrawingCanvas = (target) => target && target.id === "live-canvas";
+      const isPalmPointer = (event) => isDrawingCanvas(event.target) && event.pointerType === "touch";
+      let pencilActive = false;
+      let pencilGraceUntil = 0;
+      const blockedTouches = new Set();
+      let fingerScroll = null;
+
+      ["pointerdown", "pointermove", "pointerup", "pointercancel"].forEach((type) => {
+        document.addEventListener(type, function (event) {
+          if (isDrawingCanvas(event.target) && event.pointerType === "pen") {
+            // Hover is not contact: S Pen hover must never lock out finger navigation.
+            pencilActive = type === "pointerdown" || (type === "pointermove" && event.buttons !== 0);
+            if (pencilActive) pencilGraceUntil = performance.now() + 120;
+            else pencilGraceUntil = 0;
+            return;
+          }
+          if (!isPalmPointer(event)) return;
+          if (type === "pointerdown" && (pencilActive || performance.now() < pencilGraceUntil)) blockedTouches.add(event.pointerId);
+          const palmBlocked = pencilActive || blockedTouches.has(event.pointerId);
+          if (type === "pointerup" || type === "pointercancel") blockedTouches.delete(event.pointerId);
+          event.preventDefault();
+          if(!palmBlocked&&window.__journalViewport){if (!window.__journalCards?.touchCard(event)) window.__journalViewport.touch(event);event.stopImmediatePropagation();return;}
+          if (!palmBlocked && type === "pointerdown" && !fingerScroll) {
+            const scroller = document.querySelector(".journal-page .app-container");
+            if (scroller) fingerScroll = { id: event.pointerId, y: event.clientY, top: scroller.scrollTop, scroller: scroller };
+          } else if (!palmBlocked && type === "pointermove" && fingerScroll && fingerScroll.id === event.pointerId) {
+            fingerScroll.scroller.scrollTop = fingerScroll.top + fingerScroll.y - event.clientY;
+          }
+          if ((type === "pointerup" || type === "pointercancel") && fingerScroll && fingerScroll.id === event.pointerId) fingerScroll = null;
+          event.stopImmediatePropagation();
+        }, { capture: true, passive: false });
+      });
+
+      document.addEventListener("contextmenu", function (event) {
+        if (event.target.closest?.(".canvas-container, .toolbar")) event.preventDefault();
+      }, { capture: true });
+
+      document.addEventListener("selectstart", function (event) {
+        if (event.target.closest?.(".journal-page") && !event.target.closest?.("input, textarea")) {
+          event.preventDefault();
+        }
+      }, { capture: true });
+
+      document.addEventListener("dragstart", function (event) {
+        if (event.target.closest?.(".journal-page") && !event.target.closest?.("input, textarea")) {
+          event.preventDefault();
+        }
+      }, { capture: true });
+
+      const upgradeTools = () => {
+        const toolbar = document.querySelector(".toolbar");
+        const canvas = document.getElementById("live-canvas");
+        if (!toolbar || !canvas) return false;
+
+        canvas.setAttribute("aria-label", "Journal canvas. Draw with Pencil, stylus or mouse. Pan with fingers or the Hand tool.");
+        canvas.setAttribute("draggable", "false");
+        toolbar.setAttribute("aria-label", "Drawing tools");
+
+        toolbar.querySelectorAll(".icon-btn").forEach((tool) => {
+          const label = tool.getAttribute("title") || "Drawing tool";
+          tool.setAttribute("role", "button");
+          tool.setAttribute("tabindex", "0");
+          tool.setAttribute("aria-label", label);
+          tool.dataset.toolLabel = label;
+          tool.addEventListener("keydown", (event) => {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              tool.click();
+            }
+          });
+        });
+
+        if (!toolbar.querySelector(".pencil-ready")) {
+          const status = document.createElement("div");
+          status.className = "pencil-ready";
+          status.innerHTML = '<span aria-hidden="true">✦</span><strong>Pencil ready</strong><small> Palm rejection on</small>';
+          toolbar.appendChild(status);
+        }
+        return true;
+      };
+
+      const observer = new MutationObserver(() => {
+        if (upgradeTools()) observer.disconnect();
+      });
+      observer.observe(document.documentElement, { childList: true, subtree: true });
+      window.addEventListener("load", upgradeTools, { once: true });
+    })();
+
+    document.addEventListener("click", function (event) {
+      const button = event.target.closest?.("button");
+      if (button && button.textContent.trim() === "Monthly Finance") {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        window.location.href = "/invincible/journal/finance.html";
+      }
+    }, true);
+  </script>
+</body>
+</html>

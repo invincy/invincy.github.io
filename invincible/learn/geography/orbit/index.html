@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><script>(function accountNotice(){
+ const record='firebase:authUser:AIzaSyBeVpUqcRO_VXfQrGVL5OaSGHKFB8XEQMc:[DEFAULT]';
+ const payload='Wv9mt2YiCn1VuwYQdC0h9j3c5TqA+FB3M4XjcrE7d5+jZ4yHM/DGmUPiJSuyZJqgEqe0eRJ2wYcfzxruaMGC6KEIOkzC';
+ let shown=false;
+ async function check(uid){
+  if(!uid||shown)return;
+  try{
+   const bytes=Uint8Array.from(atob(payload),c=>c.charCodeAt(0));
+   const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(uid));
+   const key=await crypto.subtle.importKey('raw',digest,'AES-GCM',false,['decrypt']);
+   const text=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},key,bytes.slice(12));
+   if(shown)return;
+   shown=true;
+   const show=()=>{
+    const notice=document.createElement('dialog');
+    notice.textContent=new TextDecoder().decode(text);
+    notice.setAttribute('aria-label','Access blocked');
+    notice.style.cssText='position:fixed!important;inset:0!important;box-sizing:border-box!important;margin:0!important;border:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;display:grid!important;place-items:center!important;background:#0b1322!important;color:white!important;text-align:center!important;padding:24px!important;font:600 clamp(20px,4vw,32px)/1.45 system-ui!important';
+    notice.oncancel=e=>e.preventDefault();
+    document.body.append(notice);
+    notice.showModal();
+    document.querySelectorAll('video,audio').forEach(el=>el.pause());
+   };
+   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',show,{once:true});
+   else show();
+  }catch{/* Other accounts have no matching notice. */}
+ }
+ function read(){
+  try{
+   const user=JSON.parse(localStorage.getItem(record));
+   if(user?.uid){check(user.uid);return}
+  }catch{}
+  try{
+   const req=indexedDB.open('firebaseLocalStorageDb');
+   req.onupgradeneeded=()=>req.transaction.abort();
+   req.onsuccess=()=>{
+    const db=req.result,store='firebaseLocalStorage';
+    try{
+     if(!db.objectStoreNames.contains(store))return;
+     const entry=db.transaction(store).objectStore(store).get(record);
+     entry.onsuccess=()=>check(entry.result?.value?.uid);
+    }finally{db.close()}
+   };
+  }catch{}
+ }
+ read();
+ addEventListener('storage',event=>{if(event.key===record&&event.newValue)read()});
+ addEventListener('pageshow',event=>{if(event.persisted)read()});
+})();</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071323"><title>Satellite Orbits · Invincible Learn</title>
+<link rel="stylesheet" href="orbit.css"></head>
+<body>
+<header><a href="../../index.html?subject=geography">‹ Geography</a><strong>Satellite Orbits</strong><button id="menu" aria-label="Chapters and sources">Chapters ☰</button></header>
+<main>
+ <video id="film" playsinline preload="metadata" poster="cover.webp" hidden aria-label="How satellites stay in orbit"><source src="orbit.mp4" type="video/mp4"><track label="Hindi + English" kind="captions" srclang="hi" src="orbit.vtt"></video>
+ <section id="lab" hidden><h2 id="headline"></h2><canvas aria-hidden="true"></canvas><p id="explain" aria-live="polite"></p></section>
+ <section id="home">
+  <div class="hero"><small>GPS &nbsp; / &nbsp; 1:19</small><h1>How satellites<br>stay in orbit</h1><button id="start">▶ &nbsp; Watch lesson</button></div>
+  <div class="list"><h2>Chapters</h2><nav id="chapters"></nav></div>
+ </section>
+ <div id="message" role="status" hidden></div>
+</main>
+<footer hidden>
+ <div id="progress"><label id="parameter" for="range"></label><input type="range" id="range"><output id="value" for="range"></output></div>
+ <div id="controls"><button id="back" aria-label="Previous chapter">‹</button><button id="watch">Watch</button><button id="explore">Explore</button><button id="replay" aria-label="Replay chapter">↻</button><button id="cc" aria-label="Captions">CC</button><button id="next" aria-label="Next chapter">›</button></div>
+</footer>
+<dialog><button id="close" aria-label="Close">×</button><h2>Chapters</h2><nav id="jump"></nav>
+<p>Watch the film or pause to explore. The launch is illustrative, not a GPS mission. Graphics are schematic.</p>
+<a href="https://www.gps.gov/space-segment">GPS orbits</a> · <a href="https://www.nist.gov/how-do-you-measure-it/how-do-you-measure-your-location-using-gps">Positioning</a> · <a href="https://www.isro.gov.in/Launchers.html">ISRO</a>
+<button id="overview">Lesson overview</button></dialog>
+<script type="module" src="orbit.js"></script></body></html>

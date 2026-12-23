@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head><script>(function accountNotice(){
+ const record='firebase:authUser:AIzaSyBeVpUqcRO_VXfQrGVL5OaSGHKFB8XEQMc:[DEFAULT]';
+ const payload='Wv9mt2YiCn1VuwYQdC0h9j3c5TqA+FB3M4XjcrE7d5+jZ4yHM/DGmUPiJSuyZJqgEqe0eRJ2wYcfzxruaMGC6KEIOkzC';
+ let shown=false;
+ async function check(uid){
+  if(!uid||shown)return;
+  try{
+   const bytes=Uint8Array.from(atob(payload),c=>c.charCodeAt(0));
+   const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(uid));
+   const key=await crypto.subtle.importKey('raw',digest,'AES-GCM',false,['decrypt']);
+   const text=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},key,bytes.slice(12));
+   if(shown)return;
+   shown=true;
+   const show=()=>{
+    const notice=document.createElement('dialog');
+    notice.textContent=new TextDecoder().decode(text);
+    notice.setAttribute('aria-label','Access blocked');
+    notice.style.cssText='position:fixed!important;inset:0!important;box-sizing:border-box!important;margin:0!important;border:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;display:grid!important;place-items:center!important;background:#0b1322!important;color:white!important;text-align:center!important;padding:24px!important;font:600 clamp(20px,4vw,32px)/1.45 system-ui!important';
+    notice.oncancel=e=>e.preventDefault();
+    document.body.append(notice);
+    notice.showModal();
+    document.querySelectorAll('video,audio').forEach(el=>el.pause());
+   };
+   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',show,{once:true});
+   else show();
+  }catch{/* Other accounts have no matching notice. */}
+ }
+ function read(){
+  try{
+   const user=JSON.parse(localStorage.getItem(record));
+   if(user?.uid){check(user.uid);return}
+  }catch{}
+  try{
+   const req=indexedDB.open('firebaseLocalStorageDb');
+   req.onupgradeneeded=()=>req.transaction.abort();
+   req.onsuccess=()=>{
+    const db=req.result,store='firebaseLocalStorage';
+    try{
+     if(!db.objectStoreNames.contains(store))return;
+     const entry=db.transaction(store).objectStore(store).get(record);
+     entry.onsuccess=()=>check(entry.result?.value?.uid);
+    }finally{db.close()}
+   };
+  }catch{}
+ }
+ read();
+ addEventListener('storage',event=>{if(event.key===record&&event.newValue)read()});
+ addEventListener('pageshow',event=>{if(event.persisted)read()});
+})();</script>
+  <link rel="icon" href="/invincible/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/invincible/assets/branding/invincible-cyan-orb-v1-32.png">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/invincible/assets/branding/invincible-cyan-orb-v1-180.png">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>Content Project · Invincible</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../site-nav.css?v=19">
+  <link rel="stylesheet" href="../shared/dashboard-backdrop.css?v=5">
+  <link rel="stylesheet" href="project.css?v=2026112403">
+  <link rel="stylesheet" href="video-studio/editor-shell.css?v=2026112302">
+  <link rel="stylesheet" href="storyboard.css?v=5">
+  <link rel="stylesheet" href="production-workbench.css?v=13">
+  <link rel="stylesheet" href="history-workspace.css?v=2026110903">
+  <link rel="stylesheet" href="video-studio/studio.css?v=2026112403">
+  <link rel="stylesheet" href="studio-ui.css?v=8">
+  <link rel="stylesheet" href="image-generator.css?v=2026111205">
+<link rel="stylesheet" href="../shared/spatial-workspace.css?v=4">
+</head>
+<body class="project-page studio-ui">
+  <script>
+    document.documentElement.dataset.visualTheme = 'one';
+    try {
+      const theme = localStorage.getItem('invincible-visual-theme');
+      if (['one','two','three'].includes(theme)) document.documentElement.dataset.visualTheme = theme;
+      document.documentElement.dataset.backdropMotion = localStorage.getItem('invincible-electric-motion') || 'subtle';
+    } catch {}
+  </script>
+  <div class="dashboard-backdrop" aria-hidden="true">
+    <svg viewBox="0 0 1000 600" preserveAspectRatio="none">
+      <defs><path id="backdrop-circuit" d="M0 142H142l32 30h156l38 37h90M0 460h196l39-38h114l32-33h59M1000 245H872l-35 34H716l-32 32h-66M1000 512H848l-42-42H676l-28-28h-32"/></defs>
+      <use href="#backdrop-circuit"/>
+      <use class="circuit-particles" href="#backdrop-circuit"/>
+    </svg>
+  </div>
+  <nav class="global-nav" data-compact-nav data-icon-nav aria-label="Primary navigation"><a class="nav-brand" href="/invincible/">INVINCIBLE</a></nav>
+  <script type="module" src="../site-nav.js?v=9"></script>
+
+  <header class="project-header">
+    <a class="project-icon back" href="/invincible/creator/" title="Back to projects" aria-label="Back to projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg></a>
+    <div class="project-title-controls">
+      <h1><button id="projectTitle" type="button" title="Rename project" disabled>Loading…</button></h1>
+      <form id="renameProjectForm" hidden>
+        <input id="projectTitleInput" aria-label="Project name" maxlength="300" required>
+        <button type="submit">Save name</button>
+      </form>
+      <details id="recentProjects">
+        <summary aria-label="Recent projects" title="Recent projects">▾</summary>
+        <div class="project-recent-menu">
+          <a href="project.html?draft=1">New untitled project</a>
+          <div id="recentProjectList" aria-live="polite"></div>
+        </div>
+      </details>
+    </div>
+    <div class="project-stats" aria-label="Project progress">
+      <span title="Scenes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg><strong id="sceneCount" aria-label="Scene count">0</strong></span>
+      <span title="Runtime"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><strong id="totalDuration" aria-label="Runtime">0s</strong></span>
+      <span title="Project completion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg><strong id="sceneProgress" aria-label="Project completion">0%</strong></span>
+    </div>
+    <span id="accessIndicator" class="project-icon" role="img" title="Private project" aria-label="Private project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
+    <button id="shareProject" class="project-icon" type="button" title="Share project" aria-label="Share project" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 10 6-4M9 14l6 4"/></svg></button>
+    <span id="syncIndicator" class="project-icon" role="img" data-state="pending" title="Connecting" aria-label="Connecting"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a9 9 0 0 1 15-5l3 3M21 3v5h-5M21 14A9 9 0 0 1 6 19l-3-3m0 5v-5h5"/></svg></span>
+  </header>
+  <div class="project-progress" aria-hidden="true"><span id="projectProgressBar"></span></div>
+  <nav class="project-workspace-nav" aria-label="Project tools">
+    <button type="button" data-project-area="Voiceover"><span aria-hidden="true">1</span> Script</button>
+    <button type="button" data-project-area="Storyboard"><span aria-hidden="true">2</span> Sync plan</button>
+    <button type="button" data-project-area="Video Studio" data-tool-mode="map-review"><span aria-hidden="true">3</span> Review maps</button>
+    <button type="button" data-project-area="Video Studio"><span aria-hidden="true">4</span> Motion &amp; export</button>
+    <div id="projectExtras">
+      <button type="button" data-project-area="Video Studio" data-tool-mode="quick-preview"><span aria-hidden="true">▶</span> Quick scene preview</button>
+      <button type="button" data-project-area="Maps">Map Editor</button>
+      <button type="button" data-project-area="Video Studio" data-tool-mode="battlefield">Battlefield Editor</button>
+      <button type="button" data-project-area="Assets">Assets &amp; 3D</button>
+      <a href="images.html">Image Studio</a>
+      <span class="project-nav-spacer"></span>
+      <button id="saveProjectNow" type="button">Save now</button>
+      <button id="saveAndReturn" type="button" class="primary">Save &amp; return</button>
+    </div>
+  </nav>
+  <div class="project-workflow-strip">
+    <div id="workflowGuide" class="project-workflow-guide" role="status" aria-live="polite"></div>
+    <button id="openProjectTools" class="studio-compact-action" type="button" aria-label="Tools" title="Tools" aria-haspopup="dialog" aria-controls="projectToolsDialog" hidden><svg class="studio-action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg></button>
+    <button id="openAgentNotebook" class="studio-compact-action" type="button" aria-label="Agent Notebook" title="Agent Notebook" aria-haspopup="dialog" aria-controls="ai-agent-panel" disabled><svg class="studio-action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h13v18H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM9 3v18m3-13h5m-5 4h5"/></svg><span class="studio-action-label">Agent Notebook</span></button>
+  </div>
+  <div id="status" class="sync-status" role="status" aria-live="polite" hidden></div>
+  <aside id="conflictBanner" class="conflict-banner" role="alert" hidden>
+    <div class="conflict-copy">
+      <strong>Newer cloud version detected</strong>
+      <p id="conflictMessage">Another session updated this project in Firebase. Reload the cloud copy or explicitly overwrite it with your local changes.</p>
+    </div>
+    <div class="conflict-actions">
+      <button id="conflictReload" type="button" class="secondary">Reload cloud version</button>
+      <button id="conflictKeepOverwrite" type="button" class="primary">Keep local and overwrite</button>
+    </div>
+  </aside>
+
+  <main id="app" hidden>
+    <section id="projectVoiceoverStep" aria-label="Script" hidden>
+      <iframe id="projectVoiceoverFrame" title="Project script editor"></iframe>
+    </section>
+    <details class="project-services">
+    <summary>Connections</summary>
+    <section class="project-readiness" aria-labelledby="projectReadinessHeading">
+      <div class="project-readiness-heading">
+        <div><h2 id="projectReadinessHeading">Production readiness</h2><p data-readiness-summary role="status"></p></div>
+        <button type="button" class="secondary" data-readiness-refresh>Refresh connections</button>
+      </div>
+      <ul data-readiness-services aria-label="One-click video services"></ul>
+    </section>
+    </details>
+
+    <section id="projectEditingStep" class="panel project-storyboard-panel" aria-label="Scenes">
+      <section id="projectStoryboard" aria-label="Storyboard editor"></section>
+    </section>
+
+  </main>
+
+  <dialog id="projectToolsDialog" class="project-agent" aria-labelledby="projectToolsTitle">
+    <header>
+      <h2 id="projectToolsTitle">Project tools</h2>
+      <form method="dialog"><button type="submit" aria-label="Close project tools">×</button></form>
+    </header>
+    <div id="projectToolsContent"></div>
+  </dialog>
+
+  <dialog id="ai-agent-panel" class="project-agent" aria-labelledby="agentNotebookTitle">
+    <header>
+      <h2 id="agentNotebookTitle">Agent Notebook</h2>
+      <button id="closeAgentNotebook" type="button" aria-label="Close Agent Notebook" autofocus>×</button>
+    </header>
+    <div class="agent-notebook-body">
+      <details id="ai-agent-runbook">
+        <summary>Runbook and plugin tools</summary>
+        <ol>
+          <li>Identify the signed-in project with <code>get_my_profile</code> and <code>list_creator_projects</code>. Read its script, animation instructions and timing with <code>get_creator_project_context</code>. Use <code>get_creator_workflow_status</code> to resume an unfinished video.</li>
+          <li>Read the saved scene IDs and revision with <code>get_creator_video_draft</code>. If you know the scene ID, go directly to <code>get_creator_resolved_scene</code>. Use <code>list_creator_assets</code> for existing private media IDs and <code>get_creator_contract</code> for the schema and renderer capabilities.</li>
+          <li>Use <code>apply_creator_scene_patch</code> with the scene ID, latest <code>expectedRevision</code> and only the requested changes. Preserve measured timing, audio and unrelated layers. Objects and ID-keyed arrays merge. Use <code>{"$replace": [...]}</code> for an explicit array replacement. Patch <code>changes.engineData.project</code> to edit a shared map for just one scene.</li>
+          <li>For visual styles, use <code>list_creator_style_presets</code>, <code>get_creator_style_preset</code>, <code>apply_creator_style_preset</code> or <code>update_creator_style_preset</code> as needed. Read the new revision after each save.</li>
+          <li>Review the result with <code>request_creator_scene_jpg</code> and <code>get_creator_scene_jpg_status</code>. JPGs require a connected renderer. After a plugin edit, use <strong>Sync</strong> in Motion &amp; export to load the saved revision in the browser. Use Motion &amp; export for full playback or MP4 export.</li>
+        </ol>
+        <p>For a new video, use Script → Sync plan → Review maps → Motion &amp; export. The Hindi Shorts defaults are Gemini Aoede, Social media · engaging, and 1.20× final speed. Reuse the final MP3 and its timestamps. For a browser edit, choose a target below, use View JSON, then Validate. Full Video Manifest replaces the timeline when saved.</p>
+        <a href="video-workflow.html">Creator Studio video workflow</a>
+      </details>
+      <div class="agent-notebook-state">
+        <p id="agentState">Load project data to inspect the saved draft in Motion &amp; export.</p>
+        <button id="agentRefresh" type="button">Load project data</button>
+      </div>
+      <details>
+        <summary>Project context and scene index</summary>
+        <label>Project context JSON <textarea id="agentContext" readonly rows="5"></textarea></label>
+      </details>
+      <details>
+        <summary>Available media</summary>
+        <label>Available media IDs and dimensions <textarea id="agentMedia" readonly rows="4"></textarea></label>
+      </details>
+      <form>
+        <label>Target <select id="agentTarget"><option value="">Full Video Manifest</option></select></label>
+        <button id="agentRead" type="button" disabled>View JSON</button>
+        <label>Manifest or scene patch JSON <textarea id="agentPayload" rows="7" required></textarea></label>
+        <div class="agent-notebook-actions">
+          <button id="agentValidate" type="submit" disabled>Validate</button>
+          <button id="agentSave" type="submit" class="primary" disabled>Validate &amp; save to cloud</button>
+        </div>
+      </form>
+      <p id="agentStatus" role="status"></p>
+    </div>
+  </dialog>
+
+  <dialog id="shareDialog" class="share-dialog">
+    <form method="dialog" class="share-shell">
+      <div class="share-head"><div><span class="eyebrow">COLLABORATION</span><h2>Share this project</h2><p>Editors sign in with their own Google account and work on the same scenes.</p></div><button value="cancel" aria-label="Close sharing">×</button></div>
+      <label>Editor’s Google email<div class="share-entry"><input id="shareEmail" type="email" autocomplete="email" placeholder="name@gmail.com"><button id="addEditor" type="button" class="primary">Add editor</button></div></label>
+      <p id="shareFeedback" class="hint" role="status" aria-live="polite"></p>
+      <div id="editorList" class="editor-list"></div>
+      <div class="share-footer"><button id="copyProjectLink" type="button" class="secondary">Copy project link</button><button value="cancel" class="primary">Done</button></div>
+    </form>
+  </dialog>
+<script type="module" src="project.js?v=2026121701"></script>
+</body>
+</html>

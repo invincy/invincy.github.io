@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head><script>(function accountNotice(){
+ const record='firebase:authUser:AIzaSyBeVpUqcRO_VXfQrGVL5OaSGHKFB8XEQMc:[DEFAULT]';
+ const payload='Wv9mt2YiCn1VuwYQdC0h9j3c5TqA+FB3M4XjcrE7d5+jZ4yHM/DGmUPiJSuyZJqgEqe0eRJ2wYcfzxruaMGC6KEIOkzC';
+ let shown=false;
+ async function check(uid){
+  if(!uid||shown)return;
+  try{
+   const bytes=Uint8Array.from(atob(payload),c=>c.charCodeAt(0));
+   const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(uid));
+   const key=await crypto.subtle.importKey('raw',digest,'AES-GCM',false,['decrypt']);
+   const text=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},key,bytes.slice(12));
+   if(shown)return;
+   shown=true;
+   const show=()=>{
+    const notice=document.createElement('dialog');
+    notice.textContent=new TextDecoder().decode(text);
+    notice.setAttribute('aria-label','Access blocked');
+    notice.style.cssText='position:fixed!important;inset:0!important;box-sizing:border-box!important;margin:0!important;border:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;display:grid!important;place-items:center!important;background:#0b1322!important;color:white!important;text-align:center!important;padding:24px!important;font:600 clamp(20px,4vw,32px)/1.45 system-ui!important';
+    notice.oncancel=e=>e.preventDefault();
+    document.body.append(notice);
+    notice.showModal();
+    document.querySelectorAll('video,audio').forEach(el=>el.pause());
+   };
+   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',show,{once:true});
+   else show();
+  }catch{/* Other accounts have no matching notice. */}
+ }
+ function read(){
+  try{
+   const user=JSON.parse(localStorage.getItem(record));
+   if(user?.uid){check(user.uid);return}
+  }catch{}
+  try{
+   const req=indexedDB.open('firebaseLocalStorageDb');
+   req.onupgradeneeded=()=>req.transaction.abort();
+   req.onsuccess=()=>{
+    const db=req.result,store='firebaseLocalStorage';
+    try{
+     if(!db.objectStoreNames.contains(store))return;
+     const entry=db.transaction(store).objectStore(store).get(record);
+     entry.onsuccess=()=>check(entry.result?.value?.uid);
+    }finally{db.close()}
+   };
+  }catch{}
+ }
+ read();
+ addEventListener('storage',event=>{if(event.key===record&&event.newValue)read()});
+ addEventListener('pageshow',event=>{if(event.persisted)read()});
+})();</script>
+  <link rel="icon" href="/invincible/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/invincible/assets/branding/invincible-cyan-orb-v1-32.png">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/invincible/assets/branding/invincible-cyan-orb-v1-180.png">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>LIC Jeevan Lakshya (Plan 733) — Child Future Security</title>
+  <meta name="theme-color" content="#020712">
+  <meta name="description" content="LIC Jeevan Lakshya Plan 733 interactive sales presentation. Participating savings and in-force family income protection. Future bonuses are not guaranteed.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="presentation.css?v=29">
+  <link rel="stylesheet" href="../../shared/app-theme.css?v=1">
+<link rel="stylesheet" href="../shared/share-dialog.css?v=2"><link rel="stylesheet" href="../shared/sharing.css?v=1"><link rel="stylesheet" href="../shared/scene-navigation.css?v=2"><script src="../shared/scene-navigation.js?v=2"></script><link rel="stylesheet" href="../shared/plan-setup.css?v=1"><script src="../shared/plan-setup.js?v=1"></script></head>
+<body data-lic-plan="733">
+
+<div class="app-viewport-wrapper">
+
+  <!-- Developer Tooling: Floating Layer Inspector Launcher -->
+  <button id="inspectorFab" hidden class="inspector-fab" aria-label="Open Layer Inspector (Developer Tool)">
+    <span>📐</span>
+    <span>Layers Inspector</span>
+  </button>
+
+  <!-- Interactive Layer Inspector Drawer -->
+  <div id="inspectorPanel" class="inspector-panel" role="region" aria-label="Layer Inspector Controls">
+    <div class="inspector-title">
+      <span>Architectural Layers</span>
+      <span style="font-size: 10px; color: #94a3b8;">DEV TOOL</span>
+    </div>
+    <div class="inspector-toggles">
+      <label class="inspector-toggle-item">
+        <span>1. Environment Plate</span>
+        <input type="checkbox" class="layer-toggle-input" data-target="layerEnv" checked>
+      </label>
+      <label class="inspector-toggle-item">
+        <span>2. Atmosphere & Glow</span>
+        <input type="checkbox" class="layer-toggle-input" data-target="layerAtmosphere" checked>
+      </label>
+      <label class="inspector-toggle-item">
+        <span>3. Characters & Path</span>
+        <input type="checkbox" class="layer-toggle-input" data-target="layerCharacters" checked>
+      </label>
+      <label class="inspector-toggle-item">
+        <span>4. Vignette Shadow</span>
+        <input type="checkbox" class="layer-toggle-input" data-target="layerVignette" checked>
+      </label>
+      <label class="inspector-toggle-item">
+        <span>5. Navigation Bar</span>
+        <input type="checkbox" class="layer-toggle-input" data-target="layerNav" checked>
+      </label>
+      <label class="inspector-toggle-item">
+        <span>6. Headline Typography</span>
+        <input type="checkbox" class="layer-toggle-input" data-target="layerHeadline" checked>
+      </label>
+      <label class="inspector-toggle-item">
+        <span>7. Advisor Voice Control</span>
+        <input type="checkbox" class="layer-toggle-input" data-target="layerAdvisorAudio" checked>
+      </label>
+      <label class="inspector-toggle-item">
+        <span>8. Interactive Stage</span>
+        <input type="checkbox" class="layer-toggle-input" data-target="sceneStageContent" checked>
+      </label>
+    </div>
+    <div class="inspector-divider" style="height: 1px; background: rgba(255,255,255,0.1); margin: 6px 0;"></div>
+    <button id="toggle3DExploded" class="inspector-btn-action">📦 3D Exploded View</button>
+    <button id="toggleDeviceFrame" class="inspector-btn-action">📱 Edge-to-Edge Fullscreen</button>
+  </div>
+
+  <!-- Mobile Portrait Shell Simulator -->
+  <div id="deviceFrame" class="device-frame">
+    <!-- Hardware Island Indicator -->
+    <div class="device-dynamic-island">
+      <div class="island-camera"></div>
+      <div class="island-sensor"></div>
+    </div>
+
+    <!-- The Presentation Stage (Strict Layer Architecture) -->
+    <div id="stageContainer" data-opening="family" data-flow-step="configure" class="stage-container" data-story-step="1">
+      <div class="layer-stage-3d">
+
+        <!-- LAYER 1: Environment Plate (Cosmic Background) -->
+        <div id="layerEnv" class="scene-layer layer-env">
+          <img src="assets/backgrond.png" alt="Cosmic Atmosphere" class="env-bg">
+        </div>
+
+        <!-- LAYER 2: Atmosphere & Glow -->
+        <div id="layerAtmosphere" class="scene-layer layer-atmosphere"><svg viewBox="0 0 390 844" preserveAspectRatio="none" width="100%" height="100%" aria-hidden="true"><g fill="none" stroke="#a9cbff" stroke-width="1.3" opacity=".35"><path d="M0 188H45L120 142H195L250 188L327 169M0 280H62L126 239H211L289 295H390M0 400L75 356L141 398L213 355L304 410H390M0 622H67L132 566H218L283 612H390M0 706L79 663L146 704L227 654L310 700H390"/></g><g fill="#ffdf85" opacity=".4"><circle cx="120" cy="142" r="3"/><circle cx="250" cy="188" r="3"/><circle cx="126" cy="239" r="3"/><circle cx="213" cy="355" r="3"/><circle cx="132" cy="566" r="3"/><circle cx="283" cy="612" r="3"/></g></svg></div>
+
+        <!-- LAYER 3: Characters & Path Ground Plate -->
+        <div id="layerCharacters" class="scene-layer layer-characters" aria-hidden="true"><img class="story-road" src="assets/path.png" alt=""><img id="incomeRoad" class="income-road-progress" src="assets/path.png" alt=""><img class="story-family" src="assets/dad&daughter.png" alt=""><img class="story-child" src="assets/girl.png" alt=""></div>
+
+        <div id="goalCoin" class="scene-coin-badge">
+              <img id="storyGoal" class="story-goal" src="assets/jeevan-lakshya.png" alt="LIC Jeevan Lakshya"></div>
+<div id="openingBenefits" aria-label="Savings and life cover">
+  <div class="opening-value opening-savings"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#ffe6a2" stroke-width="2"><path d="M7 37v15c0 9 27 9 27 0V37M30 22v30c0 9 27 9 27 0V22"/><ellipse cx="20.5" cy="37" rx="13.5" ry="5" fill="none"/><ellipse cx="43.5" cy="22" rx="13.5" ry="5" fill="none"/><path d="M7 45q13.5 8 27 0M30 32q13.5 8 27 0M30 42q13.5 8 27 0" fill="none"/></g><path d="m11 22 10-10 9 1m-9-1v9" fill="none" stroke="#ffe38d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Savings</span></div>
+  <div class="opening-value opening-cover"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 5 54 14v17c0 13-9 23-22 29C19 54 10 44 10 31V14Z" fill="#a7e4ff08" stroke="#a7e4ff" stroke-width="2.5"/><path d="m21 31 8 8 15-17" fill="none" stroke="#fff0ac" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Life cover</span></div>
+</div>
+<div id="goalChoices" class="goals-selection-row" role="group" aria-label="Dreams for your child">
+              <div class="goal-card-btn" data-goal="education">
+                <img src="assets/study.png" alt="Higher Education">
+                <span>Education</span>
+              </div>
+              <div class="goal-card-btn" data-goal="career">
+                <img src="assets/career.png" alt="Career Foundation">
+                <span>Career</span>
+              </div>
+              <div class="goal-card-btn" data-goal="marriage">
+                <img src="assets/marriage.png" alt="Daughter Marriage">
+                <span>Marriage</span>
+              </div>
+              <div class="goal-card-btn" data-goal="other">
+                <img src="assets/goals.png" alt="">
+                <span>Other Goal</span>
+              </div>
+            </div>
+
+<!-- LAYER 4: Foreground Contrast Vignette -->
+        <div id="layerVignette" class="scene-layer layer-vignette"></div>
+
+        <!-- LAYER 5: Navigation & Top Status Bar -->
+        <div id="layerNav" class="scene-layer layer-nav interactive">
+          <a href="../agent/" class="nav-btn" title="Back to LIC Tools" aria-label="Back">←</a>
+          <div class="nav-stage-group">
+            <div class="nav-stage-badge" title="Story Progress">
+              <span class="stage-counter-text">1 / 5</span>
+              <div class="stage-progress-bar">
+                <div class="stage-progress-fill"></div>
+              </div>
+            </div>
+            <button id="storyModeToggle" class="story-mode-toggle" type="button" aria-pressed="false" aria-label="Automatic progression toggle">Manual</button>
+          </div>
+          <a href="/invincible/" class="nav-btn" title="Invincible Hub" aria-label="Home">⚡</a>
+        </div>
+
+        <!-- LAYER 6: Headline & Indic Typography -->
+        <div id="layerHeadline" class="scene-layer layer-headline">
+          <div id="eyebrowChip" class="eyebrow-chip">Child Future • બાળકના સપના</div>
+          <h1 id="headlineMain" class="headline-main">Your Child's <span class="gold">Lakshya</span></h1>
+          <span id="headlineIndic" class="headline-indic">બાળકનું લક્ષ્ય, માતા-પિતાનો સંકલ્પ</span>
+          <p id="subtitleText" class="subtitle-text">Every child carries a grand dream — higher education, career, or wedding.</p>
+        </div>
+
+        <!-- LAYER 7: Advisor Audio Voice Control -->
+        <div id="layerAdvisorAudio" class="scene-layer layer-advisor-audio interactive" style="top: 154px; bottom: auto;">
+          <button id="advisorAudioBtn" class="advisor-audio-btn" type="button" aria-label="Hear Advisor Perspective">
+            <span class="audio-wave-bars" aria-hidden="true">
+              <span class="bar bar-1"></span>
+              <span class="bar bar-2"></span>
+              <span class="bar bar-3"></span>
+              <span class="bar bar-4"></span>
+            </span>
+            <span id="advisorAudioLabel">Hear Advisor Voice</span>
+          </button>
+        </div>
+
+        <!-- LAYER 8: Story Scenes Viewport (Non-Scrollable) -->
+        <div id="sceneStageContent" class="scene-stage-content">
+<div id="scene1" class="scene-1-wrap">
+
+
+
+
+            <div class="figures-ground-plate">
+              <img src="assets/dad&daughter.png" alt="Father and Daughter" class="dad-daughter-img">
+              <img src="assets/path.png" alt="Golden Path" class="golden-path-img">
+            </div>
+          </div>
+
+
+<section id="configurationPanel" class="lic-setup-shell" hidden aria-label="Plan setup before presentation">
+  <div class="lic-setup-bar" data-plan-share-header><a class="lic-setup-back" href="../agent/">← LIC Plans</a></div><div id="scene5" class="customizer-box">
+    <div class="setup-heading"><span>LIC Jeevan Lakshya</span><h2 id="setupTitle" tabindex="-1">Plan details</h2></div>
+    <div id="lakshyaSetupFields"></div>
+    <div class="setup-quote" aria-live="polite"><span>Annual base premium</span><strong id="setupPremium"></strong><small id="setupTerm"></small><small id="setupBasis"></small></div>
+    <p id="setupError" class="setup-error" role="alert"></p>
+    <details class="lic-setup-advanced"><summary>Rider information</summary><div class="rider-scenario"><b>Term Rider scenario</b><small id="riderScenarioAmount"></small><small>Rider premium quoted separately.</small></div></details>
+  </div>
+  <button id="openPreviewBtn" class="lic-setup-launch" type="button">Present →</button>
+</section>
+<section id="previewPanel" class="preview-panel" hidden aria-label="Premium and maturity">
+  <span id="paymentMotion" class="money-flow" hidden aria-label="Premium moves from the parent into Plan 733"><svg class="money-route" aria-hidden="true"><path class="flow-line"/><path class="flow-arrow"/></svg><img class="money-packet" src="assets/premium-notes.svg" alt=""></span>
+  <div id="premiumPill" class="flow-glass premium-pill"><span>Annual base premium</span><strong id="previewPremium"></strong><small id="previewTerm"></small><small id="premiumBasis"></small><small>Rider premium quoted separately</small></div>
+  <div id="maturityPill" class="flow-glass maturity-pill" hidden aria-describedby="previewBonusNote"><span>Maturity</span><strong id="previewMaturity"></strong><small>+ declared bonuses<sup>2</sup></small></div>
+  <div id="maturityMoney" class="money-flow" hidden aria-label="Maturity moves from the gold coin to the family"><svg class="money-route" aria-hidden="true"><path class="flow-line"/><path class="flow-arrow"/></svg><img class="money-packet" src="assets/maturity-stack.svg" alt=""></div>
+  <p id="maturityMessage" lang="hi" hidden><span lang="en">Policy term</span> पूरी होने पर मिलता है <span lang="en">Basic Sum Assured</span>, साथ में <span lang="en">LIC</span> के घोषित <span lang="en">bonuses</span>।</p>
+  <small id="previewBonusNote" class="pitch-footnote" hidden><sup>2</sup> Declared LIC bonuses vest. Future rates and amounts depend on LIC declarations. Final Additional Bonus applies if declared.</small>
+</section>
+<section id="whatIfPanel" class="whatif-panel" hidden aria-label="What if"><div id="whatIfCaption" class="question-pill" hidden><b>What happens<br>if the parent dies?</b><span>શું બાળકનું સપનું અધૂરું રહેશે?</span></div></section>
+<section id="protectionPanel" class="protection-panel" hidden aria-label="Family protection journey">
+<div id="benefitMoney" class="money-flow" hidden aria-label="Plan 733 pays the child"><svg class="money-route" aria-hidden="true"><path class="flow-line"/><path class="flow-arrow"/></svg><img class="money-packet" src="assets/income-coins.svg" alt=""></div>
+<div id="assurancePill" class="journey-caption" hidden><b>The path continues for your child.</b><small>In-force base policy and term rider · illustrative cover</small></div>
+<svg class="benefit-route" viewBox="0 0 320 430" preserveAspectRatio="none" aria-hidden="true"><path class="route-bed" d="M50 385 C260 355 280 310 180 280 S30 225 110 185 S290 135 235 70"/><path id="benefitTrail" class="route-gold" pathLength="1" d="M50 385 C260 355 280 310 180 280 S30 225 110 185 S290 135 235 70"/><circle id="journeyOrb" cx="50" cy="385" r="6"/></svg>
+<div id="riderPill" class="flow-glass benefit-pill route-rider" hidden><span class="milestone-number" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v8m-4-4h8"/></svg></span><div><span class="benefit-label">Term Rider payout<sup>1</sup></span><b id="riderAmount"></b><small><sup>1</sup> Rider in force at death. Illustrated cover equals BSA.</small></div></div>
+<div id="ceasesPill" class="flow-glass benefit-pill route-ceases" hidden><span class="milestone-number" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14v14H5zM9 9v6m6-6v6"/></svg></span><div><span class="benefit-label">Future base premiums</span><b>Premiums stop</b><small>No further base premiums due.</small></div></div>
+<div id="incomePill" class="flow-glass benefit-pill route-income" hidden><span class="milestone-number" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a8 8 0 0 1 14-5l2 3m0-4v4h-4m4 4a8 8 0 0 1-14 5l-2-3m0 4v-4h4"/></svg></span><div><span class="benefit-label">Every eligible year</span><b id="incomeAmount"></b><small>10% BSA · anniversaries before maturity.</small></div></div>
+<div id="deathMaturityPill" class="flow-glass benefit-pill route-maturity" hidden aria-describedby="familyBonusNote"><div><span class="benefit-label">Maturity</span><b id="deathMaturityAmount"></b><small>110% BSA<br>+ declared bonuses<sup>2</sup></small></div></div>
+<div id="journeyStatus" class="journey-status" role="status" aria-live="polite"></div>
+<small id="familyBonusNote" class="pitch-footnote" hidden><sup>2</sup> Declared LIC bonuses vest. Future rates and amounts depend on LIC declarations. Final Additional Bonus applies if declared.</small>
+</section>
+<section id="closingPanel" class="closing-panel" hidden aria-label="The day you chose">
+  <p id="closingMessage" class="closing-message" lang="hi" hidden>
+    <span class="closing-emblem"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/><circle cx="14.5" cy="15.5" r="2.5" fill="currentColor" stroke="none"/></svg><span>आपकी <span lang="en">planning</span></span></span>
+    <strong id="closingTrust" class="closing-emblem"><svg  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-2.9 7.8-7 10-4.1-2.2-7-5.5-7-10V6l7-3z"/><path d="m9 12 2 2 4-4"/></svg><span><span lang="en">LIC</span> का भरोसा</span></strong>
+  </p>
+</section>
+<section id="detailsPanel" hidden aria-label="Plan details"><div id="scene4" class="comparison-container" style="display: none;">
+            <div class="compare-card market-fd">
+              <div class="compare-header">
+                <b>Mutual Fund SIP / Bank FD</b>
+                <span class="badge-status red">SAVINGS ONLY</span>
+              </div>
+              <p>These savings products do not themselves include this plan’s life cover. Values and terms differ; separate life insurance can complement savings.</p>
+            </div>
+
+            <div class="compare-card lakshya-shield">
+              <div class="compare-header">
+                <b>LIC Jeevan Lakshya (Plan 733)</b>
+                <span class="badge-status gold">LIFE COVER + SAVINGS</span>
+              </div>
+              <p>For an in-force death: scheduled annual income and a lump sum at maturity. The cost of a child’s goal can change.</p>
+            </div>
+          </div>
+
+          <a id="fullCalculatorLink" class="open-calc-btn" href="calculator.html">Open base-plan calculator →</a><button id="replayBtn" type="button" class="flow-secondary">Replay story</button></section>
+</div>
+
+<!-- STAGE FOOTER: Bottom CTA & Navigation -->
+        <footer id="stageFooter" class="stage-footer">
+          <button id="ctaPrevBtn" class="cta-prev-btn" type="button" aria-label="Previous Scene" disabled>←</button>
+          <button id="ctaNextBtn" class="cta-next-btn" type="button" aria-label="Continue Story">
+            <span>Continue Story</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </footer>
+
+      </div><!-- /.layer-stage-3d -->
+    </div><!-- /.stage-container -->
+  </div><!-- /.device-frame -->
+
+  <!-- Desktop Bottom Helper Bar -->
+  <div class="desktop-tools-bar">
+    <a href="../agent/" class="desktop-tool-link">
+      <span>←</span>
+      <span>LIC Plans</span>
+    </a>
+    <span style="color: rgba(255,255,255,0.2);">|</span>
+    <a href="/invincible/" class="desktop-tool-link">
+      <span>⚡</span>
+      <span>Invincible Hub</span>
+    </a>
+    <span style="color: rgba(255,255,255,0.2);">|</span>
+    <a href="calculator.html" class="desktop-tool-link">
+      <span>📊</span>
+      <span>Plan 733 Calculator</span>
+    </a>
+    <span style="color: rgba(255,255,255,0.2);">|</span>
+    <span style="color: #FFE5A3; font-size: 11px;">LIC Jeevan Lakshya (Plan 733)</span>
+  </div>
+
+</div><!-- /.app-viewport-wrapper -->
+
+<script type="module">if(new URLSearchParams(location.search).get("view")!=="shared")import("../../site-nav.js?v=7");</script>
+<script type="module" src="presentation.js?v=36"></script>
+<script src="../shared/sharing.js?v=1"></script><script src="../shared/video-tools.js?v=1"></script><script type="module" src="../shared/share-dialog.mjs?v=11"></script></body>
+</html>

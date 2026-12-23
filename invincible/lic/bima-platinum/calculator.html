@@ -1,0 +1,78 @@
+<!doctype html><html lang="hi"><head><script>(function accountNotice(){
+ const record='firebase:authUser:AIzaSyBeVpUqcRO_VXfQrGVL5OaSGHKFB8XEQMc:[DEFAULT]';
+ const payload='Wv9mt2YiCn1VuwYQdC0h9j3c5TqA+FB3M4XjcrE7d5+jZ4yHM/DGmUPiJSuyZJqgEqe0eRJ2wYcfzxruaMGC6KEIOkzC';
+ let shown=false;
+ async function check(uid){
+  if(!uid||shown)return;
+  try{
+   const bytes=Uint8Array.from(atob(payload),c=>c.charCodeAt(0));
+   const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(uid));
+   const key=await crypto.subtle.importKey('raw',digest,'AES-GCM',false,['decrypt']);
+   const text=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},key,bytes.slice(12));
+   if(shown)return;
+   shown=true;
+   const show=()=>{
+    const notice=document.createElement('dialog');
+    notice.textContent=new TextDecoder().decode(text);
+    notice.setAttribute('aria-label','Access blocked');
+    notice.style.cssText='position:fixed!important;inset:0!important;box-sizing:border-box!important;margin:0!important;border:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;display:grid!important;place-items:center!important;background:#0b1322!important;color:white!important;text-align:center!important;padding:24px!important;font:600 clamp(20px,4vw,32px)/1.45 system-ui!important';
+    notice.oncancel=e=>e.preventDefault();
+    document.body.append(notice);
+    notice.showModal();
+    document.querySelectorAll('video,audio').forEach(el=>el.pause());
+   };
+   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',show,{once:true});
+   else show();
+  }catch{/* Other accounts have no matching notice. */}
+ }
+ function read(){
+  try{
+   const user=JSON.parse(localStorage.getItem(record));
+   if(user?.uid){check(user.uid);return}
+  }catch{}
+  try{
+   const req=indexedDB.open('firebaseLocalStorageDb');
+   req.onupgradeneeded=()=>req.transaction.abort();
+   req.onsuccess=()=>{
+    const db=req.result,store='firebaseLocalStorage';
+    try{
+     if(!db.objectStoreNames.contains(store))return;
+     const entry=db.transaction(store).objectStore(store).get(record);
+     entry.onsuccess=()=>check(entry.result?.value?.uid);
+    }finally{db.close()}
+   };
+  }catch{}
+ }
+ read();
+ addEventListener('storage',event=>{if(event.key===record&&event.newValue)read()});
+ addEventListener('pageshow',event=>{if(event.persisted)read()});
+})();</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bima Platinum · Your Plan</title><meta name="theme-color" content="#06132b">
+  <link rel="icon" href="/invincible/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/invincible/assets/branding/invincible-32.png">
+  <link rel="icon" type="image/svg+xml" href="/invincible/assets/branding/invincible-icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/invincible/assets/branding/invincible-180.png?v=971b13d25bd1">
+<link rel="stylesheet" href="../../site-nav.css?v=19"><link rel="stylesheet" href="profile.css?v=1"><link rel="stylesheet" href="calculator.css?v=3"><link rel="stylesheet" href="../shared/plan-explorer.css?v=4">
+<link rel="stylesheet" href="../shared/sharing.css?v=1"><link rel="stylesheet" href="../shared/share-dialog.css?v=2"><link rel="stylesheet" href="../shared/plan-setup.css?v=1"></head><body data-lic-plan="770" class="lic-page">
+<nav class="global-nav" aria-label="Primary navigation"><a class="nav-brand" href="/invincible/">INVINCIBLE</a></nav>
+<main>
+<header><a href="../agent/">Plans</a><a id="presentationLink" href="index.html">Present / Share</a></header>
+<div class="calculator-heading"><img src="assets/lic-logo.svg" alt="LIC" width="96" height="47"><div><p>PLAN 770</p><h1>Bima Platinum</h1></div></div>
+<p class="intro">अपना cover चुनें। अपने benefits देखें।</p>
+<div class="calculator-layout"><div class="policy-setup"><fieldset id="policyExampleSelection" class="policy-example-selection"></fieldset>
+<section id="policyVideoTools" class="plan-video-tools" aria-label="Create a plan video" hidden></section><section id="policyShareTools" class="plan-share-tools" aria-label="Share this plan"></section></div>
+<section id="policyResults" aria-label="Your selected policy" aria-live="polite" hidden>
+<div class="result-grid" id="benefitSummary"></div>
+<details class="policy-details"><summary>Life cover &amp; calculation details</summary><dl id="policyDetails"></dl>
+<p id="riskNote"></p><p>Life cover is the Sum Assured on Death; accrued Guaranteed Additions are extra. The final death claim also follows the 105% premiums-paid and surrender-value floors, risk commencement, deductions and policy conditions.</p>
+<p>All premiums paid और survival पर scheduled benefits मिलते हैं। Optional riders, underwriting extras and income deferral are excluded. LIC quote से final amounts confirm करें।</p>
+<a href="https://licindia.in/documents/20121/1860176/LIC%2BBima%2Bplatinum%2BSales%2Bbrochure.pdf/ae9590c9-2c2d-6dca-c180-5bbb3f956dab?t=1788330413553">LIC sales brochure</a></details>
+</section></div>
+<section id="fdComparison" hidden aria-label="FD comparison with the same deposits and withdrawals"></section>
+<section id="calculatorExploreEntry" class="bima-explore-entry" hidden><div><p class="fd-eyebrow">Explore your options</p><h2>आपका अगला कदम</h2><p>Loan · Benefits & extra GA · Income options</p></div><button id="calculatorExploreButton" class="explore-trigger" type="button">Explore your plan <span aria-hidden="true">↗</span></button></section>
+<details id="cashflowSection" hidden><summary>आपकी financial journey · Year-wise amounts</summary><p>Premium out · Income in</p><div class="cashflow-scroll"><table><caption id="cashflowCaption"></caption><thead><tr><th scope="col">Year</th><th scope="col">Premium</th><th scope="col">Income</th><th scope="col">Booster</th><th scope="col">Maturity</th></tr></thead><tbody id="cashflowRows"></tbody></table></div></details>
+<div id="calculatorExploreHost"></div>
+</main>
+<script type="module">if(new URLSearchParams(location.search).get('view')!=='shared')import('../../site-nav.js?v=7');</script><script src="premium-rates.js?v=1"></script><script src="benefits.js?v=2"></script><script src="../shared/sharing.js?v=2"></script><script src="sharing.js?v=3"></script><script src="../shared/video-tools.js?v=1"></script><script src="video-tools.js?v=2"></script><script src="../shared/plan-setup.js?v=1"></script><script src="profile.js?v=5"></script><script src="financial-journey.js?v=11"></script><script src="../shared/vendor/gsap.min.js?v=3.13.0"></script><script type="module" src="explore.mjs?v=4"></script><script src="calculator.js?v=11"></script>
+<script type="module" src="../shared/share-dialog.mjs?v=11"></script></body></html>

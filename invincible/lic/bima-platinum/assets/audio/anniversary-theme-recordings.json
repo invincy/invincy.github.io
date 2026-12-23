@@ -1,0 +1,116 @@
+[
+  {
+    "id": "premium",
+    "jobId": "vo_41c55650c73e0a5e303f6cf46a5fe57c264b5eac83e352a65e5f5e2590d447fc",
+    "file": "anniversary-premium-explained.mp3",
+    "sha256": "a4bdf301338012cf194bd357d006e12b132ef13856ec1a6cda9c3822b87ca36e",
+    "durationSeconds": 8.02525,
+    "settings": {
+      "text": "इस plan में premium, तय Premium Paying Term तक pay किए जाते हैं। आज का यह commitment, आपके साथ के आने वाले सालों की तैयारी है।",
+      "title": "Bima Platinum Anniversary selected premium explanation",
+      "languageCode": "hi-IN",
+      "speaker": "Aoede",
+      "delivery": "social",
+      "modelName": "gemini-2.5-flash-tts",
+      "direction": "Warm, clear, intimate female narrator with a gentle smile. Natural Hindi with everyday English financial terms. Explain an already-selected plan calmly. Do not sound like asking the viewer to choose or make a decision. Brief natural sentence pauses, hopeful anniversary tone.",
+      "finalSpeed": 1.2
+    },
+    "supersedes": {
+      "jobId": "vo_2d389c3836cc9635fbe8a3c25895bc3b90327e86e8412ea9ce9226a4208323ba",
+      "file": "anniversary-premium.mp3",
+      "sha256": "a83cff0377c0924a992a1c601b6b04df787590819c7fbd73c0b7d17b66595e0b",
+      "durationSeconds": 9.141166666666667
+    }
+  },
+  {
+    "id": "booster",
+    "jobId": "vo_5e51e96410be8beea01fd29190165ddbb857ed270d00c09acb7274ac5da3efd4",
+    "file": "anniversary-booster.mp3",
+    "sha256": "702a39189a4fd13adc5cf739597c5444dd334786e6ef6ce34b80704e8ed3e517",
+    "durationSeconds": 15.184833333333334,
+    "settings": {
+      "text": "Premium paying term खत्म होने के पाँच साल बाद मिलता है Basic Sum Assured का सत्तर प्रतिशत Booster। किसी बड़े सफ़र, या विदेश की उस trip की तैयारी, जिसे आप कब से सोच रहे हैं। यह रकम आपके travel budget में contribution बन सकती है।",
+      "title": "Bima Platinum Anniversary booster",
+      "languageCode": "hi-IN",
+      "speaker": "Aoede",
+      "delivery": "social",
+      "modelName": "gemini-2.5-flash-tts",
+      "direction": "Warm, intimate female narration, natural Hindi with English financial terms. Shared future and travel wishes, no hard-sell excitement. Explain seventy percent clearly.",
+      "finalSpeed": 1.2
+    }
+  },
+  {
+    "id": "maturity",
+    "jobId": "vo_ee36d94cf609024624d5047a01e053d854858893e28e4aaa37c8e9e9c2ab3458",
+    "file": "anniversary-maturity.mp3",
+    "sha256": "f95222ac2cadd3da908bc7a645c14bea209da6d85688def756bde8de0b5f7717",
+    "durationSeconds": 11.446541666666667,
+    "settings": {
+      "text": "Policy term पूरी होने पर Basic Sum Assured और accrued Guaranteed Additions मिलते हैं। इस बार भी, अगला goal साथ चुनिए। एक anniversary से शुरू हुई, साथ मिलकर की गई planning।",
+      "title": "Bima Platinum Anniversary maturity",
+      "languageCode": "hi-IN",
+      "speaker": "Aoede",
+      "delivery": "social",
+      "modelName": "gemini-2.5-flash-tts",
+      "direction": "Warm, intimate female narrator, natural Hindi with English financial terms, a gentle smile. Finish with a hopeful shared-future feeling, no hard-sell excitement.",
+      "finalSpeed": 1.2
+    }
+  },
+  {
+    "id": "income",
+    "jobId": "vo_9aa1343144ef4eea014a62234f50f7d2a07e8b8cff6854a86bf8fef134950627",
+    "file": "anniversary-income.mp3",
+    "sha256": "050b15cf2848fd1d1a787fa349450b6540e29723a36d3f38a8e9377b3518b711",
+    "durationSeconds": 13.538958333333333,
+    "settings": {
+      "text": "Premium paying term के end से Regular Income शुरू होती है—हर साल Basic Sum Assured का दस प्रतिशत, payout period तक। यह आपके हर साल के छोटे सफ़र के budget में मदद कर सकती है। Destination, आप दोनों मिलकर चुनें।",
+      "title": "Bima Platinum Anniversary income",
+      "languageCode": "hi-IN",
+      "speaker": "Aoede",
+      "delivery": "social",
+      "modelName": "gemini-2.5-flash-tts",
+      "direction": "Warm, clear, intimate female narration with a gentle smile. Keep financial terms in everyday English, Hindi pronunciation natural. Explain the percentage and its calculation basis clearly. Calm anniversary storytelling, no shouting or hard-sell emphasis, no exaggerated promises. Brief natural sentence pauses.",
+      "finalSpeed": 1.2
+    }
+  },
+  {
+    "id": "reveal",
+    "jobId": "vo_d0c16552c22bf1def47bd503fd9bbee0924a60a13fe632d7078dd52416d38a73",
+    "file": "anniversary-reveal-limited.mp3",
+    "sha256": "c34d51e4a061682700cb7bd244ed6b1b10e6299a1a8f581412d4d0b02be9cc76",
+    "durationSeconds": 12.997791666666666,
+    "settings": {
+      "text": "एक gift, जो आने वाले सालों की planning से जुड़ा है। LIC का Bima Platinum। यह limited-period plan, केवल इकतीस मार्च, दो हज़ार सत्ताईस तक उपलब्ध है। अब समझिए, इस plan में आपको क्या मिलता है।",
+      "title": "Bima Platinum Anniversary limited-period reveal",
+      "languageCode": "hi-IN",
+      "speaker": "Aoede",
+      "delivery": "social",
+      "modelName": "gemini-2.5-flash-tts",
+      "direction": "Warm, clear, intimate female narrator with a gentle smile. Natural Hindi with everyday English financial terms. Calm anniversary storytelling. Clearly pronounce the date as iktees March do hazaar sattais. Emphasize the limited availability gently, with no shouting or hard-sell excitement. Brief natural sentence pauses.",
+      "finalSpeed": 1.2
+    },
+    "supersedes": {
+      "jobId": "vo_232cd628c78f1fbfc41e6e8e19465f05bf45e664ce63d0529e95dbefd1400bac",
+      "file": "anniversary-reveal.mp3",
+      "sha256": "e6f7b892a6718cd10bb3d9d2a415ca6e8e3cafd32cc723963eb8a698f474b368",
+      "durationSeconds": 12.62375
+    }
+  },
+  {
+    "id": "ga",
+    "jobId": "vo_8b234c751176af269b7ce9516618b1f01327540330f0c38648b9a2285a186763",
+    "file": "ga-simple.mp3",
+    "sha256": "cc535e63f02b7b955ff379e80304ee81751bbdcbe09ade8b5f7baeef5c21f3c4",
+    "durationSeconds": 7.046625,
+    "settings": {
+      "text": "आपके plan की इस rate से, हर साल अब तक pay किए गए कुल Annualized Premiums पर Guaranteed Additions जुड़ते हैं।",
+      "title": "Bima Platinum · Simple Guaranteed Additions",
+      "languageCode": "hi-IN",
+      "speaker": "Aoede",
+      "delivery": "social",
+      "modelName": "gemini-2.5-flash-tts",
+      "direction": "Warm, concise and confident female sales narration. Natural Hindi with everyday English financial terms. Gently emphasize 'इस rate से' and 'कुल Annualized Premiums'. One short explanation, no extra commentary. Smooth and conversational, not instructional.",
+      "finalSpeed": 1.2
+    }
+  }
+]

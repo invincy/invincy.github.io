@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="hi">
+<head><script>(function accountNotice(){
+ const record='firebase:authUser:AIzaSyBeVpUqcRO_VXfQrGVL5OaSGHKFB8XEQMc:[DEFAULT]';
+ const payload='Wv9mt2YiCn1VuwYQdC0h9j3c5TqA+FB3M4XjcrE7d5+jZ4yHM/DGmUPiJSuyZJqgEqe0eRJ2wYcfzxruaMGC6KEIOkzC';
+ let shown=false;
+ async function check(uid){
+  if(!uid||shown)return;
+  try{
+   const bytes=Uint8Array.from(atob(payload),c=>c.charCodeAt(0));
+   const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(uid));
+   const key=await crypto.subtle.importKey('raw',digest,'AES-GCM',false,['decrypt']);
+   const text=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},key,bytes.slice(12));
+   if(shown)return;
+   shown=true;
+   const show=()=>{
+    const notice=document.createElement('dialog');
+    notice.textContent=new TextDecoder().decode(text);
+    notice.setAttribute('aria-label','Access blocked');
+    notice.style.cssText='position:fixed!important;inset:0!important;box-sizing:border-box!important;margin:0!important;border:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;display:grid!important;place-items:center!important;background:#0b1322!important;color:white!important;text-align:center!important;padding:24px!important;font:600 clamp(20px,4vw,32px)/1.45 system-ui!important';
+    notice.oncancel=e=>e.preventDefault();
+    document.body.append(notice);
+    notice.showModal();
+    document.querySelectorAll('video,audio').forEach(el=>el.pause());
+   };
+   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',show,{once:true});
+   else show();
+  }catch{/* Other accounts have no matching notice. */}
+ }
+ function read(){
+  try{
+   const user=JSON.parse(localStorage.getItem(record));
+   if(user?.uid){check(user.uid);return}
+  }catch{}
+  try{
+   const req=indexedDB.open('firebaseLocalStorageDb');
+   req.onupgradeneeded=()=>req.transaction.abort();
+   req.onsuccess=()=>{
+    const db=req.result,store='firebaseLocalStorage';
+    try{
+     if(!db.objectStoreNames.contains(store))return;
+     const entry=db.transaction(store).objectStore(store).get(record);
+     entry.onsuccess=()=>check(entry.result?.value?.uid);
+    }finally{db.close()}
+   };
+  }catch{}
+ }
+ read();
+ addEventListener('storage',event=>{if(event.key===record&&event.newValue)read()});
+ addEventListener('pageshow',event=>{if(event.persisted)read()});
+})();</script>
+  <link rel="icon" href="/invincible/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/invincible/assets/branding/invincible-32.png">
+  <link rel="icon" type="image/svg+xml" href="/invincible/assets/branding/invincible-icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/invincible/assets/branding/invincible-180.png?v=971b13d25bd1">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>LIC Bima Platinum · Your financial journey</title>
+  <meta property="og:title" content="LIC Bima Platinum · Your financial journey">
+  <meta property="og:description" content="View the selected plan and explore its benefits. No login needed for shared links.">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Explore your selected Bima Platinum premiums and benefits. Public shared presentations need no login.">
+
+  <!-- Resolve the story before stylesheets, images or the controller can delay paint. -->
+  <script id="bimaScenarioBootstrap">
+    (() => {
+      const launchParams=new URLSearchParams(location.search);
+      const internal=launchParams.get('render')==='video'&&window.parent!==window&&(()=>{try{return window.parent.location.origin===location.origin;}catch{return false;}})();
+      if(launchParams.get('view')!=='shared'&&!internal){const setup=new URL('presentations.html',location.href);setup.search=location.search;if(!setup.searchParams.has('scenario'))setup.searchParams.set('scenario','business');location.replace(setup.href);return;}
+      const anniversary = new URLSearchParams(location.search).get('scenario') === 'anniversary';
+      document.documentElement.dataset.bimaScenario = anniversary ? 'anniversary' : 'business';
+      const preload = document.createElement('link');
+      preload.rel = 'preload'; preload.as = 'image'; preload.fetchPriority = 'high';
+      preload.href = anniversary ? 'assets/anniversary-opening.webp' : 'assets/scene-1-853.webp';
+      if (!anniversary) {
+        preload.setAttribute('imagesrcset', 'assets/scene-1-480.webp 480w, assets/scene-1-853.webp 853w');
+        preload.setAttribute('imagesizes', '(max-width: 480px) 100vw, 420px');
+      }
+      document.head.appendChild(preload);
+      if (!anniversary) for (const src of ['assets/advisor-concerned-19292.jpg', 'assets/advisor-reassuring-19294.jpg']) {
+        const hint = document.createElement('link');
+        hint.rel = 'preload'; hint.as = 'image'; hint.href = src;
+        document.head.appendChild(hint);
+      }
+    })();
+  </script>
+  <style id="bimaStartupStyle">
+    html[data-bima-scenario="anniversary"] body:not([data-presentation-ready="true"]) .layer-stage-3d,
+    html[data-bima-scenario="anniversary"] body:not([data-presentation-ready="true"]) #stagePreviewModal { visibility:hidden!important; }
+    html[data-bima-scenario="anniversary"] body:not([data-presentation-ready="true"]) #anniversaryOpening { display:flex!important; }
+    html[data-bima-scenario="anniversary"] body:not([data-presentation-ready="true"]) #anniversaryContinue,
+    html[data-bima-scenario="anniversary"] body:not([data-presentation-ready="true"]) .anniversary-nav { visibility:hidden; }
+    html[data-bima-scenario="anniversary"] body:not([data-presentation-ready="true"]) #anniversaryVideo { pointer-events:none; }
+    html[data-bima-scenario="anniversary"] body:not([data-presentation-ready="true"]) #anniversaryStatus::before { content:'Loading your story…'; }
+    html[data-bima-scenario="anniversary"] .desktop-tools-bar { display:none!important; }
+  </style>
+
+  <!-- Google Fonts: Hindi + Luxury Serif + Clean Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="presentation.css?v=39">
+  <link rel="stylesheet" href="../../shared/app-theme.css?v=1">
+  <link rel="stylesheet" href="profile.css?v=1">
+  <link rel="stylesheet" href="scenarios.css?v=2">
+  <link rel="stylesheet" href="anniversary-theme.css?v=1">
+  <link rel="stylesheet" href="motion.css?v=1">
+  <link rel="stylesheet" href="../shared/plan-explorer.css?v=4">
+  <link rel="stylesheet" href="booster.css?v=3">
+  <link rel="stylesheet" href="../shared/sharing.css?v=1">
+<link rel="stylesheet" href="../shared/share-dialog.css?v=2"><link rel="stylesheet" href="../shared/scene-navigation.css?v=2"><script src="../shared/scene-navigation.js?v=2"></script></head>
+<body data-lic-plan="770">
+
+<div class="app-viewport-wrapper">
+
+  <!-- Developer Tooling: Floating Layer Inspector Launcher (Hidden by default in production) -->
+  <button id="inspectorFab" class="inspector-fab" aria-label="Open Layer Inspector (Developer Tool)">
+    <span>👁️</span>
+    <span>Layers Inspector</span>
+  </button>
+
+  <!-- Interactive Layer Inspector Drawer -->
+  <div id="inspectorPanel" class="inspector-panel" role="region" aria-label="Layer Inspector Controls">
+    <div class="inspector-title">
+      <span>Architectural Layers</span>
+      <span style="font-size: 10px; color: #94a3b8;">DEV TOOL</span>
+    </div>
+    <div class="inspector-toggles">
+      <label class="inspector-toggle-item">
+        <span>1. Environment Plate</span>
+        <input type="checkbox" class="layer-toggle-input" data-target="layerEnv" checked>
+      </label>
+      <label class="inspector-toggle-item">
+        <span>2. Atmosphere & Glow</span>
+        <input type="checkbox" class="layer-toggle-input" data-target="layerAtmosphere" checked>
+      </label>
+      <label class="inspector-toggle-item">
+        <span>3. Characters Layer</span>
+        <input type="checkbox" class="layer-toggle-input" data-target="layerCharacters" checked>
+      </label>
+      <label class="inspector-toggle-item">
+        <span>4. Foreground Vignette</span>
+        <input type="checkbox" class="layer-toggle-input" data-target="layerVignette" checked>
+      </label>
+      <label class="inspector-toggle-item">
+        <span>5. Navigation Bar</span>
+        <input type="checkbox" class="layer-toggle-input" data-target="layerNav" checked>
+      </label>
+      <label class="inspector-toggle-item">
+        <span>6. Headline Typography</span>
+        <input type="checkbox" class="layer-toggle-input" data-target="layerHeadline" checked>
+      </label>
+      <label class="inspector-toggle-item">
+        <span>7. Advisor Audio Control</span>
+        <input type="checkbox" class="layer-toggle-input" data-target="layerAdvisorAudio" checked>
+      </label>
+      <label class="inspector-toggle-item">
+        <span>8. Value Callout & CTA</span>
+        <input type="checkbox" class="layer-toggle-input" data-target="layerCallout" checked>
+      </label>
+    </div>
+    <div class="inspector-divider"></div>
+    <button id="toggle3DExploded" class="inspector-btn-action">✨ 3D Exploded Layers</button>
+    <button id="toggleDeviceFrame" class="inspector-btn-action">🖥️ Fullscreen Edge-to-Edge</button>
+  </div>
+
+  <!-- Mobile Portrait Shell Simulator -->
+  <div id="deviceFrame" class="device-frame">
+    <!-- Hardware Island Indicator -->
+    <div class="device-dynamic-island">
+      <div class="island-camera"></div>
+      <div class="island-sensor"></div>
+    </div>
+
+    <!-- The Presentation Stage (Strict Layer Architecture) -->
+    <div id="stageContainer" class="stage-container" data-story-step="1">
+      <div class="layer-stage-3d">
+
+        <!-- ==========================================
+             LAYER 1: Environment Plate
+             Connected boutique shop environment with shop counter
+             and restaurant doorway background
+             ========================================== -->
+        <div id="layerEnv" class="scene-layer layer-env">
+          <img
+            id="sceneImage"
+            src="assets/scene-1-853.webp"
+            srcset="assets/scene-1-480.webp 480w, assets/scene-1-853.webp 853w"
+            sizes="(max-width: 480px) 100vw, 420px"
+            width="853" height="1844"
+            fetchpriority="auto" loading="eager" decoding="async"
+            alt="Boutique Shop Environment with Businessman and Advisor"
+            class="env-background-img"
+          >
+        </div>
+
+        <!-- ==========================================
+             LAYER 2: Atmosphere & Lighting
+             ========================================== -->
+        <div id="layerAtmosphere" class="scene-layer layer-atmosphere">
+          <div class="ambient-light-glow"></div>
+          <div class="ambient-left-glow"></div>
+        </div>
+
+        <!-- ==========================================
+             LAYER 3: Characters Plate (Visual)
+             (Businessman & Female Advisor; Businessman is silent)
+             ========================================== -->
+        <div id="layerCharacters" class="scene-layer layer-characters"></div>
+
+        <!-- ==========================================
+             LAYER 4: Foreground Contrast Vignette
+             ========================================== -->
+        <div id="layerVignette" class="scene-layer layer-vignette"></div>
+
+        <!-- ==========================================
+             LAYER 5: Navigation & Top Status Bar
+             ========================================== -->
+        <div id="layerNav" class="scene-layer layer-nav interactive">
+          <a href="../" class="nav-btn" title="Back to LIC Plans" aria-label="Back">←</a>
+          <div class="story-nav-group"><div class="nav-stage-badge" title="Stage 1 of 6">
+            <span class="stage-counter-text">1 / 6</span>
+            <div class="stage-progress-bar">
+              <div class="stage-progress-fill"></div>
+            </div>
+          </div>
+          <button id="storyModeToggleOne" class="story-mode-toggle" type="button" aria-pressed="true" aria-label="Automatic scene progression enabled">Auto</button></div>
+          <div class="nav-actions">
+            <a href="/invincible/" class="nav-btn" title="Invincible Home" aria-label="Home">⌂</a>
+          </div>
+        </div>
+
+        <!-- ==========================================
+             LAYER 6: Headline & Hindi Typography
+             (Pure business-growth statement; no product branding)
+             ========================================== -->
+        <div id="layerHeadline" class="scene-layer layer-headline">
+          <h1 class="headline-main"><span class="gold-gradient-text">Business</span></h1>
+          <p class="business-subtitle">Profit potential. Natural fluctuations.</p>
+        </div>
+
+        <!-- ==========================================
+             LAYER 7: Advisor Audio Control (Only Interactive Voice)
+             (Positioned cleanly between character scene & bottom CTA)
+             ========================================== -->
+        <div id="sceneOneChartHost" class="scene-one-chart-host"></div>
+        <div class="stage-footer">
+        <div id="layerAdvisorAudio" class="scene-layer layer-advisor-audio interactive">
+          <div class="advisor-audio-container">
+            <button
+              id="advisorAudioBtn"
+              class="advisor-audio-btn audio-float"
+              type="button"
+              aria-label="Hear Advisor Perspective"
+              title="आपका business ही आपका main growth engine है। यहीं से आपकी income और wealth grow होती है।"
+            >
+              <span class="audio-wave-bars" aria-hidden="true">
+                <span class="bar bar-1"></span>
+                <span class="bar bar-2"></span>
+                <span class="bar bar-3"></span>
+                <span class="bar bar-4"></span>
+              </span>
+              <span id="advisorAudioIcon" class="advisor-audio-icon">🔊</span>
+              <span id="advisorAudioLabel" class="advisor-audio-label">Advisor की बात सुनें</span>
+            </button>
+            <span id="audioStatus" class="audio-status" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <!-- ==========================================
+             LAYER 8: Value Callout & CTA Forward Action
+             (Thought transition into personal stability)
+             ========================================== -->
+        <div id="layerCallout" class="scene-layer layer-callout interactive">
+          <div id="calloutCard" class="callout-card">
+            <button id="ctaForwardBtn" class="callout-cta-btn" aria-label="Advance to Next Stage">
+              <span>जब savings भी fluctuate करें?</span>
+              <span class="cta-arrow">→</span>
+            </button>
+          </div>
+        </div>
+        </div><!-- /.stage-footer -->
+
+      </div><!-- /.layer-stage-3d -->
+
+      <!-- Pages 2 and 3 share this presenting scene and the original chart. -->
+      <section id="stagePreviewModal" class="stage-preview-modal scene-two" role="dialog" aria-modal="true" aria-labelledby="stagePreviewTitle" inert>
+        <img class="anniversary-scene-room" src="assets/anniversary/room.webp" alt="" width="640" height="912" loading="lazy" decoding="async">
+        <img class="scene-two-shop" src="assets/shop-detail.webp" alt="" width="853" height="238" loading="lazy">
+        <div class="scene-two-wash" aria-hidden="true"></div>
+        <nav class="scene-two-nav" aria-label="Scene 2 navigation">
+          <button id="previewDismissBtn" type="button" class="nav-btn" aria-label="Back to Scene 1">←</button>
+          <div id="incomeNavBrand" class="income-nav-brand" hidden><img class="income-nav-logo" src="assets/lic-logo.svg" alt="LIC" width="200" height="97"><strong>Bima Platinum</strong></div>
+          <div class="story-nav-group"><div id="storyStageBadge" class="nav-stage-badge" aria-label="Scene 2 of 6">
+            <span id="storyStageCounter" class="stage-counter-text">2 / 6</span>
+            <div class="stage-progress-bar"><div id="storyProgress" class="stage-progress-fill" style="width:20%"></div></div>
+          </div>
+          <button id="storyModeToggle" class="story-mode-toggle" type="button" aria-pressed="true" aria-label="Automatic scene progression enabled">Auto</button></div>
+          <a href="/invincible/" class="nav-btn" aria-label="Invincible Home">⌂</a>
+        </nav>
+        <header class="scene-two-heading">
+          <p id="storyEyebrow" class="scene-two-eyebrow">GROWTH + VOLATILITY</p>
+          <h2 id="stagePreviewTitle">When everything <span>fluctuates…</span></h2>
+        </header>
+        <div class="scene-two-visual">
+          <img id="storyPresenter" class="scene-two-presenter" src="assets/advisor-concerned-19292.jpg" alt="Advisor explaining fluctuations with a concerned expression" loading="lazy" decoding="async">
+          <div id="presenterChartHost" class="presenter-chart-host"></div>
+          <section id="productReveal" class="product-reveal" aria-labelledby="revealProductName" hidden>
+            <img class="anniversary-reveal-couple" src="assets/anniversary/couple-planning.webp" alt="Husband and wife choosing their future plan together" width="640" height="960" loading="lazy" decoding="async">
+            <img class="reveal-advisor" src="assets/advisor-anniversary.webp" alt="LIC advisor holding a 70 Years anniversary badge" width="760" height="759" loading="lazy" decoding="async">
+            <div class="reveal-backdrop-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+            <svg class="reveal-stability-path" viewBox="0 0 350 285" preserveAspectRatio="none" aria-hidden="true">
+              <path pathLength="1" d="M43 242 C61 234 74 229 88 224 S109 213 123 207 S146 193 159 187 S178 177 193 170 S215 155 228 151 S247 141 261 134 S281 125 295 117 S315 106 326 100"/>
+            </svg>
+            <div class="reveal-product-copy">
+              <p class="reveal-brand">LIC</p>
+              <h3 id="revealProductName"><span class="reveal-accessible-brand">LIC </span>Bima<br>Platinum</h3>
+              <p class="reveal-support"><span id="revealGaRate">Guaranteed Additions</span><small class="reveal-ga-basis">on total Annualized Premiums paid so far</small>10% BSA Annual Income<br>70% BSA Booster</p>
+              <div class="reveal-deadline" aria-label="Available until 31 March 2027"><span>केवल</span><strong><span>31 March</span><span>2027 <em>तक</em></span></strong></div>
+            </div>
+            <div class="reveal-credentials">
+              <div class="reveal-anniversary" aria-label="Celebrating 70 Years of LIC"><span class="reveal-years" aria-hidden="true">70</span><span>Celebrating<br><strong>70 Years of LIC</strong></span></div>
+            </div>
+          </section>
+          <section id="planJourneyPage" class="plan-journey-page" aria-label="How Bima Platinum works in five steps" hidden>
+            <div class="journey-upper">
+            <img id="journeyAdvisorExplain" class="journey-advisor" src="assets/advisor-presenter.webp" alt="LIC advisor explaining the plan" width="760" height="950" loading="lazy" decoding="async">
+            <img id="journeyAdvisorCelebrate" class="journey-advisor journey-advisor-celebrate" src="assets/advisor-anniversary.webp" alt="" width="760" height="759" loading="lazy" decoding="async">
+            <p id="anniversaryBeatTitle" class="anniversary-beat-title"></p>
+            <div class="anniversary-journey-art" aria-hidden="true">
+              <img class="anniversary-planning" src="assets/anniversary/couple-planning.webp" alt="" width="640" height="960" loading="lazy" decoding="async">
+              <img class="anniversary-travel" src="assets/anniversary/couple-travel.webp" alt="" width="640" height="960" loading="lazy" decoding="async">
+              <img class="anniversary-wishlist" src="assets/anniversary/wishlist.webp" alt="" width="640" height="336" loading="lazy" decoding="async">
+              <img class="anniversary-heart heart-one" src="assets/anniversary/heart.webp" alt="" width="96" height="96" loading="lazy">
+              <img class="anniversary-heart heart-two" src="assets/anniversary/heart.webp" alt="" width="96" height="96" loading="lazy">
+            </div>
+            <div class="journey-stages" role="group" aria-label="Five plan stages">
+              <button type="button" class="journey-stage" data-journey-step="0" aria-expanded="false" aria-controls="journeyStageBody0"><span class="journey-stage-number" aria-hidden="true">1</span><span class="journey-stage-text"><b>Premium Paying Period</b><span id="journeyStageBody0" class="journey-stage-body" hidden></span></span></button>
+              <button type="button" class="journey-stage" data-journey-step="1" aria-expanded="false" aria-controls="journeyStageBody1"><span class="journey-stage-number" aria-hidden="true">2</span><span class="journey-stage-text"><b>Guaranteed Additions</b><span id="journeyStageBody1" class="journey-stage-body" hidden></span></span></button>
+              <button type="button" class="journey-stage" data-journey-step="2" aria-expanded="false" aria-controls="journeyStageBody2"><span class="journey-stage-number" aria-hidden="true">3</span><span class="journey-stage-text"><b>Regular Income Starts</b><span id="journeyStageBody2" class="journey-stage-body" hidden></span></span></button>
+              <button type="button" class="journey-stage" data-journey-step="3" aria-expanded="false" aria-controls="journeyStageBody3"><span class="journey-stage-number" aria-hidden="true">4</span><span class="journey-stage-text"><b>70% Booster</b><span id="journeyStageBody3" class="journey-stage-body" hidden></span></span></button>
+              <button type="button" class="journey-stage" data-journey-step="4" aria-expanded="false" aria-controls="journeyStageBody4"><span class="journey-stage-number" aria-hidden="true">5</span><span class="journey-stage-text"><b>Maturity</b><span id="journeyStageBody4" class="journey-stage-body" hidden></span></span></button>
+            </div>
+            </div><!-- /.journey-upper -->
+            <p id="anniversaryGoalContext" class="anniversary-goal-context" aria-live="polite" hidden></p>
+            <div class="journey-content">
+              <div class="journey-benefit-panel journey-financial-panel">
+                <div id="journeyFinancialGraph" class="journey-financial-graph" aria-live="polite"></div>
+              </div>
+
+            </div>
+          </section>
+          <section id="boosterPage" aria-label="Booster income choice and illustrative accumulation" hidden></section>
+          <figure id="storyChart" class="balance-chart scenario-chart" data-step="1" aria-labelledby="balanceChartTitle" aria-describedby="balanceChartCaption">
+            <figcaption id="balanceChartTitle" class="scenario-chart-heading">Profit potential. Natural fluctuations.</figcaption>
+            <svg class="balance-plot" viewBox="0 0 350 285" role="img" aria-labelledby="balancePlotTitle balancePlotDesc">
+              <title id="balancePlotTitle">Business and independent savings allocations</title>
+              <desc id="balancePlotDesc">Business grows overall with short-term fluctuations. A separate Share Market allocation adds another source of volatility, while a gentle gold Stable Allocation provides stability to part of savings. These are independent illustrative concepts, not measured or projected performance.</desc>
+              <defs>
+                <linearGradient id="scenarioGold" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#ba8b3c"/><stop offset="1" stop-color="#ffe4a0"/></linearGradient>
+                <linearGradient id="scenarioWash" x2="0" y2="1"><stop stop-color="#16324a" stop-opacity=".4"/><stop offset="1" stop-color="#071525" stop-opacity="0"/></linearGradient>
+              </defs>
+              <rect x="42" y="18" width="286" height="225" rx="12" fill="url(#scenarioWash)"/>
+              <g class="chart-grid" stroke="#b5cce010" stroke-width="1"><path d="M42 63H328M42 108H328M42 153H328M42 198H328M99 18V243M156 18V243M213 18V243M270 18V243"/></g>
+              <g stroke="#9aafc5" stroke-width="1.2" fill="none"><path d="M42 243V17m-3 5 3-5 3 5M42 243H330m-5-3 5 3-5 3"/></g>
+              <text x="14" y="140" transform="rotate(-90 14 140)" text-anchor="middle" class="chart-axis">Financial Outcome</text>
+              <text x="187" y="272" text-anchor="middle" class="chart-axis">Year / Time</text>
+              <path class="scenario-line scenario-business" pathLength="1" d="M43 214 C51 207 54 185 62 178 C69 171 72 185 79 190 S88 189 92 197 S102 211 112 202 C124 188 122 161 136 142 C144 132 151 148 160 148 S174 146 179 128 C185 109 187 87 198 94 C205 99 204 116 212 119 S224 141 232 126 C241 107 240 76 254 69 C263 65 269 83 278 79 C291 71 287 48 301 43 C310 40 311 57 317 53 S323 41 326 34"/>
+              <path class="scenario-line scenario-market" pathLength="1" d="M43 216 61 184 76 211 96 135 110 183 126 104 143 201 162 125 174 153 191 53 207 176 224 73 239 110 254 30 270 151 285 60 300 119 312 98 326 72"/>
+              <path class="scenario-line scenario-platinum" pathLength="1" d="M43 221 C103 207 148 188 193 168 S279 135 326 119"/>
+              <!-- SVG coordinates keep each annotation attached during responsive scaling. -->
+              <g class="business-events" aria-hidden="true">
+                <g class="business-event is-positive" data-graph-x="62" data-label-x="82" data-label-y="158">
+                  <path class="event-connector"/><circle r="2.6"/>
+                  <text x="82" y="148" text-anchor="middle">Expansion</text>
+                </g>
+                <g class="business-event is-negative" data-graph-x="105" data-label-x="92" data-label-y="219">
+                  <path class="event-connector"/><circle r="2.6"/>
+                  <text x="92" y="235" text-anchor="middle">Competition</text>
+                </g>
+                <g class="business-event is-positive" data-graph-x="194" data-label-x="174" data-label-y="64">
+                  <path class="event-connector"/><circle r="2.6"/>
+                  <text x="174" y="37" text-anchor="middle"><tspan x="174">Economic</tspan><tspan x="174" dy="1.15em">growth</tspan></text>
+                </g>
+                <g class="business-event is-negative" data-graph-x="228" data-label-x="225" data-label-y="175">
+                  <path class="event-connector"/><circle r="2.6"/>
+                  <text x="225" y="194" text-anchor="middle">Recession</text>
+                </g>
+                <g class="business-event is-negative" data-graph-x="275" data-label-x="302" data-label-y="104">
+                  <path class="event-connector"/><circle r="2.6"/>
+                  <text x="302" y="122" text-anchor="middle">War</text>
+                </g>
+              </g>
+            </svg>
+
+            <span class="volatility-note" aria-hidden="true">More Volatility</span>
+            <div class="scenario-legend">
+              <div class="scenario-label market-label"><span class="scenario-key" aria-hidden="true"></span><div><strong>Share Market</strong><small>Higher volatility</small></div></div>
+              <div class="scenario-label platinum-label"><span class="scenario-key" aria-hidden="true"></span><div><strong>Stable Allocation</strong><small>More predictable</small></div></div>
+              <div class="scenario-label business-label"><span class="scenario-key" aria-hidden="true"></span><div><strong>Business</strong><small>Growth engine</small></div></div>
+            </div>
+            <p id="balanceChartCaption" class="chart-caption">Illustrative financial journey</p>
+          </figure>
+        </div>
+
+        <footer class="scene-two-footer">
+          <button id="sceneTwoDialogueBtn" class="scene-two-dialogue-btn audio-float" type="button" aria-label="Hear Scene 2 advisor recording"><span id="sceneTwoAudioIcon" class="advisor-audio-icon" aria-hidden="true">▶</span> <span id="sceneTwoAudioLabel">Advisor की बात सुनें</span></button>
+          <p id="sceneTwoAudioStatus" class="audio-status" role="status" aria-live="polite"></p>
+          <div id="journeyControls" class="journey-controls" hidden>
+            <button id="journeyPlayPause" type="button" class="journey-play-pause audio-float" aria-label="Pause story"><span class="advisor-audio-icon" aria-hidden="true">⏸</span><span>Pause Story</span></button>
+            <span id="journeyProgress" class="journey-progress" aria-live="polite">1 of 5</span>
+            <button id="journeyReplay" type="button" class="journey-replay" aria-label="Replay story" hidden>↻ Replay</button>
+          </div>
+          <div id="boosterControls" hidden><button id="boosterPlayPause" type="button" aria-pressed="false">Pause explanation</button><p id="boosterVoiceStatus" role="status"></p></div>
+          <fieldset id="policyExampleSelection" class="policy-example-selection" hidden></fieldset>
+          <section id="policyVideoTools" class="plan-video-tools" aria-label="Create a plan video" hidden></section><section id="policyShareTools" class="plan-share-tools" aria-label="Share this plan" hidden></section>
+          <a id="policyCalculatorLink" class="policy-calculator-link" href="calculator.html" hidden>View all amounts</a>
+          <p id="revealCtaIntro" class="reveal-cta-intro" hidden>अब देखें Bima Platinum कैसे काम करता है</p>
+          <button id="sceneTwoNextBtn" class="scene-two-next" type="button" aria-controls="stagePreviewModal"><span id="storyNextLabel">अब Stability कैसे मिलेगी?</span> <span aria-hidden="true">→</span></button>
+          <p id="sceneThreeStatus" class="scene-three-status" role="status" hidden>आगे Bima Platinum को समझेंगे।</p>
+        </footer>
+      </section>
+
+      <section id="anniversaryOpening" class="anniversary-opening" aria-label="An Anniversary Promise" hidden>
+        <video id="anniversaryVideo" playsinline preload="none" poster="assets/anniversary-opening.webp" aria-label="Anniversary opening with Hindi and English narration"></video>
+        <nav class="anniversary-nav" data-plan-share-header aria-label="Anniversary scenario navigation"><a id="anniversaryScenarios" href="presentations.html">← <span>Scenarios</span></a><button id="anniversaryPlayPause" class="anniversary-play" type="button" aria-label="Play anniversary opening" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="opening-play-icon" d="m9 5 11 7-11 7Z"/><path class="opening-pause-icon" d="M8 6v12M16 6v12"/></svg></button></nav>
+        <footer class="anniversary-opening-footer"><button id="anniversaryContinue" type="button">अब अपना plan समझें <span aria-hidden="true">→</span></button><p id="anniversaryStatus" role="status"></p></footer>
+      </section>
+    </div><!-- /.stage-container -->
+  </div><!-- /.device-frame -->
+
+  <!-- Desktop Bottom Helper Bar (Visible outside mobile frame for navigation/testing) -->
+  <div class="desktop-tools-bar">
+    <a href="../" class="desktop-tool-link">
+      <span>🏛️</span>
+      <span>LIC Plans</span>
+    </a>
+    <span style="color: rgba(255,255,255,0.2);">|</span>
+    <a href="/invincible/" class="desktop-tool-link">
+      <span>⚡</span>
+      <span>Invincible Home</span>
+    </a>
+    <span style="color: rgba(255,255,255,0.2);">|</span>
+    <a href="calculator.html" class="desktop-tool-link">
+      <span>🧮</span>
+      <span>Plan 770 Calculator</span>
+    </a>
+    <span style="color: rgba(255,255,255,0.2);">|</span>
+    <span style="color: #FFE5A3; font-size: 11px;">Phase 1: Business Wealth Engine</span>
+  </div>
+
+</div><!-- /.app-viewport-wrapper -->
+<div id="bimaExploreHost"></div>
+
+<script src="premium-rates.js?v=1"></script>
+<script src="benefits.js?v=2"></script>
+<script src="../shared/sharing.js?v=2"></script><script src="sharing.js?v=3"></script><script src="../shared/video-tools.js?v=1"></script><script src="video-tools.js?v=2"></script>
+
+<script src="financial-journey.js?v=11"></script>
+<script src="booster.js?v=6"></script>
+<script src="../shared/vendor/gsap.min.js?v=3.13.0"></script>
+<script type="module" src="motion.mjs?v=1"></script>
+<script type="module" src="explore.mjs?v=4"></script>
+<script src="presentation.js?v=53"></script>
+<script type="module" src="../shared/share-dialog.mjs?v=11"></script></body>
+</html>

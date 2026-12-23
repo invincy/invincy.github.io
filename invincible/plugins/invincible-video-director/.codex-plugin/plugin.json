@@ -1,0 +1,42 @@
+{
+  "interface": {
+    "displayName": "Invincible Video Director",
+    "shortDescription": "Edit Creator Studio scenes",
+    "longDescription": "Reads the existing Motion Studio draft and private asset library, then applies bounded scene patches while preserving project IDs, voiceover timing, stable scene IDs and unrelated layers.",
+    "developerName": "Invincible",
+    "category": "Creativity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://invincy.github.io/invincible/creator/",
+    "defaultPrompt": [
+      "Turn this timed narration into a reviewed Invincible video plan.",
+      "Check why this Creator scene plan does not produce the map I expect."
+    ],
+    "brandColor": "#11B9D8"
+  },
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/direct-video/SKILL.md"
+    }
+  },
+  "name": "invincible-video-director",
+  "version": "1.4.0",
+  "description": "Operate existing Invincible Creator Studio projects with bounded reads, asset lookup, revision-safe scene patches and preview export.",
+  "author": {
+    "name": "Invincible"
+  },
+  "keywords": [
+    "video",
+    "creator",
+    "creator-studio",
+    "whisper",
+    "maps",
+    "motion-studio",
+    "hyperframes"
+  ],
+  "repository": "https://github.com/invincy/invincible",
+  "skills": "./skills",
+  "mcpServers": "./.mcp.json"
+}

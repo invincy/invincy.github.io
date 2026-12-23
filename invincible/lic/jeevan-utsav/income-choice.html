@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="hi"><head><script>(function accountNotice(){
+ const record='firebase:authUser:AIzaSyBeVpUqcRO_VXfQrGVL5OaSGHKFB8XEQMc:[DEFAULT]';
+ const payload='Wv9mt2YiCn1VuwYQdC0h9j3c5TqA+FB3M4XjcrE7d5+jZ4yHM/DGmUPiJSuyZJqgEqe0eRJ2wYcfzxruaMGC6KEIOkzC';
+ let shown=false;
+ async function check(uid){
+  if(!uid||shown)return;
+  try{
+   const bytes=Uint8Array.from(atob(payload),c=>c.charCodeAt(0));
+   const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(uid));
+   const key=await crypto.subtle.importKey('raw',digest,'AES-GCM',false,['decrypt']);
+   const text=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},key,bytes.slice(12));
+   if(shown)return;
+   shown=true;
+   const show=()=>{
+    const notice=document.createElement('dialog');
+    notice.textContent=new TextDecoder().decode(text);
+    notice.setAttribute('aria-label','Access blocked');
+    notice.style.cssText='position:fixed!important;inset:0!important;box-sizing:border-box!important;margin:0!important;border:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;display:grid!important;place-items:center!important;background:#0b1322!important;color:white!important;text-align:center!important;padding:24px!important;font:600 clamp(20px,4vw,32px)/1.45 system-ui!important';
+    notice.oncancel=e=>e.preventDefault();
+    document.body.append(notice);
+    notice.showModal();
+    document.querySelectorAll('video,audio').forEach(el=>el.pause());
+   };
+   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',show,{once:true});
+   else show();
+  }catch{/* Other accounts have no matching notice. */}
+ }
+ function read(){
+  try{
+   const user=JSON.parse(localStorage.getItem(record));
+   if(user?.uid){check(user.uid);return}
+  }catch{}
+  try{
+   const req=indexedDB.open('firebaseLocalStorageDb');
+   req.onupgradeneeded=()=>req.transaction.abort();
+   req.onsuccess=()=>{
+    const db=req.result,store='firebaseLocalStorage';
+    try{
+     if(!db.objectStoreNames.contains(store))return;
+     const entry=db.transaction(store).objectStore(store).get(record);
+     entry.onsuccess=()=>check(entry.result?.value?.uid);
+    }finally{db.close()}
+   };
+  }catch{}
+ }
+ read();
+ addEventListener('storage',event=>{if(event.key===record&&event.newValue)read()});
+ addEventListener('pageshow',event=>{if(event.persisted)read()});
+})();</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1d4e9e">
+<title>Life Reserve · Income &amp; Choice · Jeevan Utsav 771</title><meta name="description" content="Explore annual income, deferred Flexi benefits and reserve choices under LIC Jeevan Utsav 771.">
+<link rel="icon" href="../../favicon.ico"><link rel="stylesheet" href="life-reserve.css?v=22"><link rel="stylesheet" href="income-choice.css?v=1"><link rel="stylesheet" href="lic-brand.css?v=10">
+<link rel="stylesheet" href="choice-focus.css?v=4">
+<link rel="stylesheet" href="family-protection.css?v=2"><link rel="stylesheet" href="../shared/scene-navigation.css?v=2"><script src="../shared/scene-navigation.js?v=2"></script><link rel="stylesheet" href="../shared/plan-setup.css?v=1"><script src="../shared/plan-setup.js?v=1"></script></head><body><main class="stage choice-stage">
+<header class="top"><a class="back" id="backToPresentations" href="presentations.html" aria-label="Choose presentation">←</a><div class="brand"><img src="../jeevan-lakshya/assets/lic-logo.svg" alt="LIC" width="196" height="97"><span>Jeevan Utsav<small>Income &amp; Choice · 771</small></span></div><div class="choice-header-actions"><button class="small-btn" id="editProfile" aria-label="Edit illustration" title="Edit illustration">✎</button><button class="small-btn" type="button" id="choiceQuickShare" aria-label="Share presentation" title="Share presentation">↥</button></div></header>
+<section id="choiceSetup" class="choice-setup" hidden aria-labelledby="setupTitle">
+  <div class="setup-heading"><span class="eyebrow">Jeevan Utsav · 771</span><h1 id="setupTitle"></h1><p id="setupPrompt"></p></div>
+  <form id="setupForm"><div id="choiceSetupFields"></div><p id="setupError" role="alert"></p><button id="startChoice" class="primary" type="submit">Present →</button></form>
+</section>
+<nav id="choiceProgress" class="progress" aria-label="Presentation scenes"></nav>
+<section id="choiceScene" class="scene" aria-live="off"></section>
+<footer class="footer choice-footer"><button id="choicePrev" aria-label="Previous scene">←</button><button id="choicePlay" aria-label="Play narration">▶</button><div class="choice-clock"><span id="choiceCounter"></span><span class="voice-track"><i id="choiceAudioProgress"></i></span></div><button id="choiceNext" class="primary">आगे</button></footer>
+<span id="choiceShareNotice" class="choice-share-notice" role="status" hidden></span><span id="choiceStatus" class="sr-only" role="status"></span><audio id="choiceAudio" preload="auto"></audio>
+<dialog id="choiceSettings" aria-labelledby="settingsTitle"><form id="choiceForm">
+<header><h2 id="settingsTitle">Your illustration</h2><button type="button" id="closeSettings" aria-label="Close settings">×</button></header>
+<div class="settings-grid"><label class="wide">Income usage<select name="strategy"></select></label><label>Entry age<input name="age" type="number" min="18" max="65" required></label><label>Pay premiums for<select name="ppt"></select></label><label class="wide">Basic Sum Assured (₹)<input name="bsa" type="number" min="500000" max="100000000" step="25000" required></label><label>Accumulate benefits<select name="build"></select></label><label>Annual withdrawal (₹)<input name="draw" type="number" min="0" max="1000000000" step="1" required></label><label class="wide">One-time withdrawal (₹)<input name="lump" type="number" min="0" max="1000000000" step="1" required></label></div>
+<div class="settings-shortcuts"><button type="button" id="keepAnnual">Take annual benefit</button><button type="button" id="takeInterest">Benefit + reserve interest</button></div><p id="settingsError" role="alert"></p><button class="primary" type="submit">Apply</button>
+</form></dialog>
+<dialog id="choiceNotes" aria-labelledby="notesTitle"><header><h2 id="notesTitle">Illustration notes</h2><button id="closeNotes" aria-label="Close notes">×</button></header><div id="notesContent"></div></dialog>
+<dialog id="choiceShareDialog" aria-labelledby="choiceShareTitle"><header><h2 id="choiceShareTitle">Share presentation</h2><button type="button" id="closeChoiceShare" aria-label="Close sharing">×</button></header><label for="choiceShareLink">Presentation link</label><input id="choiceShareLink" type="url" readonly><button type="button" id="copyChoiceLink" class="primary">Copy link</button><p id="choiceShareMessage" role="status"></p></dialog>
+</main><script type="module" src="income-choice.mjs?v=20"></script></body></html>

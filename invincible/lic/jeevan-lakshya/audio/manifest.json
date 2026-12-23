@@ -1,0 +1,213 @@
+{
+  "version": 1,
+  "provider": "Invincible Creator Studio / Google Cloud Text-to-Speech",
+  "engine": "gemini",
+  "model": "gemini-2.5-pro-tts",
+  "voice": "hi-IN-Gemini-Aoede",
+  "language": "hi-IN",
+  "delivery": "social",
+  "speed": 1.2,
+  "generated": "2026-11-17",
+  "timing": "Clip-relative seconds; progression uses audio ended, no word-level alignment claimed.",
+  "review": "All files decoded; durations measured from decoded PCM. Browser playback/ended checks recorded in project documentation. Subjective listening and pronunciation are not independently verified.",
+  "clips": {
+    "intro.dreams": {
+      "file": "intro.dreams.mp3",
+      "spokenText": "अपने बच्चे की education, उसके career की शुरुआत, शादी की तैयारी… या कोई और सपना।\n\nहर सपने के पीछे होती है एक planning।",
+      "duration": 9.491,
+      "bytes": 191565,
+      "sha256": "7578f93bd98c19b535baf29f02107c9319ef501fcae32332d14ae74abca2c702",
+      "voice": "hi-IN-Gemini-Aoede",
+      "delivery": "social",
+      "speed": 1.2,
+      "playbackRate": 1.1
+    },
+    "intro.plan": {
+      "file": "intro.plan.mp3",
+      "spokenText": "और इसी planning में savings और life cover को साथ लाता है — LIC Jeevan Lakshya।",
+      "duration": 5.451,
+      "bytes": 110925,
+      "sha256": "942a31b7c76817e91016e711f4e47dee0d68260276e2604e1bd5b124b827d745",
+      "voice": "hi-IN-Gemini-Aoede",
+      "delivery": "social",
+      "speed": 1.2,
+      "playbackRate": 1.1
+    },
+    "goal.choose": {
+      "file": "goal.choose.mp3",
+      "spokenText": "तो चलिए, अपना goal चुनिए।",
+      "duration": 1.851,
+      "bytes": 38925,
+      "sha256": "f29b3a2d092e289f2f54e882a4f10c13809b4fb4d0d6d53c41feacc5eb72af60",
+      "voice": "hi-IN-Gemini-Aoede",
+      "delivery": "social",
+      "speed": 1.2,
+      "playbackRate": 1.1
+    },
+    "goal.education": {
+      "file": "goal.education.mp3",
+      "spokenText": "Education! चलिए, इस सपने के लिए आगे की planning करते हैं।",
+      "duration": 3.811,
+      "bytes": 77805,
+      "sha256": "39045b00dc3e8a29df1911671c172ba175cce38fa00d38c738e50e75dc3fcdb3",
+      "voice": "hi-IN-Gemini-Aoede",
+      "delivery": "social",
+      "speed": 1.2,
+      "playbackRate": 1.1
+    },
+    "goal.career": {
+      "file": "goal.career.mp3",
+      "spokenText": "Career की शुरुआत! चलिए, इसके लिए आगे की planning करते हैं।",
+      "duration": 3.891,
+      "bytes": 79725,
+      "sha256": "a28bb7f3318a3f059b10a2ff460f4fe1f53962dbc47c1050078d685b5dc9743c",
+      "voice": "hi-IN-Gemini-Aoede",
+      "delivery": "social",
+      "speed": 1.2,
+      "playbackRate": 1.1
+    },
+    "goal.marriage": {
+      "file": "goal.marriage.mp3",
+      "spokenText": "शादी की तैयारी! चलिए, इस ख़ास दिन के लिए planning करते हैं।",
+      "duration": 4.611,
+      "bytes": 94125,
+      "sha256": "1a8ecaed047e2427348b1552a307f664b1599925f1f772af8ec61cbe4c9c56ea",
+      "voice": "hi-IN-Gemini-Aoede",
+      "delivery": "social",
+      "speed": 1.2,
+      "playbackRate": 1.1
+    },
+    "goal.other": {
+      "file": "goal.other.mp3",
+      "spokenText": "आपका अपना सपना! चलिए, इसके लिए आगे की planning करते हैं।",
+      "duration": 3.691,
+      "bytes": 75405,
+      "sha256": "45c3862afe2b7a4f7d0a4bc7745bec09d8ae21726380ce307686c6050d8e563b",
+      "voice": "hi-IN-Gemini-Aoede",
+      "delivery": "social",
+      "speed": 1.2,
+      "playbackRate": 1.1
+    },
+    "profile.choose": {
+      "file": "profile.choose.mp3",
+      "spokenText": "अब अपनी age, policy term और Basic Sum Assured चुनिए।",
+      "duration": 3.691,
+      "bytes": 75405,
+      "sha256": "9102ca6629dff6cdc2bf5b6d2dd6cae3198c3f2872fecaf04ae87e188c57a681",
+      "voice": "hi-IN-Gemini-Aoede",
+      "delivery": "social",
+      "speed": 1.2,
+      "playbackRate": 1.1
+    },
+    "plan.premium": {
+      "file": "plan.premium.mp3",
+      "spokenText": "ये है आपका base premium। और ख़ास बात — premium आपको policy term से तीन साल कम समय तक भरना होता है।",
+      "duration": 6.171,
+      "bytes": 125325,
+      "sha256": "4b8290dbd40aa6819780906fbc171293de4c4234e370bad79dc7fc5f5d75729a",
+      "voice": "hi-IN-Gemini-Aoede",
+      "delivery": "social",
+      "speed": 1.2,
+      "playbackRate": 1.1
+    },
+    "plan.maturity-question": {
+      "file": "plan.maturity-question.mp3",
+      "spokenText": "अच्छा, और maturity पर कितना मिलेगा?",
+      "duration": 2.051,
+      "bytes": 42765,
+      "sha256": "fa8bed636e93f017affdfe51fd68e4b9ca09a4f83a38645e8b26a6a101552670",
+      "voice": "hi-IN-Gemini-Charon",
+      "delivery": "social",
+      "speed": 1.2,
+      "playbackRate": 1.1
+    },
+    "plan.goal-maturity": {
+      "file": "plan.maturity.mp3",
+      "spokenText": "Policy term पूरी होने पर मिलता है Basic Sum Assured, साथ में LIC के घोषित bonuses।",
+      "duration": 5.331,
+      "bytes": 108525,
+      "sha256": "764bac88674a9959f4ba53695a4fe2fdaf5782a60ee20ca37d76b23a0d1fd935",
+      "voice": "hi-IN-Gemini-Aoede",
+      "delivery": "social",
+      "speed": 1.2,
+      "playbackRate": 1.1
+    },
+    "family.whatif": {
+      "file": "family.whatif.mp3",
+      "spokenText": "लेकिन… अगर मुझे कुछ हो गया, तो मेरे बच्चे के सपने का क्या होगा?",
+      "duration": 3.891,
+      "bytes": 79725,
+      "sha256": "3bd97611b2c4a3d8407a6d0bff818bba038c4f70b64634b51720d392d9e607e6",
+      "voice": "hi-IN-Gemini-Charon",
+      "delivery": "social",
+      "speed": 1.2,
+      "playbackRate": 1.1
+    },
+    "family.rider": {
+      "file": "family.rider.mp3",
+      "spokenText": "यहीं Jeevan Lakshya की protection काम आती है।\n\nPolicy in force होने पर, अगर insured parent की death हो जाए, तो परिवार को मिलते हैं कई benefits।\n\nऔर अगर Term Rider लिया है, तो उसकी निर्धारित रकम भी मिलती है।",
+      "duration": 13.411,
+      "bytes": 269805,
+      "sha256": "52bacd898777994c095acaebc43ffb28a3121de4e0bbe270a4e7aa1de9231546",
+      "voice": "hi-IN-Gemini-Aoede",
+      "delivery": "social",
+      "speed": 1.2,
+      "playbackRate": 1.1
+    },
+    "family.premiums-stop": {
+      "file": "family.premiums-stop.mp3",
+      "spokenText": "सबसे पहले, आगे के base-policy premiums भरने की ज़रूरत नहीं रहती।",
+      "duration": 4.611,
+      "bytes": 94125,
+      "sha256": "63e9f732fe5fcaedfb5e10df2f91b720eff55936b77264fa5538786461151b30",
+      "voice": "hi-IN-Gemini-Aoede",
+      "delivery": "social",
+      "speed": 1.2,
+      "playbackRate": 1.1
+    },
+    "family.annual-income": {
+      "file": "family.annual-income.mp3",
+      "spokenText": "फिर, eligible policy anniversary से हर साल Basic Sum Assured का 10% परिवार को मिलता है, maturity से पहले वाली anniversary तक।",
+      "duration": 10.011,
+      "bytes": 202125,
+      "sha256": "b1cb0d77bb88f71bd8372714b139ec3291cea9ae47ec1486522e3218a5209f64",
+      "voice": "hi-IN-Gemini-Aoede",
+      "delivery": "social",
+      "speed": 1.2,
+      "playbackRate": 1.1
+    },
+    "family.maturity-question": {
+      "file": "family.maturity-question.mp3",
+      "spokenText": "और जो रकम मैंने अपने बच्चे के future के लिए सोची थी?",
+      "duration": 2.971,
+      "bytes": 61005,
+      "sha256": "d41e3d90b4c18c2eb2a9f3e35e8496123ec85c6fb81becdecf4b12081a4f2c19",
+      "voice": "hi-IN-Gemini-Charon",
+      "delivery": "social",
+      "speed": 1.2,
+      "playbackRate": 1.1
+    },
+    "family.maturity": {
+      "file": "family.maturity.mp3",
+      "spokenText": "वो भी मिलती है।\n\nMaturity की तारीख पर Basic Sum Assured का 110%, साथ में लागू LIC bonuses।",
+      "duration": 8.211,
+      "bytes": 166125,
+      "sha256": "50113c1b6ef037d8f1bd1be276517159b08a2fdab57bfc05d089725d8fa9b095",
+      "voice": "hi-IN-Gemini-Aoede",
+      "delivery": "social",
+      "speed": 1.2,
+      "playbackRate": 1.1
+    },
+    "story.close": {
+      "file": "story.close.mp3",
+      "spokenText": "आज आप अपने बच्चे के भविष्य के लिए एक ख़ास दिन चुन रहे हैं।\n\nआप साथ हों या न हों…\n\nउस दिन आपके बच्चे के साथ होगी — आपकी planning और LIC का भरोसा।",
+      "duration": 10.331,
+      "bytes": 208365,
+      "sha256": "e69a5e44ec1cf39708933a92df404dda4c8dfe26f0f9ed50837372f45ff2ef78",
+      "voice": "hi-IN-Gemini-Aoede",
+      "delivery": "social",
+      "speed": 1.2,
+      "playbackRate": 1.1
+    }
+  }
+}

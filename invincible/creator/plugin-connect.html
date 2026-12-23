@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><script>(function accountNotice(){
+ const record='firebase:authUser:AIzaSyBeVpUqcRO_VXfQrGVL5OaSGHKFB8XEQMc:[DEFAULT]';
+ const payload='Wv9mt2YiCn1VuwYQdC0h9j3c5TqA+FB3M4XjcrE7d5+jZ4yHM/DGmUPiJSuyZJqgEqe0eRJ2wYcfzxruaMGC6KEIOkzC';
+ let shown=false;
+ async function check(uid){
+  if(!uid||shown)return;
+  try{
+   const bytes=Uint8Array.from(atob(payload),c=>c.charCodeAt(0));
+   const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(uid));
+   const key=await crypto.subtle.importKey('raw',digest,'AES-GCM',false,['decrypt']);
+   const text=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},key,bytes.slice(12));
+   if(shown)return;
+   shown=true;
+   const show=()=>{
+    const notice=document.createElement('dialog');
+    notice.textContent=new TextDecoder().decode(text);
+    notice.setAttribute('aria-label','Access blocked');
+    notice.style.cssText='position:fixed!important;inset:0!important;box-sizing:border-box!important;margin:0!important;border:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;display:grid!important;place-items:center!important;background:#0b1322!important;color:white!important;text-align:center!important;padding:24px!important;font:600 clamp(20px,4vw,32px)/1.45 system-ui!important';
+    notice.oncancel=e=>e.preventDefault();
+    document.body.append(notice);
+    notice.showModal();
+    document.querySelectorAll('video,audio').forEach(el=>el.pause());
+   };
+   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',show,{once:true});
+   else show();
+  }catch{/* Other accounts have no matching notice. */}
+ }
+ function read(){
+  try{
+   const user=JSON.parse(localStorage.getItem(record));
+   if(user?.uid){check(user.uid);return}
+  }catch{}
+  try{
+   const req=indexedDB.open('firebaseLocalStorageDb');
+   req.onupgradeneeded=()=>req.transaction.abort();
+   req.onsuccess=()=>{
+    const db=req.result,store='firebaseLocalStorage';
+    try{
+     if(!db.objectStoreNames.contains(store))return;
+     const entry=db.transaction(store).objectStore(store).get(record);
+     entry.onsuccess=()=>check(entry.result?.value?.uid);
+    }finally{db.close()}
+   };
+  }catch{}
+ }
+ read();
+ addEventListener('storage',event=>{if(event.key===record&&event.newValue)read()});
+ addEventListener('pageshow',event=>{if(event.persisted)read()});
+})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ChatGPT connection · Invincible</title><link rel="icon" href="/invincible/favicon.ico" sizes="any"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../site-nav.css?v=20"><link rel="stylesheet" href="../shared/dashboard-backdrop.css?v=5"><link rel="stylesheet" href="studio-ui.css?v=6"><link rel="stylesheet" href="plugin-connect.css?v=2026112202"></head>
+<body class="plugin-connect-page studio-ui"><div class="dashboard-backdrop" aria-hidden="true"><svg viewBox="0 0 1000 600" preserveAspectRatio="none"><defs><path id="backdrop-circuit" d="M0 142H142l32 30h156l38 37h90M0 460h196l39-38h114l32-33h59M1000 245H872l-35 34H716l-32 32h-66M1000 512H848l-42-42H676l-28-28h-32"/></defs><use href="#backdrop-circuit"/><use class="circuit-particles" href="#backdrop-circuit"/></svg></div><nav class="global-nav" data-compact-nav data-icon-nav aria-label="Primary navigation"><a class="nav-brand" href="/invincible/">INVINCIBLE</a></nav><script type="module" src="../site-nav.js?v=9"></script>
+<main><a class="back" href="./">← Creator Studio</a><section class="connection-card" aria-labelledby="connectionTitle"><span class="eyebrow">PRIVATE CLOUD CONNECTION</span><div class="connection-heading"><span class="connection-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 3v5m8-5v5M6 8h12v4a6 6 0 0 1-6 6 6 6 0 0 1-6-6zM12 18v3"/></svg></span><div><h1 id="connectionTitle">Invincible Video Director</h1><p>Use ChatGPT with your Creator Studio projects through your existing Invincible account.</p></div></div><div class="safety-list" aria-label="Connection permissions"><div><strong>Can</strong><span>Read your accessible projects, assets and saved video drafts</span></div><div><strong>Edits</strong><span>Save scene changes when you authorize them</span></div><div><strong>Account</strong><span>Uses your existing Invincible account</span></div></div><div id="accountPanel" class="account-panel" hidden><span>Continue as</span><strong id="accountEmail"></strong></div><p id="message" class="message" role="status" aria-live="polite">Checking your Invincible sign-in…</p><section id="connectionSetup" hidden aria-labelledby="setupTitle"><h2 id="setupTitle">Connect ChatGPT</h2><p id="connectionState" role="status">ChatGPT connection has not been verified.</p><ol><li>Open ChatGPT settings, select Plugins, then Invincible Video Director.</li><li>Open its Invincible app connection and select Connect or Reconnect.</li><li>Complete sign-in and return to your ChatGPT conversation.</li></ol><p>If the plugin has no account control, use the connection address below to set up a custom MCP connection in ChatGPT.</p><div class="actions"><a class="button primary" href="https://chatgpt.com/settings" target="_blank" rel="noopener">Open ChatGPT settings</a><button id="copyAddress" class="button secondary" type="button">Copy connection address</button></div></section><div class="actions"><a id="signInLink" class="button secondary" href="/invincible/" target="_blank" rel="noopener" hidden>Open Dashboard to sign in</a><button id="connectButton" class="button primary" type="button" hidden>Allow private connection</button></div><details id="manualSetup" hidden><summary>Connection address and help</summary><p>Use this address when ChatGPT asks for the custom MCP server URL.</p><code id="connectionAddress" tabindex="0">https://asia-south1-life-by-adichimp.cloudfunctions.net/creatorPluginMcp/mcp</code><p>ChatGPT confirms account linking when its project tools succeed.</p><a href="https://asia-south1-life-by-adichimp.cloudfunctions.net/creatorPluginAuth/.well-known/oauth-authorization-server" target="_blank" rel="noopener">View OAuth service details</a></details></section></main><script type="module" src="plugin-connect.js?v=2026112202"></script></body></html>
