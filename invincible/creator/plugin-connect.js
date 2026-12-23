@@ -38,13 +38,13 @@ function render() {
   $('connectButton').hidden = !currentUser || !oauthRequest || requestInvalid;
   if (currentUser) $('accountEmail').textContent = currentUser.email || 'Signed-in Invincible account';
   if (requestInvalid) {
-    setMessage('This sign-in request is invalid. Start a fresh connection from ChatGPT settings.', true);
+    setMessage('This sign-in request is invalid. Start a fresh connection from ChatGPT or Claude settings.', true);
   } else if (!currentUser) {
     setMessage('Sign in on the Invincible Dashboard, then return here.');
   } else if (oauthRequest) {
     setMessage('Review the permissions above, then allow the connection.');
   } else {
-    setMessage('Your Invincible account is ready. Complete account linking in ChatGPT settings.');
+    setMessage('Your Invincible account is ready. Complete account linking in ChatGPT or Claude settings.');
   }
 }
 

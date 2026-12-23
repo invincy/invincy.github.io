@@ -184,3 +184,21 @@ field. The storyboard, Map Editor and Motion Studio copy-brief paths use the
 same generated direction. No renderer, provider, model or Firebase backend
 was redeployed; direct backend callers still need the skill or their own
 production instructions.
+
+## Claude connection — December 24, 2026
+
+The same MCP endpoint and OAuth service now accept Claude as a client. Only the
+exact callbacks `https://claude.ai/api/mcp/auth_callback` and
+`https://claude.com/api/mcp/auth_callback` are allowed; other Claude paths are
+rejected. ChatGPT, Codex, scopes, PKCE and token lifetimes are unchanged.
+`CLAUDE.md` points Claude to the shared `AGENTS.md`, so there is one rule set.
+
+Activation requires deploying the existing `creatorPluginAuth` function:
+
+```sh
+firebase deploy --only functions:creatorPluginAuth --project life-by-adichimp
+```
+
+Then add the existing MCP address as a custom connector in Claude settings and
+sign in. Live Claude linking, token refresh and tool calls remain unverified
+until that deployment and a real signed-in check.
