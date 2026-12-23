@@ -33,11 +33,12 @@ jobs:
           test -f site/invincible/learn/index.html
           test ! -e site/invincible/learn/geography/audio
           test ! -e site/invincible/learn/company-to-crown.js
+          test -f site/invincible/plugins/invincible-video-director/.codex-plugin/plugin.json
+      # Pin the v3 packager used by the original site. The v4 package omits both dotted plugin paths.
       - id: upload
-        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
         with:
           path: site
-          include-hidden-files: true
       - id: publish
         name: Publish uploaded site
         uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd
