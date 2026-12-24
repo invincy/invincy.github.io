@@ -1,6 +1,6 @@
 # Invincible standing documentary motion standard
-Version: v1.1 | Updated: 2026-12-19
-Source SHA-256: ee7f31b342cdd63c9e2b31fb46121a78de307462eb9134ee2d644f3e3756e73f
+Version: v1.1 | Updated: 2026-12-24
+Source SHA-256: 8d746af2f29927214ec986dca70361a3211178a7a9017a4d49e5a3e39ee852e8
 
 Generated from docs/adichimp/DIRECTION.md; use the repository source when available.
 
@@ -119,6 +119,57 @@ loading all references or commissioning new assets for routine variants.
   acceptance. Verify the final native MP4 when requested; report estimated timing,
   unresolved visual inputs or failed checks rather than claiming perfection.
 
+### Layered 2.5D science and geography — approved reusable technique
+
+Use the approved Forests/Deserts V3 visual language as a benchmark for geography
+and atmospheric explainers, not as a rigid theme for all videos.
+
+- Establish the relevant geography with a wide, real satellite/terrain map.
+  For India-centred topics, anchor India first, then choose the relevant
+  comparison (e.g. Egypt/Sahara, Congo Basin, Thar and Northeast India).
+  Avoid polar white bars, vignette, vintage paper, neon glows and unnecessary
+  labels. Zoom in only to explain a named detail, then widen to restore context.
+- Build layered environments: distant terrain/sky, midground vegetation or
+  dunes, foreground trees/landforms, separate transparent cloud and rain plates.
+  Give each depth plane subtle independent drift and parallax. Retain generous
+  scale/context around the mechanism; do not crowd the frame with huge arrows
+  or oversize air parcels. Rain/lightning are weather-specific, not decoration.
+- Use animated, shaded curved ribbon arrows with tapered arrowheads, timed
+  draw-on and sparse direction particles. On a globe project the curves in the
+  appropriate plane or along its surface; do not tie straight screen-space
+  lines across the equator. Use coherent arrow colours with non-colour cues.
+- Depict air parcels as translucent clumps with internal moving particles;
+  animate rising, expansion/cooling, condensation into cloud droplets and rain,
+  sinking/compression/warming in the correct order. Compare pressure at the
+  same altitude where appropriate, and label idealized circulation. Avoid
+  implying warming removes water vapour by itself.
+- Connect scale changes: flat satellite map -> Earth/Sun and parallel sunlight
+  -> land/sea or forest cross-section -> wide atmospheric circulation -> map
+  payoff. When relevant, label direct/oblique incidence and the approximately
+  23.4° axial tilt; Earth's tilt is not the cause of the equator-to-pole
+  annual-mean heating contrast, and the axis does not tilt back and forth
+  with the seasons. Label schematic geometry and exaggerated vertical scale.
+- Make transitions concept-led: a map pullback, a camera dive through cloud,
+  a directional cloud wipe, or a matched cross-section dissolve. Keep the
+  previous recording, measured phrase cues and native scene/asset IDs locked.
+  Render a representative motion segment, then verify the final MP4.
+
+**Reusable asset handoff:** The approved V3 source is saved privately in the
+owner's ChatGPT saved files as `Forests_Deserts_V3_Source.zip` (review video:
+`Forests_Deserts_India_V3.mp4`). Search for the exact title and retrieve authorized
+bytes; do not assume local scratch survives. Reuse `forest.cjs`, `desert.cjs`,
+`cloud0.png` through `cloud2.png`, `earth-globe.png`, `planet.png`, NASA Blue
+Marble map texture/projection helpers and the ribbon/parcel/camera algorithms in
+`polish.cjs`. The source is a reference-render workflow, not a native manifest;
+do not reuse its film timing, captions or narration on a different film.
+Use the native Studio asset library for compatible transparent plates, preserve
+attribution and register real asset IDs before referencing them. Port motion
+onto supported native keyframes/overlays/effects and the existing renderer;
+do not claim arbitrary CJS or a ZIP can be imported as a Studio scene. If asset
+bytes or native capability are unavailable, say so and use the best supported
+alternative. For each approved improvement, save a versioned source/asset
+package and update this shared direction rather than starting from scratch.
+
 ### Compact sync-plan instruction
 
 INVINCIBLE STANDING MOTION DEFAULTS (current project instructions take priority):
@@ -134,6 +185,13 @@ nameplates; never use soldier clusters as a substitute for polity identity.
 Use the actual geography, assets, recorded timing and supported native
 capabilities. Mark missing resources or uncertain timing; never invent them.
 Inspect rendered cue arrivals, motion, text and audio before approving a film.
+
+For science/geography, frame wide real geographic context first; use layered
+2.5D terrain/vegetation, independent parallax, translucent particle-clump air,
+curved shaded directional ribbons and topic-specific clouds/rain. Motivate
+map-to-globe-to-terrain transitions and keep scale/context visible. Reuse the
+approved Forests_Deserts_V3_Source.zip private asset package when relevant;
+register actual native assets and preserve attribution, approved audio and cues.
 
 Reference techniques adapted for Invincible (not external renderer requirements):
 [iArt motion-skills](https://github.com/iart-ai/motion-skills),
