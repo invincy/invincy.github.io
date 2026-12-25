@@ -1,6 +1,6 @@
 # AdiChimp shared context
-Version: v1.1 | Updated: 2026-12-24
-Source SHA-256: 8d746af2f29927214ec986dca70361a3211178a7a9017a4d49e5a3e39ee852e8
+Version: v1.1 | Updated: 2026-12-25
+Source SHA-256: ccf29884004254ed004765565d4d607c56eec63714e1f2c198ee7739b4644566
 
 Generated from four canonical files; replace old Project uploads when this changes.
 The embedded schema is editorial planning data, not a Studio import format.
@@ -8,7 +8,7 @@ The embedded schema is editorial planning data, not a Studio import format.
 <!-- Source: docs/adichimp/PLAYBOOK.md -->
 
 # AdiChimp storytelling playbook
-Version: v1.1 | Updated: 2026-12-13
+Version: v1.1 | Updated: 2026-12-25
 
 ## Identity and scope
 Take the audience on a discovery. Explain how systems work through geography,
@@ -105,6 +105,15 @@ For older films, explicitly identify their locked version before applying newer 
 
 Paste this into Project instructions:
 
+> INVINCIBLE MASTER INSTRUCTOR: Before creative work, retrieve the task-specific
+> preflight from the existing authenticated get_creator_master_preflight tool if
+> available, or open the current repository source:
+> https://github.com/invincy/invincible/blob/master/creator/master-instructor.mjs
+> Use the existing Studio Agent Notebook → Master Instructor copied preflight if
+> repo/MCP access is missing. Read the applicable sources; distinguish planned
+> roles from actual reviews; record feedback and QA using the canonical destinations.
+> Do not rely on an older uploaded context when newer sources are accessible.
+>
 > Help me research and write AdiChimp documentaries. Use the uploaded
 > ADICHIMP_CONTEXT.md as our versioned editorial reference. Follow my current
 > instructions first; do not claim access to other chats, GitHub or analytics you
@@ -121,6 +130,26 @@ Paste this into Project instructions:
 > visual actions, purposeful motion, clean kinetic labels and rendered-video QA,
 > including any work begun outside this Project.
 > Record audience analytics as observations and causal explanations as hypotheses.
+> Before committing to a consequential topic, title, script, final voiceover, or
+> production approach, read and run the five-advisor Invincible Decision Council:
+> https://github.com/invincy/invincy.github.io/blob/main/invincible/docs/decision-council.md
+> Keep the Chairman verdict concise, use evidence, and distinguish independent
+> agent reviews from a single-model review. Preserve approved narration.
+>
+> “Finalize script” automatically invokes the installed Invincible Decision
+> Council in ChatGPT. Read the matching Studio project context when relevant,
+> run five read-only reviews and Chairman synthesis, then return the complete
+> clean final narration here. Upload or record only when separately requested.
+> Creator Studio receives locked text; never repeat the council there.
+>
+> For production work with GitHub access, read the six production roles in
+> https://github.com/invincy/invincible/blob/master/AGENTS.md#six-production-roles
+> Use only relevant roles. If access is missing, request the specific handoff
+> or source needed and report unverified steps. Keep private media out of Git.
+>
+> For saved projects read productionMemory from get_creator_project_context.
+> On completion reports follow the shared AGENTS.md handoff protocol. Verify
+> the update by rereading. Distinguish owner reports from confirmed releases.
 
 ## Maintenance and production contracts
 Canonical files: PLAYBOOK.md, DIRECTION.md, LESSONS_LEARNED.md and
@@ -140,7 +169,7 @@ native manifests or pretend it replaces either existing contract.
 <!-- Source: docs/adichimp/DIRECTION.md -->
 
 # AdiChimp production direction
-Version: v1.1 | Updated: 2026-12-24
+Version: v1.1 | Updated: 2026-12-25
 
 ## Scope and precedence
 Apply the PLAYBOOK to the approved script and project brief. Preserve existing
@@ -373,6 +402,47 @@ publisher's assets, proprietary visual identity, or hosted workflow.
 - Let natural silence/holds work where appropriate. Do not generate sound or buy
   assets just because a direction cue exists; unresolved resources stay explicit.
 
+## Sound design — standing standard
+
+For every narrated or animated production, plan what the audience sees **and hears**.
+Silence is a deliberate choice, not a narration-only default. Consider five independent
+layers: locked narration, original instrumental music, environmental ambience,
+synchronized physical action/foley, and purposeful transition/motion effects. Match
+sound to the depicted event, scale, place, time, emotional beat and distance; use
+restrained illustrative effects for abstract diagrams, never imply sound in a vacuum.
+Avoid repeated generic whooshes, intrusive music or gratuitous noise.
+
+For each scene record purpose, intended source, cue/animation anchor, duration, gain,
+fades, continuity and position where supported. Derive timing from the actual
+measured audio, scene and keyframes; do not invent asset IDs or synchronization.
+Inspect the [existing reusable effects](../../creator/asset-libraries/sounds/field-effects-v1/SOURCES.json)
+and approved private audio first. For new original music and effects use the available
+Sound plugin or the established authorized production method; preserve source,
+provenance, licensing and continuation files. No protected music reconstruction.
+Use existing Motion Studio audio clips and independent timing, trim, gain and fades;
+verify which playback/export features are supported before promising panning, ducking
+or mute/solo. Do not change locked narration or add a parallel renderer.
+
+Mix for speech intelligibility: starting targets -14 to -16 LUFS integrated,
+true peak at or below -1 dBTP, music roughly 12–20 dB below narration and ambience
+18–28 dB below; adjust by ear, these are targets not a measurement or guarantee.
+Use available gain/fades to avoid clipping and abrupt changes. Before declaring
+finished, listen to action, transitions, quiet sections and ending in the encoded
+video; verify full-duration audio and intended mix. Report absent/unverified
+features and intentional silence. On material creative changes the existing
+council considers whether sound helps comprehension, distracts, fits the subject
+and is technically achievable. No second council is needed.
+
+### Compact sound planning instruction
+
+INVINCIBLE SOUND DESIGN DEFAULTS: For each scene consider locked narration,
+original instrumental music, environmental ambience, synchronized physical
+action and purposeful transitions. Plan cues from measured timing and actual
+visual events; reuse verified assets, keep speech clear, avoid repetitive
+effects and misleading physical sound. Use existing editable audio clips,
+not invented IDs or renderer fields. Deliberate silence is allowed. Verify
+the encoded final mix and report missing sound capabilities or QA.
+
 ## Packaging and Shorts
 - Make title and thumbnail communicate one accurate promise. They may share wording
   if useful; a ban on repeated words is not a production requirement.
@@ -413,7 +483,7 @@ Then follow the existing representative-segment and full native MP4 acceptance c
 <!-- Source: docs/adichimp/LESSONS_LEARNED.md -->
 
 # AdiChimp learning log
-Version: v1.1 | Updated: 2026-12-13
+Version: v1.1 | Updated: 2026-12-25
 
 Append dated entries; retain original observations. Correct an old interpretation
 with a new entry that links back to it. Separate reported measurements, verified
@@ -468,6 +538,23 @@ sufficiency. With small samples, extend observation and keep conclusions provisi
 No numerical retention targets in the earlier chat are established benchmarks.
 Promote an observation to a working rule only after repeated support; causal claims
 still need a suitable comparison. Record contrary evidence and confounding factors.
+
+## 2026-12-25 — LIC-POSTER-BENCHMARK-MISSED
+
+Evidence: the owner explicitly rejected the original fourteen Gujarati WhatsApp
+posters as generic. The repo commit b6abd2452224667386b11566d9393e39d55e93f7
+contains the rejected batch. The later five independent council reviews agreed
+on an image-led human-story pilot, not a full repeated batch. No enquiries or
+performance improvement were measured; do not confuse aesthetic feedback with
+conversion evidence.
+
+Confirmed process lesson: before generating campaign art, apply the existing
+[visual benchmark gate](../visual-references/README.md). For LIC and household
+campaigns select the Anniversary reference where relevant, inspect its actual frames,
+choose a concrete scene and concise native-language copy, inspect a representative
+sample at phone size and correct before scaling. A generated asset or QA code test
+alone is not creative approval. Record actual reviews rather than claiming a council
+ran. The replacement pilot is a proposed design, not approved publication.
 
 ## Entry template for each new film
 - Entry ID / observation date / video URL / publish date:

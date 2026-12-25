@@ -53,3 +53,24 @@ Four explainer gestures and three stylized military figures each face both ways.
 These 576 × 768 transparent illustrations are generic and do not document uniforms,
 dynasties, troop strength or historical deployment. Each pose is a static cutout.
 Rebuild with node scripts/people-art.cjs using Playwright Chromium.
+
+
+## Editable production-source lookup
+
+Reuse source projects and working files before rendered MP4s. This is a discovery
+index, not a copy of private assets or an approval register. Use the authorized
+Creator project list, existing media catalogue or authorized saved files to resolve
+actual bytes and stable asset IDs. Verify version, compatibility, provenance and
+pending changes before reuse; do not treat a title or rendered clip as editable source.
+
+| Search terms | Existing locator | Status |
+| --- | --- | --- |
+| Southwest Monsoon V2, Monsoon Wind Bands, Trade Winds, ITCZ, Somali Jet | Authorized Creator project titled **ASSET · Monsoon Wind Bands V2 · Trade Winds, ITCZ & Somali Jet notes** | Project title verified 2026-12-25, but no editable source confirmed in project context. Owner reports Somali Jet improvement pending. Find and inspect the actual source, do not mark fixed or regenerate from memory. |
+| Forests / deserts, Hadley cell, atmosphere, layered 2.5D, parcels, ribbons, globe, cloud and camera | [Reusable asset handoff in production direction](../../docs/adichimp/DIRECTION.md) | Existing named private source ZIP; retrieve authorized bytes before using. |
+| Map artwork, transparent PNGs, history silhouettes | [Native artwork catalogue](index.json) | Existing named libraries, provenance and editable map placement. |
+| Reusable sound effects and foley | [Field effects source manifest](sounds/field-effects-v1/SOURCES.json) | Existing source and provenance metadata; verify actual files and suitability. |
+
+For a new recurring asset, extend this existing index with a stable locator,
+searchable subject/technique, editable source type, evidence/version, rights,
+and any pending improvement. Keep private storage identifiers and customer or
+project details in the authorized project handoff, not public repository docs.

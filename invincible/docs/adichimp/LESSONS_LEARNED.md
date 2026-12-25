@@ -1,5 +1,5 @@
 # AdiChimp learning log
-Version: v1.1 | Updated: 2026-12-13
+Version: v1.1 | Updated: 2026-12-25
 
 Append dated entries; retain original observations. Correct an old interpretation
 with a new entry that links back to it. Separate reported measurements, verified
@@ -54,6 +54,23 @@ sufficiency. With small samples, extend observation and keep conclusions provisi
 No numerical retention targets in the earlier chat are established benchmarks.
 Promote an observation to a working rule only after repeated support; causal claims
 still need a suitable comparison. Record contrary evidence and confounding factors.
+
+## 2026-12-25 — LIC-POSTER-BENCHMARK-MISSED
+
+Evidence: the owner explicitly rejected the original fourteen Gujarati WhatsApp
+posters as generic. The repo commit b6abd2452224667386b11566d9393e39d55e93f7
+contains the rejected batch. The later five independent council reviews agreed
+on an image-led human-story pilot, not a full repeated batch. No enquiries or
+performance improvement were measured; do not confuse aesthetic feedback with
+conversion evidence.
+
+Confirmed process lesson: before generating campaign art, apply the existing
+[visual benchmark gate](../visual-references/README.md). For LIC and household
+campaigns select the Anniversary reference where relevant, inspect its actual frames,
+choose a concrete scene and concise native-language copy, inspect a representative
+sample at phone size and correct before scaling. A generated asset or QA code test
+alone is not creative approval. Record actual reviews rather than claiming a council
+ran. The replacement pilot is a proposed design, not approved publication.
 
 ## Entry template for each new film
 - Entry ID / observation date / video URL / publish date:

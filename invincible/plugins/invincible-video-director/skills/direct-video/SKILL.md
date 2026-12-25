@@ -1,11 +1,25 @@
 ---
 name: direct-invincible-video
-description: Use for Invincible or AdiChimp documentary films, Shorts, science/geography/map animation, narrated Learn and LIC presentations, and Creator Studio video-production requests in ordinary chats or Projects, including HyperFrames, visual direction, scene JSON, assets, Motion Studio previews, and export. Preserve the existing project and use bounded, revision-safe operations.
+description: Use for Invincible or AdiChimp documentary films, Shorts, science/geography/map animation, narrated Learn and LIC presentations, posters, creative assets, and Creator Studio video-production requests in ordinary chats or Projects, including HyperFrames, visual direction, scene JSON, assets, Motion Studio previews, and export. Preserve the existing project and use bounded, revision-safe operations.
 ---
 
 # Operate an Invincible Creator Studio project
 
 Use the saved Creator Studio project as the source of truth. Reuse the named project for edits. For an explicitly requested new film, inspect the project list first and use the native Creator Studio project-creation flow if the live tool catalogue has no creation action.
+
+## Mandatory Master Instructor preflight
+
+For relevant creative production (including posters, Learn, script, audio and
+feedback), call the existing authenticated `get_creator_master_preflight` when
+available, with the actual request and the exact authorized project ID if known.
+If that tool has not been deployed, use the live repository Master Instructor:
+https://github.com/invincy/invincible/blob/master/creator/master-instructor.mjs
+Run its CLI in a checkout, or use Creator Studio Agent Notebook → Master
+Instructor to copy the applicable references and project handoff. Read the
+selected current sources; unavailable/partial sources are not completed reviews.
+Never create duplicate agent roles or claim actual council/QA before performed.
+Route project feedback to productionMemory; confirmed standing rules to the
+canonical referenced docs via reviewed changes. Load sound direction with motion.
 
 ## Standing documentary motion direction — read before planning
 

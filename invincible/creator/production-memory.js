@@ -45,4 +45,16 @@ export function mountMemory(root,{current,write}){
    copy.disabled=!base.memory;
   }
  };
+ return {stageFeedback(candidate){
+  if(busy)throw Error('Wait for the handoff save to complete.');
+  if(!dirty)load();
+  if(!base)throw Error('Save the project before staging feedback.');
+  const input=inputs.find(el=>el.dataset.memory==='pending');
+  const entry='['+candidate.type+' · '+candidate.status+'] '+candidate.text+(candidate.evidence?' | Evidence: '+candidate.evidence:'');
+  if(input.value.includes(entry))return;
+  const next=[input.value.trim(),entry].filter(Boolean).join('\n');
+  if(next.length>1200)throw Error('Handoff pending field is full. Reconcile existing feedback before adding more.');
+  input.value=next;dirty=true;root.open=true;status.textContent='Feedback staged · review and save handoff';
+ }};
+
 }

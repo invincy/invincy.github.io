@@ -1,4 +1,4 @@
-import {withMotionDefaults} from './video-studio/motion-instructions.js?v=2026121301';
+import {withMotionDefaults} from './video-studio/motion-instructions.js?v=2026122502';
 import {observeAuth} from '../shared/firebase-client.js';
 import {loadVoices,generateVoiceover,retimeVoiceover,runCreatorOpenAi} from './tts-api.js';
 import {createVoiceDemoPlayer} from './tts-voice-demo-player.js?v=2026111113';

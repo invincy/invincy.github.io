@@ -5,6 +5,10 @@ Version: 1.1 | 2026-12-22
 
 Challenge a proposed decision before committing time, money, code, creative assets, a final voiceover, or a publication. Apply to Invincible Learn, AdiChimp, Creator Studio, product design, business strategy, technical architecture, and any other consequential decision for the owner. Use a compact pass for routine reversible choices. Do not reopen already approved or unrelated work; review only material changes. This is an advisory workflow, not a replacement for the existing production standards, factual verification, security, user approval, or native project contracts.
 
+## Master Instructor entry point
+
+For material creative decisions use the task-based [Master Instructor](../creator/master-instructor.mjs) preflight to load applicable canonical standards, prior feedback and project context. It selects whether council review is required; only actual advisor responses count as independent review. Do not run a duplicate council.
+
 ## Inputs
 
 Write a neutral brief: decision in one sentence; audience and desired outcome; proposal or draft; constraints (budget, time, assets, platform, approved narrative); relevant evidence, sources and uncertainties; what is already locked; options including doing nothing. Read current project data and the applicable production direction. Do not invent evidence, audience analytics, measurements, facts, or asset IDs. Consult current authoritative sources for high-stakes, scientific, changing or disputed claims as appropriate.

@@ -4,7 +4,9 @@ import {checkStudioGlb, MAX_MODEL_BYTES} from './three-scene.js';
 import {mountConnectedImageGenerator} from '../image-generator.js?v=2026111206';
 import {callImageRelay,draftRemoteImagePrompt} from '../../shared/firebase-image-relay.js?v=2026111205';
 import {createMediaClient,inspectMedia,isCloudFile} from '../media-library.js?v=2026112201';
-import {studioBrief} from './handoff.js?v=2026121906';
+import {studioBrief} from './handoff.js?v=2026122502';
+import {planPreflight,loadPreflight} from '../master-instructor.mjs';
+import {publishedSource} from '../master-instructor-ui.mjs';
 import {upgradeVideo,arrangeScenes} from './composition.js?v=2026120607';
 import {emptyVideo,PRESETS,validateManifest,validateBrand,compileTimeline,exportDimensions,assetsForBrand} from './model.js?v=2026120607';
 import {createStudioRenderer} from './adapters.js?v=2026121203';
@@ -567,7 +569,7 @@ export function mountVideoStudio(root,{getProject,getAccountId=()=>null,session=
     status('Current draft loaded into the JSON editor. Review any edits before applying.');
    }
    if(action==='library-refresh')await refreshLibrary();
-   if(action==='view-brief'||action==='copy-brief'){const text=studioBrief(await upgraded(),catalogue)+'\n\nAgent API: window.invincibleAgent offers getProjectJSON, validateJSON, applyPatch and getSceneSummary. Pass expectedRevision from the read response. Single-scene JSON: {patchSceneId, expectedRevision, changes}. Objects merge; arrays of IDs merge by ID; empty arrays preserve content. To replace an array explicitly, use {$replace: [...]}. Read the scene before editing. Full manifests replace the video after review.';$('[data-vs-brief]').value=text;if(action==='view-brief')return;await navigator.clipboard.writeText(text);status('Complete-video brief copied, including asset IDs and current JSON. Add your script and exact voiceover cues.');}
+   if(action==='view-brief'||action==='copy-brief'){const currentManifest=await upgraded(),preflight=await loadPreflight(planPreflight({task:'refine-animation',request:currentManifest.title||''}),publishedSource),text=studioBrief(currentManifest,catalogue,preflight)+'\n\nAgent API: window.invincibleAgent offers getProjectJSON, validateJSON, applyPatch and getSceneSummary. Pass expectedRevision from the read response. Single-scene JSON: {patchSceneId, expectedRevision, changes}. Objects merge; arrays of IDs merge by ID; empty arrays preserve content. To replace an array explicitly, use {$replace: [...]}. Read the scene before editing. Full manifests replace the video after review.';$('[data-vs-brief]').value=text;if(action==='view-brief')return;await navigator.clipboard.writeText(text);status('Complete-video brief copied, including asset IDs and current JSON. Add your script and exact voiceover cues.');}
    if(action==='cloud-review'){
     clearImportReview();
     const cloud=await fetchCloudDraft();

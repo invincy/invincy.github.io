@@ -1,5 +1,7 @@
-import {mountMemory} from './production-memory.js?v=2026122501';
-import {invincibleMotionDirection} from './video-studio/adichimp-context.js?v=2026121902';
+import {mountMemory} from './production-memory.js?v=2026122502';
+import {mountMasterInstructor,publishedSource} from './master-instructor-ui.mjs';
+import {planPreflight,loadPreflight,preflightText} from './master-instructor.mjs';
+import {invincibleMotionDirection} from './video-studio/adichimp-context.js?v=2026122502';
 import {mountAgentPanel} from './agent-panel.js?v=2026112201';
 import{makeScene}from'./storyboard-model.js?v=3';
 import{createProductionWorkbench}from'./production-workbench.js?v=2026121701';
@@ -60,7 +62,10 @@ const storyboard=createProductionWorkbench($("projectStoryboard"),{
  copyText,
  onCopyBrief:async()=>{
   if(!canonicalScript(project).trim()&&!project.script?.trim())throw Error("Add scene narration or a script draft first.");
-  await copyText(invincibleMotionDirection+"\n\n"+buildAiBrief());
+  const plan=planPreflight({task:'refine-animation',request:project.title||'',project:masterProject()});
+  const receipt=await loadPreflight(plan,publishedSource);
+  if(plan.project?.id!==masterProject()?.id||plan.project?.writeRevision!==masterProject()?.writeRevision)throw Error('Project changed; reload the brief.');
+  await copyText(preflightText(receipt,{includeProject:true})+"\n\n"+invincibleMotionDirection+"\n\n"+buildAiBrief());
  },
  onSplitScript:()=>{
   const text=project.script?.trim();if(!text)throw Error("Add a full-script draft first.");
@@ -166,7 +171,7 @@ $("projectStoryboard").addEventListener("invincible-review-open-editor",()=>{
 });
 $("projectStoryboard").addEventListener("invincible-map-review-complete",()=>setProjectAreaState("Video Studio",""));
 
-mountMemory($("productionMemory"),{
+const memoryPanel=mountMemory($("productionMemory"),{
  current:()=>user&&project&&projectRef&&!isNewDraft?{uid:user.uid,id:projectId,title:project.title,rev:baseRevision,memory:project.productionMemory}:null,
  async write(base,data){
   const ref=projectRef;
@@ -192,6 +197,12 @@ mountMemory($("productionMemory"),{
   }
   return result;
  }
+});
+function masterProject(){
+ return user&&project?{id:projectId,title:project.title,writeRevision:baseRevision,productionMemory:project.productionMemory}:null;
+}
+mountMasterInstructor($("masterInstructor"),{
+ current:masterProject,copyText,stageFeedback:candidate=>memoryPanel.stageFeedback(candidate)
 });
 mountAgentPanel($("ai-agent-panel"), {
  launcher: $("openAgentNotebook"),

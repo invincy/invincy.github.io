@@ -1,5 +1,5 @@
 # AdiChimp production direction
-Version: v1.1 | Updated: 2026-12-24
+Version: v1.1 | Updated: 2026-12-25
 
 ## Scope and precedence
 Apply the PLAYBOOK to the approved script and project brief. Preserve existing
@@ -231,6 +231,47 @@ publisher's assets, proprietary visual identity, or hosted workflow.
   avoid a whoosh on every layer. Use licensed originals with real durable references.
 - Let natural silence/holds work where appropriate. Do not generate sound or buy
   assets just because a direction cue exists; unresolved resources stay explicit.
+
+## Sound design — standing standard
+
+For every narrated or animated production, plan what the audience sees **and hears**.
+Silence is a deliberate choice, not a narration-only default. Consider five independent
+layers: locked narration, original instrumental music, environmental ambience,
+synchronized physical action/foley, and purposeful transition/motion effects. Match
+sound to the depicted event, scale, place, time, emotional beat and distance; use
+restrained illustrative effects for abstract diagrams, never imply sound in a vacuum.
+Avoid repeated generic whooshes, intrusive music or gratuitous noise.
+
+For each scene record purpose, intended source, cue/animation anchor, duration, gain,
+fades, continuity and position where supported. Derive timing from the actual
+measured audio, scene and keyframes; do not invent asset IDs or synchronization.
+Inspect the [existing reusable effects](../../creator/asset-libraries/sounds/field-effects-v1/SOURCES.json)
+and approved private audio first. For new original music and effects use the available
+Sound plugin or the established authorized production method; preserve source,
+provenance, licensing and continuation files. No protected music reconstruction.
+Use existing Motion Studio audio clips and independent timing, trim, gain and fades;
+verify which playback/export features are supported before promising panning, ducking
+or mute/solo. Do not change locked narration or add a parallel renderer.
+
+Mix for speech intelligibility: starting targets -14 to -16 LUFS integrated,
+true peak at or below -1 dBTP, music roughly 12–20 dB below narration and ambience
+18–28 dB below; adjust by ear, these are targets not a measurement or guarantee.
+Use available gain/fades to avoid clipping and abrupt changes. Before declaring
+finished, listen to action, transitions, quiet sections and ending in the encoded
+video; verify full-duration audio and intended mix. Report absent/unverified
+features and intentional silence. On material creative changes the existing
+council considers whether sound helps comprehension, distracts, fits the subject
+and is technically achievable. No second council is needed.
+
+### Compact sound planning instruction
+
+INVINCIBLE SOUND DESIGN DEFAULTS: For each scene consider locked narration,
+original instrumental music, environmental ambience, synchronized physical
+action and purposeful transitions. Plan cues from measured timing and actual
+visual events; reuse verified assets, keep speech clear, avoid repetitive
+effects and misleading physical sound. Use existing editable audio clips,
+not invented IDs or renderer fields. Deliberate silence is allowed. Verify
+the encoded final mix and report missing sound capabilities or QA.
 
 ## Packaging and Shorts
 - Make title and thumbnail communicate one accurate promise. They may share wording

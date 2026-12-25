@@ -185,6 +185,22 @@
       <button id="closeAgentNotebook" type="button" aria-label="Close Agent Notebook" autofocus>×</button>
     </header>
     <div class="agent-notebook-body">
+      <details id="masterInstructor">
+        <summary>Master Instructor · Preflight</summary>
+        <label>Task <select data-mi-task><option value="auto">Auto detect</option></select></label>
+        <label>Request <input data-mi-request maxlength="600" placeholder="e.g. Refine Monsoon animation"></label>
+        <div class="agent-notebook-actions"><button type="button" data-mi-load>Load current guidance</button><button type="button" data-mi-copy disabled>Copy preflight</button></div>
+        <p data-mi-status role="status">Choose a task or enter the request.</p>
+        <label>Routing and checklist <textarea data-mi-output readonly rows="8"></textarea></label>
+        <details>
+          <summary>Classify feedback</summary>
+          <label>Type <select data-mi-type></select></label>
+          <label>Feedback <textarea data-mi-text maxlength="700" rows="2"></textarea></label>
+          <label>Evidence <input data-mi-evidence maxlength="300"></label>
+          <label><input type="checkbox" data-mi-confirmed> Owner confirmed</label>
+          <button type="button" data-mi-feedback>Prepare feedback</button>
+        </details>
+      </details>
       <details id="productionMemory">
         <summary>Shared production handoff</summary>
         <p data-memory-status role="status"></p>
@@ -242,6 +258,6 @@
       <div class="share-footer"><button id="copyProjectLink" type="button" class="secondary">Copy project link</button><button value="cancel" class="primary">Done</button></div>
     </form>
   </dialog>
-<script type="module" src="project.js?v=2026122501"></script>
+<script type="module" src="project.js?v=2026122502"></script>
 </body>
 </html>
