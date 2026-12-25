@@ -1,5 +1,6 @@
 import {auth,db,observeAuth} from '../shared/firebase-client.js';
-import {Bytes,collection,doc,getDocFromServer,getDocsFromServer,runTransaction,serverTimestamp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import * as firestore from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+const {Bytes,collection,doc,getDocFromServer,getDocsFromServer,runTransaction,serverTimestamp}=firestore;
 import {createMediaClient,inspectMedia} from './media-library.js?v=2026112201';
 import {validateManifest} from './video-studio/model.js?v=2026122601';
 import {parseSource,restore,importOriginals} from './source-model.mjs';
@@ -10,7 +11,8 @@ const say=msg=>{el('status').textContent=msg;};
 let uid,client,versions,index,media=[],missing=[],busy=false;
 function check(){if(!uid||auth.currentUser?.uid!==uid)throw Error('Account changed. Reopen the source library.');}
 function enable() {
-  for(const id of ['pack','files','upload','save','search','refresh'])el(id).disabled=busy||!uid;
+  for(const id of ['pack','files','upload','save','search','refresh','atlas','saveAtlas'])el(id).disabled=busy||!uid;
+  el('saveAtlas').disabled ||= !el('atlas').files.length;
   el('upload').disabled ||= !el('files').files.length;
   el('save').disabled ||= !index||missing.length>0;
 }
@@ -90,6 +92,26 @@ async function load(){
   say('Private library ready · '+media.length+' originals');
 }
 el('refresh').onclick=()=>run(load);
+const atlasStatus=msg=>{el('atlas-status').textContent=msg;};
+el('atlas').onchange=()=>{
+  enable();
+  atlasStatus(el('atlas').files.length?'Ready to validate and save.':'Choose an atlas file to begin.');
+};
+el('saveAtlas').onclick=()=>run(async()=>{
+  try{
+    const file=el('atlas').files[0];
+    if(!file||file.size>64*1024*1024)throw Error('Choose an atlas JSON file up to 64 MiB.');
+    say('Checking private atlas…');atlasStatus('Reading the atlas file…');
+    const {saveAtlas}=await import('./atlas-upload.mjs');
+    const pack=JSON.parse(await file.text());
+    const result=await saveAtlas({pack,firestore,db,uid,check,progress:atlasStatus});
+    const message='Verified atlas · '+result.tiles+' positions · '+result.unique+' unique tiles · '+result.added+' uploaded · '+result.reused+' reused';
+    atlasStatus(message+'. Reload any open Studio tabs.');say(message);el('atlas').value='';
+  }catch(error){
+    atlasStatus('Atlas verification stopped. '+String(error.message).replace(/https?:\/\/\S+/g,'[link]').slice(0,240));
+    throw error;
+  }
+});
 el('search').oninput=search;
 el('files').onchange=()=>{enable();say(el('files').files.length+' files selected · existing originals will be skipped.');};
 el('pack').onchange=()=>run(async()=>{

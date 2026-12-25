@@ -25,6 +25,11 @@ Keep the user's approved work and explicit creative choices.
    when available to read the index, then a chapter and the needed scene.
    Prefer the owner's final archive over an earlier working draft. Check
    `list_creator_assets` with a limit and follow `nextAfter` when supported.
+   If a saved scene uses `company-chart`, open it in the owner's signed-in
+   Studio session to fetch the private relief. A paper coastline can appear
+   offline or during a server render that has no user session. Check terrain
+   against the final before delivery. Reuse the registered tiles and never
+   replace them with a different map under the same name.
 3. **Inspect the original.** Resolve a stable reference and examine the actual
    authorized bytes. Verify provenance, rights, version, quality and intended
    use. Check cutout edges, facing, resolution and aspect ratio. For history,

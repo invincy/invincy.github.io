@@ -107,6 +107,15 @@
           <p>Download a chapter’s editable JSON to reuse it in Studio.</p>
           <ul id="versions" aria-label="Saved source versions"></ul>
         </section>
+        <section class="add" aria-labelledby="atlas-title">
+          <h2 id="atlas-title">Historical relief</h2>
+          <p>Save the Company chart in your private library for use in Studio.</p>
+          <label for="atlas">Atlas file <span>JSON · up to 64 MiB</span></label>
+          <input id="atlas" type="file" accept=".json" aria-describedby="atlas-help" disabled>
+          <p id="atlas-help">Only missing tiles are added. Existing charts stay unchanged.</p>
+          <button type="button" id="saveAtlas" aria-describedby="atlas-status" disabled>Save and verify atlas</button>
+          <p id="atlas-status" role="status" aria-atomic="true">Choose an atlas file to begin.</p>
+        </section>
       </div>
 
       <section class="add" aria-labelledby="add-title">
@@ -127,6 +136,6 @@
       </section>
     </div>
   </main>
-  <script type="module" src="./sources.mjs"></script>
+  <script type="module" src="./sources.mjs?v=2026122602"></script>
 </body>
 </html>

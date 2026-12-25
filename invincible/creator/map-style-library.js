@@ -5,9 +5,7 @@ export const mapStyles = [
  {id:'terrain',name:'Vivid topography',description:'Detailed coloured elevation and mountain relief. No political borders.',credit:'NASA GIBS · ASTER GDEM / NASA–METI',detail:'ASTER relief tiles · up to zoom 12',preview:'terrain.png',raster:'ASTER_GDEM_Color_Shaded_Relief',level:12},
  {id:'satellite',name:'Natural Earth imagery',description:'Natural-colour global imagery for regional and country views.',credit:'NASA GIBS · Blue Marble',detail:'Global composite · up to zoom 8; not live imagery',preview:'satellite.png',raster:'BlueMarble_ShadedRelief_Bathymetry',level:8,referenceOverlay:true},
  {id:'paper',name:'Historical paper',description:'Parchment, engraved shores and a geographic grid. Add dated boundaries as layers.',credit:'Natural Earth · 1:50m',detail:'Illustrative atlas · generalized coastline',preview:'paper.jpg'},
- // Legacy Company to Crown snapshots used a workstation-only relief tile service.
- // Keep the authored ID and use the bundled paper coastlines and rivers in Studio.
- {id:'company-chart',name:'Company chart',description:'Historical paper with dark seas. Approximates the original local relief chart.',credit:'Natural Earth · 1:50m',detail:'Illustrative atlas · generalized coastline',preview:'paper.jpg'},
+ {id:'company-chart',name:'Company chart',description:'Engraved relief from your private atlas, with historical paper where relief is unavailable.',credit:'Natural Earth · illustrated relief',detail:'Illustrative atlas · schematic waterways',preview:'paper.jpg'},
  {id:'atlas',name:'Detailed atlas',description:'Sharp vector roads and places. Modern reference cartography.',credit:'OpenFreeMap · © OpenMapTiles · © OpenStreetMap contributors',detail:'Modern vector tiles; labels and borders optional',preview:'atlas.png',styleUrl:'https://tiles.openfreemap.org/styles/liberty',modern:true}
 ];
 export const styleFor = spec => mapStyles.find(s=>s.id===(spec.basemap?.id||'physical'));
@@ -46,6 +44,11 @@ export async function baseStyle(spec){
  if(preset.id==='company-chart'){
   paperBase(style);
   style.layers[0].paint['background-color']='#104456';
+  const tiles=await import('./private-chart.mjs').then(m=>m.companyChartTiles()).catch(()=>null);
+  if(tiles){
+   style.sources['chart-base']={type:'raster',tiles:[tiles],tileSize:512,minzoom:2,maxzoom:7,attribution:preset.credit};
+   style.layers.push({id:'chart-base',type:'raster',source:'chart-base',paint:{'raster-fade-duration':0}});
+  }
   return style;
  }
  if(preset.referenceOverlay&&(spec.basemap.labels||spec.basemap.borders)){

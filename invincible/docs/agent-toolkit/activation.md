@@ -28,8 +28,10 @@ and output checks still run. PRs and master pushes run the checks and sample.
    frontend JavaScript or a committed environment file.
 3. Store the value interactively with
    `firebase functions:secrets:set CREATOR_TOOLKIT_GITHUB_TOKEN --project life-by-adichimp`.
-   The MCP function now declares this secret binding; provision it even if
-   initially deploying with execution disabled. The deploy identity must be
+   For an installation without dispatch, use `CREATOR_TOOLKIT_ENABLED=false`
+   in the Functions environment and an empty local `functions/.no-toolkit-dispatch`
+   marker during discovery to omit the binding. Remove that marker before
+   activating dispatch. The deploy identity must be
    allowed to bind secrets and the runtime identity to access this specific secret.
 4. In the existing private Functions parameter configuration, set
    `CREATOR_TOOLKIT_ENABLED=true`. Keep the existing non-empty
