@@ -136,3 +136,28 @@ Verified with an in-memory CRM repository in Chromium at 320, 390, 768 and 1440 
 ### Shared activity
 
 Leads and customers show their creator. Tasks use the assigned member's colour. Use Log contact to record an outcome manually. History shows the author and time in IST. Link a lead to a customer to include its linked activity under Customers → Activity. Member colours reflect current workspace choices. Older records without authors stay unattributed. No automatic call or WhatsApp tracking.
+
+## 14-day Gujarati customer-reach campaign
+
+Studio includes a ready-to-download 1080×1920 educational PNG for each day.
+Reply codes identify the poster. No customer data or inferred benefit
+illustrations appear in the public artwork. The authorized agency reviews
+and posts the images itself; the CRM does not send WhatsApp Status or track
+views/replies automatically. Confirm an actual post to save a completed
+Campaign post follow-up with a stable per-workspace day ID. The next unposted
+day opens by default. One 14-day run per workspace.
+
+Use + Enquiry on the day's card, or choose Campaign source in a normal lead.
+The lead stores optional campaignDay (1–14) on the existing follow-up record;
+regular contact history, stage, assignee, revision and next due date work
+unchanged. Existing untagged records stay untagged. Counts are calculated
+from loaded campaign-tagged leads, with normalized mobile deduplication
+when available. Interested+ includes interested, quote sent and converted;
+Quotes+ includes quote sent and converted. These are current stage counts,
+not historical meeting counts or verified issuance evidence. The existing
+1,000-record list cap still applies. Local duplicate warnings are advisory;
+concurrent leads may still exist. All confirmations and leads live in the
+existing signed-in workspace, never in public campaign source.
+
+No Firestore rule or credential changes. Run the CRM service, domain and
+campaign tests. Check authenticated sharing and PNG download in Studio.

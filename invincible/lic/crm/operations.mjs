@@ -171,6 +171,10 @@ export function createCrmRepository(db) {
      const r=d.record;draft={customerId:r.customerId?id(r.customerId):null,policyId:r.policyId?id(r.policyId):null,category:text(r.category,60),due:text(r.due,10),priority:text(r.priority,20),status:text(r.status,30),notes:text(r.notes,4000),assignedUid:text(r.assignedUid,100),nextAction:text(r.nextAction,1000)};
      if(r.lead || current?.lead){
       draft.lead=leadDraft(r.lead||current.lead);
+      if(r.campaignDay!==undefined){
+       if(r.campaignDay!==null&&(!Number.isInteger(r.campaignDay)||r.campaignDay<1||r.campaignDay>14))throw Error('Invalid campaign day.');
+       draft.campaignDay=r.campaignDay;
+      }
       draft.category='Lead';
       draft.status=closed(draft.lead.stage)?'Completed':'Pending';
       if(!draft.assignedUid || !draft.nextAction)throw Error('Choose a member and a next action.');

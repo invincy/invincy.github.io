@@ -1,7 +1,8 @@
+import {campaign,campaignPostId,campaignStats,nextDay,posted,phoneKey,validCampaignDay} from './campaign-gu14.mjs?v=1';
 import {assignee,stages,closed,colours} from './lead.mjs?v=2';
 const destination=new URLSearchParams(location.search);
 import {observeAuth,storageError} from '../../shared/firebase-client.js';
-import {executeCrm,watchWorkspace} from './client.js?v=6';
+import {executeCrm,watchWorkspace} from './client.js?v=7';
 import {premiumSchedule,indiaToday,messageFor,policyKey,parseReports} from './domain.mjs';
 import {dueAlerts} from './due-alerts.mjs';
 const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -232,16 +233,16 @@ function render(){
  if(tab==='Customers')html=searchBar()+`<div class="toolbar" id="bulkTools" hidden>${button('Prepare WhatsApp reminders','bulkMessages','',!edit())}<span class="muted">Each send stays manual.</span></div>`+'<div class="grid">'+customers.filter(c=>[c.name,c.phone,...c.aliases||[]].join(' ').toLowerCase().includes(query.toLowerCase())).map(c=>`<article class="card" style="border-inline-start:3px solid ${person(c.createdByUid).color}">${edit()?'<label class="selectRecord"><input type="checkbox" aria-label="Select '+esc(c.name)+' for reminders" data-bulk="'+esc(c.id)+'"></label>':''}<h2>${esc(c.name)}</h2><span class="muted">${esc(c.phone||'No mobile')} · ${policies.filter(p=>p.customerId===c.id).length} policies</span><div>${authors(c)}</div>${response(c)}<div class="actions">${button('Log contact','customerContact',c.id,!edit())}${button('Activity','timeline',c.id)}${button('Details','customerDetail',c.id)}${button('WhatsApp','message',c.id,!edit())}</div></article>`).join('')+'</div>';
  if(tab==='Premiums')html='<p class="muted">Scheduled installments and payment verification · past year / next year. FUP advancement never marks installments paid.</p>'+premiumTable(events.filter(e=>policyMatches(e.policy)));
  if(tab==='Leads'){
-  const leads=rows('followups').filter(f=>f.lead).sort((a,b)=>Number(closed(a.lead.stage))-Number(closed(b.lead.stage))||byDue(a,b));
+  const leads=rows('followups').filter(f=>f.lead&&(!filters.campaignOnly||validCampaignDay(f.campaignDay))).sort((a,b)=>Number(closed(a.lead.stage))-Number(closed(b.lead.stage))||byDue(a,b));
   const due=leads.filter(f=>!closed(f.lead.stage)&&f.due<=indiaToday()).length;
   html='<div class="toolbar">'+button('+ Lead','lead','',!edit())+button('+ Task','quickTask','',!edit())+
-    '<span>'+due+' due · '+leads.filter(f=>f.lead.stage==='Converted').length+' converted</span></div><div class="grid">'+
+    button(filters.campaignOnly?'Show all leads':'Campaign leads','toggleCampaignLeads')+'<span>'+due+' due · '+leads.filter(f=>f.lead.stage==='Converted').length+' converted</span></div><div class="grid">'+
     (leads.map(f=>taskCell(f)).join('')||empty)+'</div>';
  }
  if(tab==='Follow-ups')html=`<div class="toolbar">${button('New follow-up','followup','',!edit())}<select id="taskView"><option value="all">All pending</option><option value="today">Today</option><option value="upcoming">Upcoming</option><option value="completed">Completed</option></select></div><div id="taskRows" class="grid">${followupCards('all')}</div>`;
  if(tab==='Families')html=`<div class="toolbar">${button('Add family','household','',!edit())}</div><div class="grid">`+rows('households').map(h=>{const members=customers.filter(c=>c.householdId===h.id),ids=new Set(members.map(c=>c.id)),ps=policies.filter(p=>ids.has(p.customerId));return `<article class="card"><h2>${esc(h.name)}</h2><p>${members.map(c=>`${esc(c.name)} (${esc(c.relationship||'Unspecified')})`).join('<br>')||'No members. Assign a family in customer editing.'}</p><p>${ps.length} policies · ${events.filter(e=>ids.has(e.policy.customerId)&&e.due>=indiaToday()).length} projected installments</p>${button('Edit','household',h.id,!edit())}</article>`;}).join('')+'</div>';
  if(tab==='Agencies')html=`<div class="toolbar">${button('Add agency portfolio','agency','',!owner())}</div><div class="grid">`+rows('agencies').map(a=>`<article class="card"><h2>${esc(a.name||a.code)}</h2><span class="pill">${esc(a.code)}</span><p>${esc(a.phone)} · ${esc(a.branch)} · ${esc(a.division)}</p><p>${policies.filter(p=>p.originalAgencyCode===a.code).length} policies · ${a.active?'Active':'Inactive'}</p>${button('Edit portfolio / brand','agency',a.id,!owner())}</article>`).join('')+'</div>';
- if(tab==='Studio')html=studioHtml();
+ if(tab==='Studio')html=campaignHtml()+studioHtml();
  if(tab==='Imports')html='<p class="muted">Original reports and field history stay private in this workspace. Rollback preserves later field edits and customer links.</p><div class="grid">'+rows('imports').sort((a,b)=>b.at.localeCompare(a.at)).map(i=>`<article class="card"><h2>${esc(i.at?.slice(0,16))}</h2><p>${i.count} reports · ${esc(i.parserVersion)}</p>${button('Reverse import fields','rollback',i.id,!owner())}</article>`).join('')+'</div>';
  if(tab==='Settings')html=`<h2>${esc(data.workspace.name)}</h2><p class="muted">${esc(role())} · ${data.workspace.shared?'Shared workspace':'Private personal workspace'}</p><div class="actions">${(owner()?button('Rename workspace','rename')+button('Share workspace','share'):'')}${button('Due view settings','settings','',!owner())}${button('Export JSON','export','',!owner())}</div><h2>Members</h2>`+Object.entries(data.workspace.members).map(([uid,r])=>`<div class="toolbar"><span>${esc(uid===user.uid?'Me':data.workspace.memberProfiles?.[uid]?.name||uid)} · ${esc(r)}</span>${data.workspace.shared?colourControl(uid):''}${r!=='owner'?button('Remove access','removeMember',uid,!owner()):''}</div>`).join('')+'<p class="muted">Invitations are available inside Invincible after normal sign-in with the verified invited email. They expire after seven days. No invitation email is sent.</p>';
  $('content').innerHTML=html||empty;
@@ -295,6 +296,15 @@ function messageEditor(id){const c=rows('customers').find(c=>c.id===id);if(!c)re
   if(v.state==='Opened'){const a=document.createElement('a');a.href=`https://wa.me/${phone}?text=${encodeURIComponent(v.text)}`;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Open prepared WhatsApp message';$('fields').replaceChildren(a);if(bulkQueue.length){const next=document.createElement('button');next.type='button';next.textContent='Next selected customer';next.dataset.action='nextMessage';$('fields').append(next);}$('submit').hidden=true;onSubmit=null;return false;}
  },'Record communication');
  $('fields').dataset.customerId=id;
+}
+function campaignHtml(){
+ const records=rows('followups'),d=Number(filters.campaignDay)||nextDay(records),p=campaign[d-1]||campaign[0],stats=campaignStats(records),daily=campaignStats(records,p.day),isPosted=posted(records,p.day);
+ const img='campaign-gu14/day-'+String(p.day).padStart(2,'0')+'.png';
+ const count=campaign.filter(x=>posted(records,x.day)).length;
+ return '<section class="card gu14"><div class="gu14-heading"><div><h2>14-day Gujarati campaign</h2><span class="muted">'+count+'/14 posts confirmed · 10 enquiry target</span></div><label>Choose day<select data-filter="campaignDay">'+campaign.map(x=>'<option value="'+x.day+'" '+(p.day===x.day?'selected':'')+'>Day '+x.day+' · '+esc(x.title)+(posted(records,x.day)?' ✓':'')+'</option>').join('')+'</select></label></div>'+
+ '<div class="gu14-stats"><div><strong>'+stats.enquiries+'</strong><small>Unique enquiries</small></div><div><strong>'+stats.interested+'</strong><small>Interested+</small></div><div><strong>'+stats.quoted+'</strong><small>Quotes+</small></div><div><strong>'+stats.converted+'</strong><small>Converted</small></div></div>'+
+ '<div class="gu14-layout"><img src="'+img+'" alt="'+esc(p.title+' · reply '+p.keyword)+'" width="1080" height="1920"><div class="gu14-info"><h3>Day '+p.day+' · '+esc(p.title)+'</h3><p>'+esc(p.body)+'</p><p>Reply code <b>'+esc(p.keyword)+'</b> · '+daily.enquiries+' enquiries</p>'+
+ '<a class="gu14-download" href="'+img+'" download="Gujarati-Day-'+p.day+'.png">Download WhatsApp poster</a><div class="actions">'+button(isPosted?'Posted ✓':'Mark posted','campaignPosted',p.day,!edit()||isPosted)+button('+ Enquiry','campaignLead',p.day,!edit())+button('Campaign leads','campaignLeads')+'</div><small class="muted">Post manually on WhatsApp. Log each genuine reply once; follow-ups and conversions update from the existing lead records.</small></div></div></section>';
 }
 function studioHtml(){return `<div class="studio"><div>${field('posterSaved','Saved template','','text',[['','Choose saved template'],...rows('posterTemplates').map(t=>[t.id,t.name])])}${field('posterAgency','Agency brand','','text',[['','Choose agency'],...rows('agencies').map(a=>[a.id,a.name||a.code])])}${field('posterCustomer','Customer','','text',customerOptions())}${field('posterPolicy','Policy','','text',policyOptions())}${field('posterMask','Mask policy number','Yes','text',['Yes','No'])}${field('posterCategory','Template','Premium reminder','text',['Premium reminder','Birthday','Festival','Policy anniversary','Customer appreciation','LIC plan information','Custom'])}${field('posterLanguage','Language','gu','text',['gu','hi','en'])}${field('posterFormat','Format','square','text',['square','portrait'])}${field('posterColor','Accent','#d6b66c','color')}${field('posterText','Message','','textarea')}<p class="muted">Use verified plan information only. Check Gujarati/Hindi font rendering before sharing. No official LIC endorsement is implied.</p><div class="actions">${button('Save template','saveTemplate','',!edit())}${button('Export PNG','posterExport')}${button('Share image','posterShare')}</div></div><canvas id="poster" width="1080" height="1080" aria-label="Live poster preview"></canvas></div>`;}
 function drawPoster(){const canvas=$('poster');if(!canvas)return;const value=n=>document.querySelector(`[name="${n}"]`)?.value||'',a=rows('agencies').find(a=>a.id===value('posterAgency')),c=rows('customers').find(c=>c.id===value('posterCustomer'));canvas.height=value('posterFormat')==='portrait'?1350:1080;const x=canvas.getContext('2d'),h=canvas.height;x.fillStyle='#080d16';x.fillRect(0,0,1080,h);x.fillStyle=value('posterColor')||a?.brand?.color||'#d6b66c';x.fillRect(70,80,72,7);x.font='500 26px sans-serif';x.fillText(a?.brand?.displayName||a?.name||'Personal policy servicing',70,140);x.fillStyle='#eef3fc';x.font='500 54px sans-serif';x.fillText(value('posterCategory'),70,260);x.font='400 34px sans-serif';x.fillText(c?.name||'',70,340);const policy=rows('policies').find(p=>p.id===value('posterPolicy'));if(policy){const f=policy.fields,number=value('posterMask')==='Yes'?'XXXX'+f.policyNo.slice(-4):f.policyNo,next=schedule().find(e=>e.policy.id===policy.id&&e.due>=indiaToday());x.font='400 24px sans-serif';x.fillText('Policy '+number+(next?' · Projected due '+next.due:''),70,390);if(next&&policy.provenance?.premium)x.fillText(money(f.premium),70,425);}x.font='400 32px sans-serif';const message=value('posterText'),words=message.split(/\s+/);let line='',y=510;for(const word of words){const next=line+word+' ';if(x.measureText(next).width>920){x.fillText(line,70,y);y+=54;line=word+' ';}else line=next;}x.fillText(line,70,y);x.fillStyle='#9faec3';x.font='400 28px sans-serif';x.fillText(a?.brand?.signature||'',70,h-155);x.fillText(a?.phone||'',70,h-100);x.font='400 18px sans-serif';x.fillText('Personal communication · verify policy details with LIC',70,h-52);}
@@ -403,14 +413,14 @@ function taskCell(f){
  return '<article class="card" style="border-inline-start:3px solid '+accent.color+';background:linear-gradient('+accent.color+'10,'+accent.color+'10),#0b1b2c;overflow-wrap:anywhere">'+
  (f.assignedUid?byline('Assigned to',f.assignedUid):'Unassigned')+' · '+esc(l?.stage||f.status)+
  '<h3>'+esc(l?.name||f.nextAction||f.category)+'</h3><p>'+esc([l?.phone,l?.need,l?.plan,linked!==l?.name?linked:''].filter(Boolean).join(' · '))+'</p>'+
- authors(f)+response(f)+'<strong>'+esc(f.status==='Completed'?'Completed':f.due+(f.dueTime?' '+f.dueTime:'')+' · '+(l?f.nextAction:f.category))+'</strong>'+
+ (validCampaignDay(f.campaignDay)?'<p class="muted">Gujarati campaign · Day '+f.campaignDay+'</p>':'')+authors(f)+response(f)+'<strong>'+esc(f.status==='Completed'?'Completed':f.due+(f.dueTime?' '+f.dueTime:'')+' · '+(l?f.nextAction:f.category))+'</strong>'+
  '<div class="actions">'+(l?button('Log contact','leadContact',f.id,!edit()):'')+button(l?'Update lead':'Edit task','followup',f.id,!edit())+button('History','taskHistory',f.id)+'</div></article>';
 }
 function salesEditor(f={},isLead=true){
  const l=f.lead||{},id=f.id||uuid();
  const details=isLead?field('customerId','Link to customer',f.customerId,'text',customerOptions())+field('name','Name',l.name)+field('phone','Mobile',l.phone,'tel')+
  field('need','Requirement',l.need,'text',[['','Choose…'],...needs])+'<label hidden id="customNeed">Other requirement<input name="customNeed" maxlength="500"></label>'+field('budget','Budget (₹ / period)',l.budget)+field('plan','Plan',l.plan)+
- field('premium','Expected premium (₹ / period)',l.premium)+field('stage','Stage',l.stage||'New','text',stages):
+ field('premium','Expected premium (₹ / period)',l.premium)+field('stage','Stage',l.stage||'New','text',stages)+field('campaignDay','Campaign source',String(f.campaignDay||''),'text',[['','None'],...campaign.map(p=>[String(p.day),'Gujarati · Day '+p.day+' · '+p.keyword])]):
  field('status','Status',f.status||'Pending','text',['Pending','Completed']);
  modal(isLead?(f.id?'Update lead':'New lead'):'Team task',details+
  (isLead?actionFields(f):field('nextAction','Task',f.nextAction))+
@@ -419,11 +429,31 @@ function salesEditor(f={},isLead=true){
  field('notes',isLead?'Latest response':'Notes',f.notes,'textarea'),v=>{
    if(!v.nextAction.trim()||!v.assignedUid)throw Error('Enter a task and choose a member.');
    const record={customerId:f.customerId,policyId:f.policyId,...v,category:isLead?'Lead':'Team task',priority:'Normal',status:v.status||'Pending'};
+   if(isLead){
+    const day=Number(v.campaignDay)||0;
+    if(day&&!validCampaignDay(day))throw Error('Choose a valid campaign day.');
+    if(day&&phoneKey(v.phone)&&rows('followups').some(r=>r.id!==id&&r.lead&&validCampaignDay(r.campaignDay)&&phoneKey(r.lead.phone)===phoneKey(v.phone)))throw Error('This number already has a campaign lead. Update the existing lead.');
+    record.campaignDay=day||null;
+   }
    if(isLead)record.lead={name:v.name,phone:v.phone,need:v.need,budget:v.budget,plan:v.plan,premium:v.premium,stage:v.stage};
    return api('saveFollowup',{id,revision:f.revision||0,operationId,record});
  });
 }
 async function action(name,id,element){
+ if(name==='campaignLead'||name==='campaignPosted'){
+  const day=Number(id);if(!edit()||!validCampaignDay(day))throw Error('Select a campaign day in an editable workspace.');
+  const p=campaign[day-1];
+  if(name==='campaignLead')return salesEditor({campaignDay:day,lead:{need:p.need,stage:'New'},nextAction:'WhatsApp',due:indiaToday()},true);
+  if(posted(rows('followups'),day))return;
+  const recordId=campaignPostId(day);
+  return modal('Confirm WhatsApp post', '<p>Confirm only if Day '+day+' was actually posted.</p>',async()=>{
+   await api('saveFollowup',{id:recordId,revision:0,operationId,record:{category:'Campaign post',due:indiaToday(),status:'Completed',priority:'Normal',notes:'WhatsApp Status posted manually · Day '+day,assignedUid:user.uid,nextAction:'Gujarati campaign · Day '+day}});
+   filters.campaignDay=String(Math.min(14,day+1));
+  },'Confirm posted');
+ }
+ if(name==='campaignLeads'){switchTab('Leads');filters.campaignOnly=true;render();return;}
+ if(name==='toggleCampaignLeads'){filters.campaignOnly=!filters.campaignOnly;render();return;}
+
  if(name==='cancelInvite'&&owner()){
   const expiresAt=element.dataset.expiry;
   return modal('Cancel invitation?', '<p class="wide">'+esc(id)+' will no longer be able to accept this invitation.</p>',()=>api('cancelInvitation',{email:id,expiresAt,operationId}),'Cancel invitation');

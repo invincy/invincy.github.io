@@ -190,3 +190,18 @@ html:has(#dialog[open]){overflow:hidden}
 .followTools button{min-height:32px;font-size:12px;color:#a1d5fa;min-width:44px}
 .previewRow{padding:12px;border-bottom:1px solid var(--line)}
 @media(max-width:720px){#fields>label:has([name=dueTime]){grid-column:auto}}
+
+/* Campaign within the existing Studio */
+.gu14{margin-bottom:18px}
+.gu14-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.gu14-heading label{flex:1 1 230px;max-width:380px}
+.gu14-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0}
+.gu14-stats>div{background:#0b1b2c;border-radius:10px;padding:12px;display:grid;gap:3px}
+.gu14-stats strong{font-size:24px;color:#e9f0ff}
+.gu14-stats small{color:#aab9ca}
+.gu14-layout{display:grid;grid-template-columns:minmax(160px,285px) 1fr;gap:20px;align-items:start}
+.gu14-layout img{width:100%;height:auto;display:block;border-radius:10px}
+.gu14-info{display:grid;gap:10px;align-content:start}
+.gu14-info p{margin:0}
+.gu14-download{display:block;padding:12px 15px;border-radius:8px;background:#2364c5;color:#fff;text-align:center;font-weight:600;text-decoration:none}
+@media(max-width:580px){.gu14-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.gu14-layout{grid-template-columns:1fr}.gu14-layout img{max-width:245px;margin:auto}}
