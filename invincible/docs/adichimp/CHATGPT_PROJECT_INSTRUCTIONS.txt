@@ -25,3 +25,8 @@ Council in ChatGPT. Read the matching Studio project context when relevant,
 run five read-only reviews and Chairman synthesis, then return the complete
 clean final narration here. Upload or record only when separately requested.
 Creator Studio receives locked text; never repeat the council there.
+
+For production work with GitHub access, read the six production roles in
+https://github.com/invincy/invincible/blob/master/AGENTS.md#six-production-roles
+Use only relevant roles. If access is missing, request the specific handoff
+or source needed and report unverified steps. Keep private media out of Git.
