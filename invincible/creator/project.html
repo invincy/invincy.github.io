@@ -185,6 +185,17 @@
       <button id="closeAgentNotebook" type="button" aria-label="Close Agent Notebook" autofocus>×</button>
     </header>
     <div class="agent-notebook-body">
+      <details id="productionMemory">
+        <summary>Shared production handoff</summary>
+        <p data-memory-status role="status"></p>
+        <label>Done<textarea data-memory="done" maxlength="1200" rows="2" placeholder="What is complete?"></textarea></label>
+        <label>Pending<textarea data-memory="pending" maxlength="1200" rows="2" placeholder="Open checks and remaining work"></textarea></label>
+        <label>Next action<textarea data-memory="next" maxlength="1200" rows="2" placeholder="Who does what next?"></textarea></label>
+        <label>Source or evidence<textarea data-memory="source" maxlength="1200" rows="2" placeholder="PC cut, Studio revision or review link"></textarea></label>
+        <button type="button" data-memory-save>Save handoff</button>
+        <button type="button" data-memory-load>Reload saved</button>
+        <button type="button" data-memory-copy>Copy saved</button>
+      </details>
       <details id="ai-agent-runbook">
         <summary>Runbook and plugin tools</summary>
         <ol>
@@ -231,6 +242,6 @@
       <div class="share-footer"><button id="copyProjectLink" type="button" class="secondary">Copy project link</button><button value="cancel" class="primary">Done</button></div>
     </form>
   </dialog>
-<script type="module" src="project.js?v=2026121701"></script>
+<script type="module" src="project.js?v=2026122501"></script>
 </body>
 </html>

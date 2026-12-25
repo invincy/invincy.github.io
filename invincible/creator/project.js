@@ -1,3 +1,4 @@
+import {mountMemory} from './production-memory.js?v=2026122501';
 import {invincibleMotionDirection} from './video-studio/adichimp-context.js?v=2026121902';
 import {mountAgentPanel} from './agent-panel.js?v=2026112201';
 import{makeScene}from'./storyboard-model.js?v=3';
@@ -165,6 +166,33 @@ $("projectStoryboard").addEventListener("invincible-review-open-editor",()=>{
 });
 $("projectStoryboard").addEventListener("invincible-map-review-complete",()=>setProjectAreaState("Video Studio",""));
 
+mountMemory($("productionMemory"),{
+ current:()=>user&&project&&projectRef&&!isNewDraft?{uid:user.uid,id:projectId,title:project.title,rev:baseRevision,memory:project.productionMemory}:null,
+ async write(base,data){
+  const ref=projectRef;
+  function check(){
+   if(!ref||ref!==projectRef||!user||base.uid!==user.uid||base.id!==projectId||localDirty||pendingConflict||base.rev!==baseRevision)
+    throw Error('Save pending edits and reload the handoff before updating.');
+  }
+  check();
+  const result=await runTransaction(db,async tx=>{
+   const snap=await tx.get(ref);
+   check();
+   if(!snap.exists()||(snap.data().writeRevision??0)!==base.rev)throw Error('Project changed. Reload the handoff and reconcile your changes.');
+   const previous=snap.data().productionMemory;
+   if(previous&&Object.keys(data).every(k=>previous[k]===data[k]))return {rev:base.rev,memory:previous};
+   const memory={...data,updatedAt:new Date().toISOString()};
+   tx.update(ref,{productionMemory:memory,writeRevision:base.rev+1,writtenBy:base.uid,writtenAt:serverTimestamp(),updatedAt:serverTimestamp()});
+   return {rev:base.rev+1,memory};
+  });
+  if(ref!==projectRef||user?.uid!==base.uid)throw Error('Account changed. Reopen the project.');
+  if(baseRevision===base.rev){
+   project.productionMemory=result.memory;
+   project.writeRevision=baseRevision=result.rev;
+  }
+  return result;
+ }
+});
 mountAgentPanel($("ai-agent-panel"), {
  launcher: $("openAgentNotebook"),
  openMotion: () => {
@@ -257,6 +285,8 @@ function buildProjectWrite(payload,server,nextRev,{isCreate=false}={}){
  }
  const isOwner=(server.ownerUid||clean.ownerUid)===user.uid;
  const out={...clean,id:projectId,ownerUid:server.ownerUid||clean.ownerUid||user.uid,writeRevision:nextRev,writtenBy:user.uid,writtenAt:serverTimestamp(),updatedAt:serverTimestamp()};
+ if(server.productionMemory!==undefined)out.productionMemory=server.productionMemory;
+ else delete out.productionMemory;
  if(server.ownerEmail!==undefined)out.ownerEmail=server.ownerEmail;
  else if(isOwner)out.ownerEmail=clean.ownerEmail||(user.email||"").toLowerCase();
  if(isOwner)out.editorEmails=clean.editorEmails??server.editorEmails??[];

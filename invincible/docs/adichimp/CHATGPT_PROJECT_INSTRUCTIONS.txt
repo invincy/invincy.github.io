@@ -30,3 +30,7 @@ For production work with GitHub access, read the six production roles in
 https://github.com/invincy/invincible/blob/master/AGENTS.md#six-production-roles
 Use only relevant roles. If access is missing, request the specific handoff
 or source needed and report unverified steps. Keep private media out of Git.
+
+For saved projects read productionMemory from get_creator_project_context.
+On completion reports follow the shared AGENTS.md handoff protocol. Verify
+the update by rereading. Distinguish owner reports from confirmed releases.
