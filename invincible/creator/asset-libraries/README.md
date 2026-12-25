@@ -65,10 +65,12 @@ pending changes before reuse; do not treat a title or rendered clip as editable 
 
 | Search terms | Existing locator | Status |
 | --- | --- | --- |
-| Southwest Monsoon V2, Monsoon Wind Bands, Trade Winds, ITCZ, Somali Jet | Authorized Creator project titled **ASSET · Monsoon Wind Bands V2 · Trade Winds, ITCZ & Somali Jet notes** | Project title verified 2026-12-25, but no editable source confirmed in project context. Owner reports Somali Jet improvement pending. Find and inspect the actual source, do not mark fixed or regenerate from memory. |
+| Southwest Monsoon V2, Monsoon Wind Bands, Trade Winds, ITCZ, Somali Jet | Authorized saved file **Southwest_Monsoon_05_V2_Source.zip**; related Creator project titled **ASSET · Monsoon Wind Bands V2 · Trade Winds, ITCZ & Somali Jet notes** | ZIP retrieved and integrity-checked 2026-12-25 (38 files; SHA-256 f20755259f0ba57fc2fca50a6bebc15131a8d397e28acefa7ed893f0d0945cbb). Editable source verified in saved files, not synced to project context. Somali Jet improvement pending. |
 | Forests / deserts, Hadley cell, atmosphere, layered 2.5D, parcels, ribbons, globe, cloud and camera | [Reusable asset handoff in production direction](../../docs/adichimp/DIRECTION.md) | Existing named private source ZIP; retrieve authorized bytes before using. |
 | Map artwork, transparent PNGs, history silhouettes | [Native artwork catalogue](index.json) | Existing named libraries, provenance and editable map placement. |
 | Reusable sound effects and foley | [Field effects source manifest](sounds/field-effects-v1/SOURCES.json) | Existing source and provenance metadata; verify actual files and suitability. |
+
+For Monsoon V2 reuse: inspected README, film.cjs (stream, breeze, Bezier, camera keyframes), flight.cjs (ground projection), unroll.cjs (globe morph), cloud sprites, mercator map, mix.py and separate audio stems. A bounded source-function probe reused the original stream/Bezier functions and found seven finite paths crossing the equator at their intended waypoint. This verifies editable curve reuse, not rendered quality or real atmospheric data. Recheck physical geography, geometry, provenance and original audio rights as appropriate; do not conflate the existing schematic route with a resolved Somali Jet. Keep source bytes in authorized saved files.
 
 For a new recurring asset, extend this existing index with a stable locator,
 searchable subject/technique, editable source type, evidence/version, rights,

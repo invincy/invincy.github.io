@@ -116,3 +116,13 @@ exercises task routing, full-source retrieval/hashes, feedback governance and
 access checks. These are orchestration tests, not seven new published creative
 projects. Actual creation, media generation, sound mixing and export still use
 their normal workflow and must be verified separately.
+
+### Live reuse check, 2026-12-25
+
+The actual authorized Southwest Monsoon V2 source ZIP was located and
+materialized; ZIP integrity passed, editable camera/projection/curve and sound
+source files were inspected, and the original stream/Bezier functions produced
+seven finite schematic paths crossing the equator using a bounded drawing
+stub. No media was re-rendered and no project was altered. Record exact source
+locator and checksum in the existing asset library README; Somali Jet remains
+pending. This is stronger than an indexed title but not visual or audio QA.
