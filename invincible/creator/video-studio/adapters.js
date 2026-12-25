@@ -101,7 +101,10 @@ export async function createStudioRenderer(canvas,manifest,timeline,brand,{getFi
    ctx.globalAlpha*=projected.opacity;
    placeholder(missing,-(projected.width??.8)*width/2,-(projected.height??.3)*height/2,(projected.width??.8)*width,(projected.height??.3)*height);
    ctx.restore();
-  }else drawCanvasLayer(ctx,projected,brand,images,style,time,scene.engineData.backgroundStyle==='image',layer.styleRole==='ornament'?scene.overlays.find(l=>l.styleRole==='number'):null);
+  }else{
+   const chartInk=layer.type==='text'&&scene.engineData.project?.historicalMap?.basemap?.id==='company-chart';
+   drawCanvasLayer(ctx,chartInk?{...projected,chartInk}:projected,brand,images,style,time,scene.engineData.backgroundStyle==='image',layer.styleRole==='ornament'?scene.overlays.find(l=>l.styleRole==='number'):null);
+  }
  }}
  function placeholder(asset,x,y,w,h,label=`Missing: ${asset.name} (${asset.id})`){
   ctx.save();

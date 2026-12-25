@@ -100,7 +100,15 @@ export function drawStyledLayer(ctx,layer,pose,style,images,drawBase,time=0,cove
  if(layer.type==='text'){
   const type=t.typography,size=(layer.fontSize??({title:type.titleSize,subtitle:type.subtitleSize,label:type.labelSize,date:type.dateSize,number:type.titleSize}[role]||type.labelSize))*unit,family=layer.fontFamily||(type.fontFamily==='Invincible Sans'?'"Invincible Sans"':type.fontFamily),weight=layer.fontWeight??(role==='title'||role==='number'?type.titleWeight:type.bodyWeight),align=layer.textAlign||'center',text=type.uppercaseTitles&&role==='title'?String(layer.text).toUpperCase():String(layer.text),lines=text.split('\n'),lineHeight=size*1.28;
   ctx.font=`${weight} ${size}px ${family}`;const measured=Math.min(w,Math.max(...lines.map(line=>ctx.measureText(line).width),1)),plate=t.plate;if(plate.enabled&&['title','subtitle','date','label','number'].includes(role)){const pw=measured+plate.paddingX*2*unit,ph=lines.length*lineHeight+plate.paddingY*2*unit;if(designed)drawPlate(ctx,pw,ph,unit,t);else{roundRect(ctx,-pw/2,-ph/2,pw,ph,plate.radius*unit);ctx.fillStyle=rgba(t.palette.plate,plate.opacity);ctx.fill();if(plate.borderWidth){ctx.strokeStyle=plate.borderColor;ctx.lineWidth=plate.borderWidth*unit;ctx.stroke();}}}
-  ctx.fillStyle=layer.color||t.palette.foreground;ctx.textAlign=align;ctx.textBaseline='middle';const x=align==='left'?-w/2:align==='right'?w/2:0;lines.forEach((line,index)=>ctx.fillText(line,x,(index-(lines.length-1)/2)*lineHeight,w));ctx.restore();return;
+  ctx.fillStyle=layer.color||t.palette.foreground;ctx.textAlign=align;ctx.textBaseline='middle';const x=align==='left'?-w/2:align==='right'?w/2:0;
+  // Preserve the original chart's dark outline under pale lettering on parchment.
+  if(layer.chartInk&&!layer.styleOverrides?.plate?.enabled&&parseInt(ctx.fillStyle.slice(1,3),16)>150){
+   ctx.lineJoin='round';ctx.lineWidth=Math.max(2*unit,size*.088);
+   ctx.strokeStyle='rgba(26,25,18,.87)';ctx.shadowColor='#201c15';ctx.shadowBlur=4*unit;
+   lines.forEach((line,index)=>ctx.strokeText(line,x,(index-(lines.length-1)/2)*lineHeight,w));
+   ctx.shadowBlur=0;
+  }
+  lines.forEach((line,index)=>ctx.fillText(line,x,(index-(lines.length-1)/2)*lineHeight,w));ctx.restore();return;
  }
  if(layer.type==='image'){
   const image=images.get(layer.assetId);if(!image){ctx.restore();throw Error('Overlay artwork did not load.');}const treatment=t.image,scale=Math.min(w/image.width,h/image.height),dw=image.width*scale,dh=image.height*scale;if(treatment.kind==='grounded-portrait'){ctx.save();ctx.globalAlpha*=treatment.groundOpacity;ctx.fillStyle=t.palette.shadow;ctx.filter=`blur(${Math.max(1,treatment.shadowBlur*.5*unit)}px)`;ctx.beginPath();ctx.ellipse(0,dh*.42,dw*.42,Math.max(5,dh*.055),0,0,Math.PI*2);ctx.fill();ctx.restore();}
@@ -111,7 +119,7 @@ export function drawStyledLayer(ctx,layer,pose,style,images,drawBase,time=0,cove
    ctx.strokeStyle=treatment.borderColor;ctx.lineWidth=1.6*unit;
    ctx.strokeRect(-dw/2-mat,-dh/2-mat,dw+2*mat,dh+2*mat);
   }
-  ctx.save();ctx.shadowColor=rgba(t.palette.shadow,.72);ctx.shadowBlur=treatment.shadowBlur*unit;roundRect(ctx,-dw/2,-dh/2,dw,dh,treatment.radius*unit);ctx.clip();ctx.drawImage(tintedArtwork(image,layer.tintColor),-dw/2,-dh/2,dw,dh);ctx.restore();if(treatment.borderWidth){roundRect(ctx,-dw/2,-dh/2,dw,dh,treatment.radius*unit);ctx.strokeStyle=treatment.borderColor;ctx.lineWidth=treatment.borderWidth*unit;ctx.stroke();}ctx.restore();return;
+  ctx.save();ctx.shadowColor=rgba(t.palette.shadow,.72);ctx.shadowBlur=treatment.shadowBlur*unit;roundRect(ctx,-dw/2,-dh/2,dw,dh,treatment.radius*unit);ctx.clip();if(layer.flipX)ctx.scale(-1,1);ctx.drawImage(tintedArtwork(image,layer.tintColor),-dw/2,-dh/2,dw,dh);ctx.restore();if(treatment.borderWidth){roundRect(ctx,-dw/2,-dh/2,dw,dh,treatment.radius*unit);ctx.strokeStyle=treatment.borderColor;ctx.lineWidth=treatment.borderWidth*unit;ctx.stroke();}ctx.restore();return;
  }
  ctx.restore();drawBase();
 }

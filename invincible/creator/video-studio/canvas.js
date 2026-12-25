@@ -53,6 +53,6 @@ export function drawCanvasLayer(ctx,l,brand,images,style=null,time=0,cover=false
  if(l.type==='rectangle')ctx.fillRect(-w/2,-h/2,w,h);
  if(l.type==='circle'){ctx.beginPath();ctx.ellipse(0,0,w/2,h/2,0,0,Math.PI*2);ctx.fill();}
  if(l.type==='arrow'||l.type==='line'){ctx.lineWidth=(l.lineWidth??5)*unit;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-w/2,0);ctx.lineTo(w/2,0);ctx.stroke();if(l.type==='arrow'){const tip=Math.min(w/3,24*unit);ctx.beginPath();ctx.moveTo(w/2,0);ctx.lineTo(w/2-tip,-tip*.45);ctx.lineTo(w/2-tip,tip*.45);ctx.closePath();ctx.fill();}}
- if(l.type==='image'){const image=images.get(l.assetId);if(!image)throw Error('Overlay artwork did not load.');const scale=Math.min(w/image.width,h/image.height);ctx.drawImage(tintedArtwork(image,l.tintColor),-image.width*scale/2,-image.height*scale/2,image.width*scale,image.height*scale);}
+ if(l.type==='image'){const image=images.get(l.assetId);if(!image)throw Error('Overlay artwork did not load.');const scale=Math.min(w/image.width,h/image.height);if(l.flipX)ctx.scale(-1,1);ctx.drawImage(tintedArtwork(image,l.tintColor),-image.width*scale/2,-image.height*scale/2,image.width*scale,image.height*scale);}
  ctx.restore();
 }

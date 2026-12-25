@@ -37,6 +37,17 @@ and safety/data contracts take precedence over general aesthetic defaults.
   projects and productionMemory. A list of titles is not a scheduled release.
   If there is no authorized queue or a unique next item, surface the gap.
 
+## Reusable assets
+
+Every visual production route includes [Reuse before creating](../creator/asset-libraries/README.md#reuse-before-creating).
+Motion and asset retrieval also include the editable source index. Examples
+such as “Find ships”, “Reuse a portrait” and “Recover the timeline” work
+without a film title. The router supplies lookup instructions and keeps
+`asset-reuse` pending. It cannot certify a library search or an upload.
+Use the existing authorized library and record the actual findings privately.
+The Studio brief and sync planner receive the rule through the shared motion
+direction, including when no custom project instructions were supplied.
+
 ## Roles
 
 The six existing production roles are defined in AGENTS.md. The route lists

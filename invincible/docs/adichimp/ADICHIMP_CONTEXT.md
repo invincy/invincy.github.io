@@ -1,6 +1,6 @@
 # AdiChimp shared context
 Version: v1.1 | Updated: 2026-12-25
-Source SHA-256: ccf29884004254ed004765565d4d607c56eec63714e1f2c198ee7739b4644566
+Source SHA-256: 324cea66a8d7b74ba73ab6e9aae2d931cd26a130dde7be5d2d31542c6b06fbd1
 
 Generated from four canonical files; replace old Project uploads when this changes.
 The embedded schema is editorial planning data, not a Studio import format.
@@ -147,6 +147,11 @@ Paste this into Project instructions:
 > Use only relevant roles. If access is missing, request the specific handoff
 > or source needed and report unverified steps. Keep private media out of Git.
 >
+> Before making art, sound or motion, search the project, authorized library
+> and editable sources. Verify originals, reuse suitable assets and create only
+> missing parts. Follow the shared instructions at
+> https://github.com/invincy/invincible/blob/master/creator/asset-libraries/README.md#reuse-before-creating
+>
 > For saved projects read productionMemory from get_creator_project_context.
 > On completion reports follow the shared AGENTS.md handoff protocol. Verify
 > the update by rereading. Distinguish owner reports from confirmed releases.
@@ -196,6 +201,15 @@ require a particular project, brand, existing preset or user reminder to use it.
 The current film brief, factual correctness, accessibility and existing native
 renderer contracts remain authoritative. This is the motion direction, not a rule
 for unrelated app UI or static documents.
+
+Follow [Reuse before creating](https://github.com/invincy/invincible/blob/master/creator/asset-libraries/README.md#reuse-before-creating)
+for every visual and sound. Search the current project, authorized shared
+library, catalogues and editable animation sources by subject, aliases and
+technique. Check older pages when the listing is limited. Inspect originals,
+rights, period and faction. Preview the actual layers and motion before reuse.
+Reuse stable IDs, adapt only what differs and create only missing parts.
+Give new assets searchable subject and variant names. Record gaps privately.
+A local hash alone cannot confirm an upload.
 
 Before new visual design, select one close benchmark in our
 [annotated visual reference manifest](https://github.com/invincy/invincy.github.io/tree/main/invincible/docs/visual-references).
@@ -366,6 +380,9 @@ Use minimal essential labels, short masked/scale/fade entrances, anchored
 readable typography, and no repeated large text cards or automatic transcripts.
 Use dated leaders and verified faction emblems/flags/seals above political
 nameplates; never use soldier clusters as a substitute for polity identity.
+Search project, shared library and editable sources before creating assets
+or rebuilding motion. Verify originals and rights, reuse suitable IDs, adapt
+only what differs and create only missing parts. Flag incomplete searches.
 Use the actual geography, assets, recorded timing and supported native
 capabilities. Mark missing resources or uncertain timing; never invent them.
 Inspect rendered cue arrivals, motion, text and audio before approving a film.

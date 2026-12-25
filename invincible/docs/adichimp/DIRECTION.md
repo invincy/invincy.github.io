@@ -27,6 +27,15 @@ The current film brief, factual correctness, accessibility and existing native
 renderer contracts remain authoritative. This is the motion direction, not a rule
 for unrelated app UI or static documents.
 
+Follow [Reuse before creating](https://github.com/invincy/invincible/blob/master/creator/asset-libraries/README.md#reuse-before-creating)
+for every visual and sound. Search the current project, authorized shared
+library, catalogues and editable animation sources by subject, aliases and
+technique. Check older pages when the listing is limited. Inspect originals,
+rights, period and faction. Preview the actual layers and motion before reuse.
+Reuse stable IDs, adapt only what differs and create only missing parts.
+Give new assets searchable subject and variant names. Record gaps privately.
+A local hash alone cannot confirm an upload.
+
 Before new visual design, select one close benchmark in our
 [annotated visual reference manifest](https://github.com/invincy/invincy.github.io/tree/main/invincible/docs/visual-references).
 Inspect the actual frames and notes when accessible, then adapt their visual
@@ -196,6 +205,9 @@ Use minimal essential labels, short masked/scale/fade entrances, anchored
 readable typography, and no repeated large text cards or automatic transcripts.
 Use dated leaders and verified faction emblems/flags/seals above political
 nameplates; never use soldier clusters as a substitute for polity identity.
+Search project, shared library and editable sources before creating assets
+or rebuilding motion. Verify originals and rights, reuse suitable IDs, adapt
+only what differs and create only missing parts. Flag incomplete searches.
 Use the actual geography, assets, recorded timing and supported native
 capabilities. Mark missing resources or uncertain timing; never invent them.
 Inspect rendered cue arrivals, motion, text and audio before approving a film.

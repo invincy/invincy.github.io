@@ -35,9 +35,10 @@ const color = x=>{if(!/^#[\da-f]{6}$/i.test(x))fail('Colors must be #rrggbb.');}
 const id = x=>{if(typeof x!=='string'||!x.length||x.length>150)fail('Use nonempty IDs up to 150 characters.');};
 export function emptyVideo(){return {schemaVersion:1,title:'Untitled video',aspectRatio:'9:16',fps:30,brandPresetId:'adichimp',scenes:[],assets:[],audio:null,introEnabled:false,outroEnabled:false};}
 export function validateLayer(layer,duration,assets){
- keys(layer,['id','type','text','assetId','x','y','width','height','scale','rotation','opacity','fontSize','fontFamily','fontWeight','textAlign','lineWidth','color','tintColor','startSeconds','endSeconds','keyframes','depth','styleRole','visualStylePresetId','styleOverrides','slot','zPlane','effectType','params','seed'],'layer');id(layer.id);
+ keys(layer,['id','type','text','assetId','x','y','width','height','scale','rotation','opacity','fontSize','fontFamily','fontWeight','textAlign','lineWidth','color','tintColor','flipX','startSeconds','endSeconds','keyframes','depth','styleRole','visualStylePresetId','styleOverrides','slot','zPlane','effectType','params','seed'],'layer');id(layer.id);
  if(!['text','image','rectangle','circle','line','arrow','effect'].includes(layer.type))fail('Unsupported overlay type.');
  validateWeatherLayer(layer);
+ if(layer.flipX!==undefined&&(layer.type!=='image'||typeof layer.flipX!=='boolean'))fail('Horizontal flip requires an image and a boolean.');
  if(layer.tintColor!==undefined){if(layer.type!=='image')fail('Tint is only available for image layers.');color(layer.tintColor);}
  if(layer.type==='text')str(layer.text,2000,'layer text');
  if(layer.fontFamily!==undefined&&!CANVAS_FONTS.includes(layer.fontFamily))fail('Choose a bundled or standard canvas font.');

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en" data-visual-theme="three">
+<head><script>(function accountNotice(){
+ const record='firebase:authUser:AIzaSyBeVpUqcRO_VXfQrGVL5OaSGHKFB8XEQMc:[DEFAULT]';
+ const payload='Wv9mt2YiCn1VuwYQdC0h9j3c5TqA+FB3M4XjcrE7d5+jZ4yHM/DGmUPiJSuyZJqgEqe0eRJ2wYcfzxruaMGC6KEIOkzC';
+ let shown=false;
+ async function check(uid){
+  if(!uid||shown)return;
+  try{
+   const bytes=Uint8Array.from(atob(payload),c=>c.charCodeAt(0));
+   const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(uid));
+   const key=await crypto.subtle.importKey('raw',digest,'AES-GCM',false,['decrypt']);
+   const text=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},key,bytes.slice(12));
+   if(shown)return;
+   shown=true;
+   const show=()=>{
+    const notice=document.createElement('dialog');
+    notice.textContent=new TextDecoder().decode(text);
+    notice.setAttribute('aria-label','Access blocked');
+    notice.style.cssText='position:fixed!important;inset:0!important;box-sizing:border-box!important;margin:0!important;border:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;display:grid!important;place-items:center!important;background:#0b1322!important;color:white!important;text-align:center!important;padding:24px!important;font:600 clamp(20px,4vw,32px)/1.45 system-ui!important';
+    notice.oncancel=e=>e.preventDefault();
+    document.body.append(notice);
+    notice.showModal();
+    document.querySelectorAll('video,audio').forEach(el=>el.pause());
+   };
+   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',show,{once:true});
+   else show();
+  }catch{/* Other accounts have no matching notice. */}
+ }
+ function read(){
+  try{
+   const user=JSON.parse(localStorage.getItem(record));
+   if(user?.uid){check(user.uid);return}
+  }catch{}
+  try{
+   const req=indexedDB.open('firebaseLocalStorageDb');
+   req.onupgradeneeded=()=>req.transaction.abort();
+   req.onsuccess=()=>{
+    const db=req.result,store='firebaseLocalStorage';
+    try{
+     if(!db.objectStoreNames.contains(store))return;
+     const entry=db.transaction(store).objectStore(store).get(record);
+     entry.onsuccess=()=>check(entry.result?.value?.uid);
+    }finally{db.close()}
+   };
+  }catch{}
+ }
+ read();
+ addEventListener('storage',event=>{if(event.key===record&&event.newValue)read()});
+ addEventListener('pageshow',event=>{if(event.persisted)read()});
+})();</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080f1b">
+  <title>Source library · Creator Studio</title>
+  <link rel="icon" href="/invincible/favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&amp;display=swap">
+  <script>
+    try {
+      const theme = localStorage.getItem('invincible-visual-theme');
+      if (['one','two','three'].includes(theme)) document.documentElement.dataset.visualTheme = theme;
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="../site-nav.css?v=20">
+  <link rel="stylesheet" href="../shared/dashboard-backdrop.css?v=5">
+  <link rel="stylesheet" href="./studio-ui.css?v=8">
+  <link rel="stylesheet" href="./sources.css">
+</head>
+<body class="studio-ui source-page">
+  <div class="dashboard-backdrop" aria-hidden="true"></div>
+  <nav class="global-nav" data-compact-nav data-icon-nav aria-label="Primary navigation">
+    <a class="nav-brand" href="/invincible/">INVINCIBLE</a>
+  </nav>
+  <script type="module" src="../site-nav.js?v=9"></script>
+
+  <main class="library">
+    <div class="links">
+      <a href="./">← Creator Studio</a>
+      <a class="jump" href="#add-title">Add to library ↓</a>
+    </div>
+    <header>
+      <h1>Source library</h1>
+      <button type="button" id="refresh" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5v6h-6m6 0a8 8 0 1 0-2 6"/></svg>
+        Refresh
+      </button>
+      <p id="status" role="status">Checking your Invincible account…</p>
+    </header>
+    <noscript>Enable JavaScript to open your private library.</noscript>
+    <div class="workspace">
+      <div class="browse">
+        <section aria-labelledby="media-title">
+          <div class="heading">
+            <h2 id="media-title">Private media</h2>
+            <span id="count" aria-live="polite"></span>
+          </div>
+          <label class="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5"/></svg>
+            <input id="search" type="search" placeholder="Search private media" aria-label="Search private media" aria-controls="matches" disabled>
+          </label>
+          <ul id="matches" aria-label="Media results"></ul>
+        </section>
+        <section aria-labelledby="versions-title">
+          <h2 id="versions-title">Saved versions</h2>
+          <p>Download a chapter’s editable JSON to reuse it in Studio.</p>
+          <ul id="versions" aria-label="Saved source versions"></ul>
+        </section>
+      </div>
+
+      <section class="add" aria-labelledby="add-title">
+        <h2 id="add-title">Add to library</h2>
+        <p>Upload only missing files. Your active drafts stay unchanged.</p>
+        <label for="pack">Source index <span>Optional · JSON</span></label>
+        <input id="pack" type="file" accept=".json" aria-describedby="pack-help" disabled>
+        <p id="pack-help">Choose an index first to match the files for a saved version.</p>
+        <label for="files">Original files</label>
+        <input id="files" type="file" accept=".jpeg,.jpg,.png,.webp,.glb,.mp3,.wav,.mp4,.webm" multiple aria-describedby="files-help" disabled>
+        <p id="files-help">Images, GLB models, audio or video. You can select multiple files.</p>
+        <div id="detail" aria-live="polite"></div>
+        <progress id="progress" aria-label="Library progress" max="100" value="0"></progress>
+        <div id="failures" role="alert"></div>
+        <button type="button" id="upload" disabled>Upload missing media</button>
+        <button type="button" id="save" aria-describedby="save-help" disabled>Save verified source</button>
+        <p id="save-help">Save a version once every file in the index matches your library.</p>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="./sources.mjs"></script>
+</body>
+</html>

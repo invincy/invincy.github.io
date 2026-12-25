@@ -96,7 +96,7 @@ verify after reloading. Otherwise give a copyable handoff marked unsynced.
 1. Call `get_my_profile`, `list_creator_projects`, and `get_creator_project_context` for the named project.
 2. Call `get_creator_video_draft` to read the canonical Motion Studio manifest, revision, stable scene IDs and asset catalogue.
    For a focused edit, when exposed, call `get_creator_resolved_scene` with the existing scene ID to read its overlays, resolved map project and current revision without opening the browser.
-3. Call `list_creator_assets` before requesting a new upload. Asset IDs are stable and exact duplicate bytes reuse the existing private asset rather than creating another one.
+3. Before sourcing or rebuilding assets or motion, follow [Reuse before creating](https://github.com/invincy/invincible/blob/master/creator/asset-libraries/README.md#reuse-before-creating). Search the current draft, `list_creator_assets`, native catalogues and editable sources. Check Studio's shared library when results are limited. Inspect originals and rights, reuse stable IDs, adapt only what differs and create only missing parts. Exact duplicate bytes reuse the existing private asset. Verify any authorized upload by reading back the saved record and resolving the original. A local hash alone cannot confirm an upload.
 4. Preserve the final MP3, measured timing, scene IDs and all unrelated layers. Do not ask the user to repeat narration or animation instructions already present in the chat or project.
 
 ## Reuse visual styles
