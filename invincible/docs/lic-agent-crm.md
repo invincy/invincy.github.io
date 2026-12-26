@@ -161,3 +161,11 @@ existing signed-in workspace, never in public campaign source.
 
 No Firestore rule or credential changes. Run the CRM service, domain and
 campaign tests. Check authenticated sharing and PNG download in Studio.
+
+## Home layout refresh (December 2026)
+
+The Agent home now opens on a Today card: the India date, how many follow-ups are due, chips for overdue follow-ups, payments to verify, premiums coming up and open leads, and the four quick-add actions. Below it come Due today or overdue (follow-ups), Premiums due soon and Payments to verify as compact phone rows with a Verify action, then the workspace counts (three per row on phones, six on desktop), section links and Portfolio details. Payments to verify lists only past installments; upcoming premiums are no longer repeated under a separate alerts heading. Paste LIC report uses LIC yellow. The workspace row keeps Share and Members, and Delete is an icon with its accessible name. A plain "Synced · role" status stays available to screen readers but is not shown, since the workspace line already says it. No data paths, rules or calculations changed.
+
+The LIC hub keeps its four square shortcuts and adds a short heading and one line under each shortcut.
+
+Verified with a mocked Firebase client and the in-memory CRM fixture in Chromium at 320, 390 and 1366 px, the LIC CRM and hub browser checks and the unit tests. The Firestore emulator check runs in CI.

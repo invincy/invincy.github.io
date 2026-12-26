@@ -205,3 +205,51 @@ html:has(#dialog[open]){overflow:hidden}
 .gu14-info p{margin:0}
 .gu14-download{display:block;padding:12px 15px;border-radius:8px;background:#2364c5;color:#fff;text-align:center;font-weight:600;text-decoration:none}
 @media(max-width:580px){.gu14-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.gu14-layout{grid-template-columns:1fr}.gu14-layout img{max-width:245px;margin:auto}}
+
+/* Agent home refresh (Dec 2026): today first, compact workspace stats, LIC gold for the main action. */
+main>header #paste,main>header #paste:hover:enabled{background:#ffcc00;color:#1a1400;border-color:transparent;font-weight:650}
+#status{color:var(--muted);font-size:12px;margin:6px 0 12px}
+#workspaceTools{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;padding:0 0 10px}
+#workspaceTools .access{display:inline;margin-right:auto;font-size:13px;color:var(--muted)}
+#workspaceTools button{min-height:40px;padding:6px 12px;font-size:13px}
+#workspaceTools .share{background:#163a5c;color:#d6eeff;border:1px solid #2c5d8a}
+#workspaceTools .danger{width:40px;padding:0;color:#ff9aa8}
+.today{position:relative;margin:4px 0 18px;padding:18px 18px 16px;border-radius:22px;border:1px solid #2d5b86;border-left:4px solid #ffcc00;background:radial-gradient(ellipse at 100% 0,#00529b55,transparent 70%),linear-gradient(160deg,#0f2b47,#0a1a2c);box-shadow:0 10px 30px #0006,inset 0 1px #ffffff0d}
+.today .todayDate{margin:0 0 4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#ffd84d}
+.today h2{margin:0;font-size:clamp(22px,5.6vw,28px);line-height:1.15;font-weight:650;letter-spacing:-.02em}
+.today .todayFacts{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+.today .todayFacts span{padding:4px 10px;border-radius:999px;background:#ffffff0f;border:1px solid #ffffff14;font-size:12.5px;color:#cfe6f8}
+.today .quick{margin:0;gap:8px}
+.today .quick button{background:#0a2238cc;border:1px solid #3b6f9f;color:#e8f5ff;font-size:13px;min-height:44px;border-radius:14px}
+.sectionTitle{margin:18px 0 8px}.sectionTitle h2{margin:0;font-size:17px;font-weight:650}
+.sectionTitle button{min-height:36px;padding:4px 2px;font-size:13px}
+.followList,.dueList{gap:8px}
+.dueRow{display:grid;grid-template-columns:50px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border-radius:15px;background:#0c1d30;border:1px solid var(--line);border-left:3px solid #ffcc00}
+.dueDate{display:grid;place-items:center;align-content:center;height:50px;border-radius:13px;background:#ffcc0014;color:#ffd84d;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+.dueDate b{font-size:19px;line-height:1;color:#fff3c4;letter-spacing:0}
+.dueBody{display:grid;gap:2px;min-width:0}.dueBody strong{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dueBody span{display:flex;align-items:center;gap:4px;color:var(--muted);font-size:13px;flex-wrap:wrap}
+.dueBody span button{min-height:0;padding:0;border:0;background:none;color:var(--blue);font-size:13px;font-weight:550}
+.dueVerify{min-height:38px;padding:4px 12px;font-size:13px;color:#ffe27a;border:1px solid #6b5a1c;background:#ffcc000d}
+.modules{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.module{grid-template-columns:1fr;gap:6px;padding:14px;border-radius:16px;justify-items:start}
+.module span{width:34px;height:34px;border-radius:11px}.module svg{width:20px;height:20px}
+.module strong{font-size:24px;line-height:1}.module b{grid-column:auto;font-size:13px;color:#b9d6ee}
+@media(min-width:721px){.followList,.dueList{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}}
+@media(max-width:720px){
+ main>header #paste{grid-area:1/3;padding:6px 12px;min-height:38px;border-radius:999px;font-size:13px}
+ #workspaceTools{display:flex;gap:6px}
+ #workspaceTools .access{display:inline}
+ #workspaceTools button{padding:6px 10px}
+ #workspaceTools button:not(.danger) span{display:inline}
+ .modules{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .module{padding:11px;border-radius:14px}.module span{width:30px;height:30px}.module svg{width:18px;height:18px}
+ .module strong{font-size:21px}.module b{font-size:12px}
+ .today{padding:16px 14px 14px;border-radius:20px}
+ .today .quick{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ .today .quick button{font-size:12px;padding:6px 2px}
+}
+@media(max-width:360px){#workspaceTools button:not(.danger) span{display:none}#workspaceTools button{width:40px;padding:0}}
+/* A plain "Synced · role" note repeats the workspace line; keep it for screen readers only. */
+#status.quiet{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+.verifyList .dueRow{border-left-color:#ff9f6e}.verifyList .dueDate{background:#ff9f6e17;color:#ffc2a3}.verifyList .dueDate b{color:#ffe1d1}

@@ -12,7 +12,7 @@ const uuid=()=>crypto.randomUUID(),empty='<div class="empty">No records in this 
 let user=null,generation=0,space='',data=null,tab='Overview',query='',filters={},saving=false,onSubmit=null,operationId='',pendingImport=null,bulkQueue=[],stopWorkspace=()=>{},watchedSpace='',submittedSignature=null,sharingAvailable=false;
 const tabs=['Overview','Leads','Policies','Customers','Premiums','Follow-ups','Families','Agencies','Studio','Imports','Settings'];
 const rows=c=>data?.[c]?.rows||[],role=()=>data?.workspace?.members?.[user?.uid],edit=()=>['owner','editor'].includes(role()),owner=()=>role()==='owner';
-function notice(s,error=false){$('status').textContent=s;$('status').className=error?'error':'';}
+function notice(s,error=false){$('status').textContent=s;$('status').className=error?'error':/^Synced · [a-z]+$/.test(s)?'quiet':'';}
 async function api(action,payload={}){const token=generation,account=user?.uid,workspaceId=space;if(!account)throw Error('Open Dashboard to restore your Invincible session.');const result=await executeCrm({action,workspaceId,...payload},()=>token===generation&&account===user?.uid&&workspaceId===space);if(token!==generation||account!==user?.uid||workspaceId!==space)throw Error('Account or workspace changed; result discarded.');return result;}
 async function refresh(){if(!space)return;const id=++refreshId;const fresh=await api('load');if(id!==refreshId)return;data=fresh;cacheSummary();if(watchedSpace!==space){stopWorkspace();watchedSpace=space;const token=generation,watching=space;stopWorkspace=watchWorkspace(space,w=>{if(token!==generation||watching!==space||watchedSpace!==watching)return;if(!w&&data?.workspace?.deleting){stopWorkspace();watchedSpace='';return;}if(!w?.members?.[user.uid]){stopWorkspace();generation++;saving=false;close();clearPreview();data=null;render();notice('Workspace access was removed.',true);}else if(data){
  if(w.writeRevision!=null&&w.writeRevision<=data.workspace.writeRevision)return;
@@ -135,9 +135,9 @@ function panel(){
  const w=data?.workspace;
  $('workspaceTools').hidden=!w;
  $('workspaceTools').innerHTML=w?'<span class="access">'+(w.shared?'Shared':'Private')+' · '+esc(role())+'</span>'+
- (owner()?'<button data-action="share" class="share">'+icon('Share')+'Share</button>':'')+
- '<button data-tab="Settings" aria-label="Manage members and settings">'+icon('Settings')+'Members</button>'+
- (owner()?'<button class="danger" data-action="delete" aria-label="Delete workspace">'+icon('Delete')+'Delete</button>':''):'';
+ (owner()?'<button data-action="share" class="share">'+icon('Share')+'<span>Share</span></button>':'')+
+ '<button data-tab="Settings" aria-label="Manage members and settings" title="Members and settings">'+icon('Settings')+'<span>Members</span></button>'+
+ (owner()?'<button class="danger" data-action="delete" aria-label="Delete workspace" title="Delete workspace">'+icon('Delete')+'</button>':''):'';
  $('tabs').hidden=!w||tab==='Overview';
  document.querySelector('main').classList.toggle('in-section',!$('tabs').hidden);
  if(w&&activeSpace!==user.uid+'|'+space){activeSpace=user.uid+'|'+space;beginRoutes();}
@@ -174,10 +174,19 @@ function overview(customers,policies,upcoming,events){
  const tasks=rows('followups'),pending=tasks.filter(f=>f.status!=='Completed').sort(byDue);
  const counts={Leads:tasks.filter(f=>f.lead&&f.status!=='Completed').length,Customers:customers.length,Policies:policies.length,'Follow-ups':pending.length,Premiums:upcoming.length,Families:rows('households').length};
  const cards=summaryCards(counts); const links=['Agencies','Studio','Imports','Settings'].map(key=>'<button data-tab="'+key+'">'+icon(key)+key+'</button>').join('');
- const due=pending.filter(f=>f.due<=indiaToday());
- return '<div class="modules">'+cards+'</div><div class="quick">'+(edit()?button('+ Lead','lead')+button('+ Customer','customer')+button('+ Policy','newPolicy')+button('+ Task','quickTask'):'')+'</div>'+
+ const today=indiaToday(),due=pending.filter(f=>f.due<=today),late=due.filter(f=>f.due<today).length;
+ const plural=(n,word)=>n+' '+word+(n===1?'':'s');
+ const dateLine=new Intl.DateTimeFormat('en-IN',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}).format(new Date(today+'T12:00:00Z'));
+ const headline=due.length?plural(due.length,'follow-up')+' due today':pending.length?'Nothing due today':'All caught up';
+ const servicing=rows('alerts').filter(a=>!a.resolved&&a.kind!=='Upcoming premium').map(a=>({...a,policy:policies.find(p=>p.id===a.policyId)})).filter(a=>a.policy);
+ const facts=[late?plural(late,'overdue follow-up'):'',servicing.length?plural(servicing.length,'payment')+' to verify':'',upcoming.length?plural(upcoming.length,'premium')+' coming up':'No premiums in the alert window',counts.Leads?plural(counts.Leads,'open lead'):''].filter(Boolean);
+ return '<section class="today" aria-labelledby="todayTitle"><p class="todayDate">'+esc(dateLine)+'</p><h2 id="todayTitle">'+esc(headline)+'</h2><p class="todayFacts">'+facts.map(f=>'<span>'+esc(f)+'</span>').join('')+'</p>'+
+ '<div class="quick">'+(edit()?button('+ Lead','lead')+button('+ Customer','customer')+button('+ Policy','newPolicy')+button('+ Task','quickTask'):'')+'</div></section>'+
+ (pending.length?'<div class="sectionTitle"><h2>'+(due.length?'Due today or overdue':'Next follow-ups')+'</h2><button data-tab="Follow-ups">View all →</button></div><div class="grid followList">'+(due.length?due:pending).slice(0,3).map(followRow).join('')+'</div>':'')+
+ (upcoming.length?'<div class="sectionTitle"><h2>Premiums due soon</h2><button data-tab="Premiums">View all →</button></div><div class="grid dueList">'+upcoming.slice(0,6).map(premiumRow).join('')+'</div>':'')+
+ (servicing.length?'<div class="sectionTitle"><h2>Payments to verify</h2><button data-tab="Premiums">View all →</button></div><div class="grid dueList verifyList">'+servicing.slice(0,6).map(premiumRow).join('')+'</div>':'')+
+ '<div class="sectionTitle"><h2>Workspace</h2></div><div class="modules">'+cards+'</div>'+
  '<div class="moreLinks">'+links+'</div>'+
- (pending.length?'<div class="sectionTitle"><h2>'+(due.length?'Due today or overdue':'Next follow-ups')+'</h2><button data-tab="Follow-ups">View all →</button></div><div class="grid">'+(due.length?due:pending).slice(0,3).map(followRow).join('')+'</div>':'')+
  (policies.length||customers.length?'<details class="summary"><summary>Portfolio details</summary><div class="metrics">'+[[policies.filter(p=>['IF','IN-FORCE','INFORCE','ACTIVE'].includes(p.fields.status)).length,'Active policies'],[policies.filter(primary).length,'Primary policies'],[policies.filter(p=>!primary(p)).length,'Secondary / unclassified'],[events.filter(e=>e.due<=indiaToday()&&e.status!=='Confirmed paid').length,'Payment verification'],[customers.filter(c=>!c.phone).length,'Missing mobile'],[policies.filter(p=>p.fields.neft==='No').length,'NEFT confirmed missing']].map(([n,l])=>metric(n,l)).join('')+'</div></details>':'');
 }
 function switchTab(next){
@@ -224,7 +233,6 @@ function render(){
  if(tab==='Overview'){
   const visibleDues=new Set(data.alerts.rows.map(a=>a.id)),upcoming=events.filter(e=>e.due>=indiaToday()&&visibleDues.has(e.id)&&e.status!=='Confirmed paid');
   html=overview(customers,policies,upcoming,events);
-  if(upcoming.length)html+='<h2>Due soon</h2>'+premiumTable(upcoming.slice(0,12));if(rows('alerts').some(a=>!a.resolved))html+='<h2>Servicing alerts</h2><div class="grid">'+rows('alerts').filter(a=>!a.resolved).slice(0,30).map(a=>`<div class="card"><strong>${esc(a.policyId.replace('LIC-',''))}</strong><p>${esc(a.kind)} · ${esc(displayDate(a.due))}</p>${button('Open policy','policy',a.policyId)}</div>`).join('')+'</div>';
  }
  if(tab==='Policies'){
   html=searchBar()+'<details class="summary"><summary>Filter policies</summary><div class="toolbar">'+[['agency','Agency',rows('agencies').map(a=>[a.code,a.code])],['classification','Portfolio',['Primary','Secondary']],['status','Status',[...new Set(policies.map(p=>p.fields.status).filter(Boolean))]],['mode','Mode',['MLY','QLY','HLY','YLY']],['neft','NEFT',['Yes','No','Unknown']],['dab','DAB',['Yes','No','Unknown']],['mobile','Mobile',['Yes','No']],['assigned','Assigned',memberOptions().slice(1)]].map(([key,label,opts])=>`<label>${label}<select data-filter="${key}"><option value="">All</option>${opts.map(o=>{const [v,l]=Array.isArray(o)?o:[o,o];return `<option ${filters[key]===v?'selected':''} value="${esc(v)}">${esc(l)}</option>`;}).join('')}</select></label>`).join('')+`<label>FUP<input type="month" data-filter="fup" value="${esc(filters.fup)}"></label></div></details>`;
@@ -248,6 +256,12 @@ function render(){
  $('content').innerHTML=html||empty;
  if(tab==='Settings'&&owner()&&data.workspace.shared){const host=document.createElement('section');$('content').append(host);showPending(host);}
  if(tab==='Studio')drawPoster();
+}
+function premiumRow(e){
+ const name=customer(e.policy)?.name||e.policy.fields.name||'Customer';
+ return '<article class="dueRow"><span class="dueDate"><b>'+esc(new Intl.DateTimeFormat('en-IN',{day:'numeric',timeZone:'UTC'}).format(new Date(e.due+'T12:00:00Z')))+'</b>'+esc(new Intl.DateTimeFormat('en-IN',{month:'short',timeZone:'UTC'}).format(new Date(e.due+'T12:00:00Z')))+'</span>'+
+ '<div class="dueBody"><strong>'+esc(name)+'</strong><span>'+button(e.policy.fields.policyNo,'policy',e.policy.id)+' · '+money(e.amount)+'</span></div>'+
+ '<button class="dueVerify" data-action="verify" data-id="'+esc(e.policy.id)+'" data-due="'+esc(e.due)+'" '+(!edit()?'disabled':'')+'>Verify</button></article>';
 }
 function premiumTable(events){return events.length?'<div class="table-wrap"><table><thead><tr><th>Policy / customer</th><th>Projected due</th><th>Amount</th><th>Payment evidence</th><th>Action</th></tr></thead><tbody>'+events.map(e=>`<tr><td>${button(e.policy.fields.policyNo,'policy',e.policy.id)}<small>${esc(customer(e.policy)?.name||e.policy.fields.name)}</small></td><td>${esc(e.due)}</td><td>${money(e.amount)}</td><td>${esc(e.status)}<small>${esc(e.evidence?.evidence||'No payment evidence recorded')}</small></td><td><button data-action="verify" data-id="${esc(e.policy.id)}" data-due="${esc(e.due)}" ${!edit()?'disabled':''}>Verify payment</button></td></tr>`).join('')+'</tbody></table></div>':empty;}
 function followupCards(view){const today=indiaToday();return rows('followups').filter(f=>view==='completed'?f.status==='Completed':f.status!=='Completed'&&(view==='all'||view==='today'&&f.due<=today||view==='upcoming'&&f.due>today)).sort(byDue).map(followRow).join('')||empty;}

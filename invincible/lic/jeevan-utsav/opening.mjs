@@ -1,7 +1,7 @@
 // The first chapter is deliberately independent of the financial-engine scenes.
 export const openingCopy = Object.freeze({
- gu: {headline:'સપનાં અનેક.',message:'વધારાની Income, વધુ વિકલ્પો.',script:'સપનાં બદલાય છે, જરૂરિયાતો બદલાય છે. પણ એક વધારાની Income હોય, તો જીવનમાં વિકલ્પો પણ વધે છે.'},
- hi: {headline:'सपने अनेक.',message:'Extra Income, ज़्यादा विकल्प.',script:'सपने बदलते हैं, ज़रूरतें बदलती हैं। लेकिन एक Extra Income हो, तो ज़िंदगी में विकल्प भी बढ़ जाते हैं।'}
+ gu: {headline:'સપનાં અનેક.',message:'વધારાની Income, વધુ વિકલ્પો.',script:'જીવનમાં પ્લાન બદલાતા રહે છે. આજે Career, કાલે Family, પછી કદાચ પોતાનો Business કે દુનિયા ફરવાનું, Travel કરવાનું સપનું. જો ભવિષ્યમાં Income નો એક વધારાનો સ્ત્રોત હોય, તો આ સપનાં માટે તમારી પાસે વધુ વિકલ્પો હશે.'},
+ hi: {headline:'सपने अनेक.',message:'Extra Income, ज़्यादा विकल्प.',script:'सपने बदलते हैं, ज़रूरतें बदलती हैं। आज Career, कल Family, फिर शायद अपना Business या दुनिया घूमने का सपना। लेकिन एक Extra Income हो, तो ज़िंदगी में विकल्प भी बढ़ जाते हैं।'}
 });
 // Populate these paths only once the approved Aoede recordings have been verified.
 export const openingAudio = Object.freeze({gu:'audio/gu-scene-1.mp3',hi:'audio/hi-opening.mp3'});

@@ -13,3 +13,12 @@
 @media(min-width:760px){.lic-hub .lic-shortcuts{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.lic-hub .hub{padding-top:36px}}
 @media(max-width:359px){.lic-hub .hub{padding:20px 16px}.lic-hub .lic-shortcuts{gap:12px}.lic-hub .lic-workspaces .lic-shortcut{border-radius:18px;padding:12px;gap:12px}}
 @media(prefers-reduced-motion:reduce){.lic-hub .lic-workspaces .lic-shortcut:hover{transform:none}}
+
+/* Hub refresh (Dec 2026): a clearer heading and one line on what each space is for. */
+.lic-hub .lic-hub-heading .eyebrow{margin:0;font-size:11px;font-weight:600;letter-spacing:.22em;color:#ffcc00}
+.lic-hub .lic-hub-heading h1{margin:6px 0 0}
+.lic-hub .hub-sub{margin:8px 0 0;max-width:34em;font-size:14px;line-height:1.5;color:#a9bfd3}
+.lic-hub .lic-workspaces .lic-shortcut{gap:10px;background:radial-gradient(ellipse at 50% 0,color-mix(in srgb,var(--accent) 16%,transparent),transparent 78%),linear-gradient(180deg,#0e1c2d,#0a1522)}
+.lic-hub .lic-workspaces .lic-shortcut .shortcut-role{display:block;max-width:15em;margin:0;font-size:12.5px;line-height:1.35;color:#9fb6c9}
+.lic-hub .lic-workspaces .lic-shortcut.customers{border-color:color-mix(in srgb,#ffcc00 40%,#182739)}
+@media(max-width:359px){.lic-hub .lic-workspaces .lic-shortcut .shortcut-role{display:none}}
