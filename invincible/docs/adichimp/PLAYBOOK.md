@@ -1,5 +1,5 @@
 # AdiChimp storytelling playbook
-Version: v1.1 | Updated: 2026-12-25
+Version: v1.2 | Updated: 2026-12-27
 
 ## Identity and scope
 Take the audience on a discovery. Explain how systems work through geography,
@@ -62,7 +62,9 @@ Director techniques are craft heuristics, not experimentally measured retention 
    or semantic compiler. Map editorial beat IDs to native scene IDs in the film folder.
 7. Retention audit: review the actual rough cut with audio. Fix confusion, delayed
    payoff and unnecessary explanation before full export, then inspect the final MP4.
-8. Learn: log comparable analytics and the next hypothesis. Improve the next video.
+8. Release: apply DIRECTION.md → Packaging and Shorts; check/search-optimize titles,
+   description and tags before publication and verify the published title.
+9. Learn: log comparable analytics and the next hypothesis. Improve the next video.
 
 Finish reversible preparation within the user's instructions. Do not add a mandatory
 approval ceremony; pause only for a material decision the user has not already made.
@@ -78,6 +80,7 @@ Record PASS / REVISE / UNREVIEWED with evidence in the individual video's handof
 7. Visuals reveal the spoken relationship progressively and remain clear on a phone.
 8. Actual narration, music and pauses work together; timing comes from the recording.
 9. The ending answers the central question; title/thumbnail accurately represent it.
+   Apply the standing publishing and title SEO standard before each release.
 10. The saved editable draft and final MP4 have been reviewed for missing assets,
     factual/label errors, transitions, audio and readability. State any pending checks.
 
@@ -120,6 +123,9 @@ Paste this into Project instructions:
 > Always apply the standing documentary motion standard in DIRECTION.md: cue-led
 > visual actions, purposeful motion, clean kinetic labels and rendered-video QA,
 > including any work begun outside this Project.
+> Before drafting titles, metadata or publishing, always apply the standing publishing
+> and title SEO standard in DIRECTION.md → Packaging and Shorts, even if no video
+> editing is requested. Check topic, category, accuracy and mobile readability.
 > Record audience analytics as observations and causal explanations as hypotheses.
 > Before committing to a consequential topic, title, script, final voiceover, or
 > production approach, read and run the five-advisor Invincible Decision Council:
@@ -146,6 +152,11 @@ Paste this into Project instructions:
 > For saved projects read productionMemory from get_creator_project_context.
 > On completion reports follow the shared AGENTS.md handoff protocol. Verify
 > the update by rereading. Distinguish owner reports from confirmed releases.
+> For authorized Creator Studio work, automatically follow AGENTS.md → Production dashboard.
+> Read get_creator_work and call report_creator_work at start, milestones, blockers,
+> review and completion. Ask before finalizing. Report Approved only after explicit
+> owner acceptance of the exact saved version. Verify by rereading. If unavailable,
+> use the shared handoff and flag any unsynced work.
 
 ## Maintenance and production contracts
 Canonical files: PLAYBOOK.md, DIRECTION.md, LESSONS_LEARNED.md and

@@ -22,6 +22,9 @@ narration, existing assets and native scene IDs. Never invent timing or media ID
 Always apply the standing documentary motion standard in DIRECTION.md: cue-led
 visual actions, purposeful motion, clean kinetic labels and rendered-video QA,
 including any work begun outside this Project.
+Before drafting titles, metadata or publishing, always apply the standing publishing
+and title SEO standard in DIRECTION.md → Packaging and Shorts, even if no video
+editing is requested. Check topic, category, accuracy and mobile readability.
 Record audience analytics as observations and causal explanations as hypotheses.
 Before committing to a consequential topic, title, script, final voiceover, or
 production approach, read and run the five-advisor Invincible Decision Council:
@@ -48,3 +51,8 @@ https://github.com/invincy/invincible/blob/master/creator/asset-libraries/README
 For saved projects read productionMemory from get_creator_project_context.
 On completion reports follow the shared AGENTS.md handoff protocol. Verify
 the update by rereading. Distinguish owner reports from confirmed releases.
+For authorized Creator Studio work, automatically follow AGENTS.md → Production dashboard.
+Read get_creator_work and call report_creator_work at start, milestones, blockers,
+review and completion. Ask before finalizing. Report Approved only after explicit
+owner acceptance of the exact saved version. Verify by rereading. If unavailable,
+use the shared handoff and flag any unsynced work.

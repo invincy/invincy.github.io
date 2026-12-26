@@ -1,6 +1,6 @@
 # Invincible standing documentary motion standard
-Version: v1.1 | Updated: 2026-12-25
-Source SHA-256: 324cea66a8d7b74ba73ab6e9aae2d931cd26a130dde7be5d2d31542c6b06fbd1
+Version: v1.2 | Updated: 2026-12-27
+Source SHA-256: fb81cc3ef77cd9a7f0960739612b9d7b825f66fa59d440af104ec55b483d1ed8
 
 Generated from docs/adichimp/DIRECTION.md; use the repository source when available.
 
@@ -254,3 +254,52 @@ visual events; reuse verified assets, keep speech clear, avoid repetitive
 effects and misleading physical sound. Use existing editable audio clips,
 not invented IDs or renderer fields. Deliberate silence is allowed. Verify
 the encoded final mix and report missing sound capabilities or QA.
+
+## Packaging and Shorts
+- Make title and thumbnail communicate one accurate promise. They may share wording
+  if useful; a ban on repeated words is not a production requirement.
+- Prefer one dominant visual relationship over competing focal points. Thumbnail
+  text is optional; 3-4 words is a starting point, not a guaranteed CTR formula.
+- Review packaging at phone size. Do not imply that changing a thumbnail ensures a
+  particular CTR. Record packaging changes and analytics windows when evaluating them.
+- Shorts need their own understandable opening and payoff. Select measured scene
+  boundaries using existing shortCuts; verify 9:16 framing instead of blindly cropping.
+### Standing publishing and title SEO standard
+
+Apply to every AdiChimp upload (Short or long-form), including metadata-only work,
+before release rather than after views disappoint. The Production Manager owns
+packaging; the fact-checker/QA checks it against the finished video.
+
+- Name the real searchable topic, event, person or concept near the beginning
+  (e.g. Battle of Plassey 1757, Battle of Buxar 1764, Drain of Wealth, Coriolis
+  Effect). A curiosity or numbers-only hook is not enough. Add a specific,
+  accurate Hindi/Hinglish curiosity hook or benefit. Do not hide the topic
+  behind a series title or episode number. Use viewer-friendly searchable terms.
+- Include a relevant category signal, e.g. Indian History or #IndianHistory
+  for modern India, #Geography, #Science or #Economy for the appropriate topic.
+  Prefer one meaningful category hashtag in the title; use plain category text
+  if clearer. Do not add unrelated trending hashtags or keyword stuffing.
+  Omit #Shorts from titles by default; it is not a substitute for the topic.
+- Aim for 40–70 characters where practical, not at the expense of a clear name;
+  YouTube's 100-character limit is a hard maximum. Put essential words early
+  to survive mobile truncation. Keep title, thumbnail, opening and payoff aligned.
+  Example: Battle of Buxar 1764 | Company कैसे जीती? #IndianHistory.
+- First description lines identify the subject, answer's scope and relevant
+  search terms naturally. Include sources for factual claims, appropriate
+  links/CTA and 3–4 relevant hashtags overall in metadata. Tags may cover
+  common spelling variants, Hindi/English aliases and exam terms when relevant;
+  never treat tags or hashtags as guaranteed reach.
+- Before publishing, prepare 2–3 candidate titles, choose the strongest accurate
+  option, check mobile readability, topic/category keywords, date/name spelling,
+  and the title's promise against the actual cut. Use the existing council for
+  consequential title choices; do not simulate independent reviews. Record
+  selected title, description, tags and PASS/REVISE in the project's release
+  handoff. Do not publish with missing or misleading packaging; reread the live
+  title after publication. Honor owner-approved changes.
+- Review 24/48-hour and seven-day performance with like-for-like windows;
+  compare traffic sources, search terms, Shorts shown in feed, stayed to watch
+  versus swiped away, and average view duration/percentage when available.
+  Log title changes with their dates. Treat SEO and hook quality as hypotheses,
+  not proof of causality; do not automatically retitle or reupload on low views.
+  YouTube guidance: https://support.google.com/youtube/answer/11914225 and
+  https://support.google.com/youtube/answer/12948449.

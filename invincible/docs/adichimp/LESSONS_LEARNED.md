@@ -1,5 +1,5 @@
 # AdiChimp learning log
-Version: v1.1 | Updated: 2026-12-25
+Version: v1.2 | Updated: 2026-12-27
 
 Append dated entries; retain original observations. Correct an old interpretation
 with a new entry that links back to it. Separate reported measurements, verified
@@ -71,6 +71,18 @@ choose a concrete scene and concise native-language copy, inspect a representati
 sample at phone size and correct before scaling. A generated asset or QA code test
 alone is not creative approval. Record actual reviews rather than claiming a council
 ran. The replacement pilot is a proposed design, not approved publication.
+
+## 2026-12-27 — TITLE-DISCOVERY-GATE
+
+Owner reported poor early views on Battle of Plassey and Battle of Buxar
+Shorts and objected to generic hooks or missing Indian History context.
+Studio dashboard checked on 27 December showed 55 and 64 views respectively;
+the displayed titles already contained their battle names, so the original
+title history and equivalent observation windows are not established.
+Owner revised Drain of Wealth to “अंग्रेजों ने भारत की दौलत कैसे लूटी? | Drain of Wealth | Indian History #Shorts”;
+the Studio published dialog confirmed this title. No causal result from that
+change is established. Decision: apply the standing publishing and title SEO
+gate in DIRECTION.md before every release, not just after weak performance.
 
 ## Entry template for each new film
 - Entry ID / observation date / video URL / publish date:

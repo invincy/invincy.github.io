@@ -135,3 +135,12 @@ capabilities before scheduling timing. Follow the user's cost preference before
 switching providers. Do not regenerate timing for unchanged narration.
 
 Only interrupt for authentication, a revision conflict that requires rereading, an explicitly destructive full replacement, or a missing asset that cannot be supplied. Do not pause for routine confirmations.
+
+Automatically follow AGENTS.md → Production dashboard for each authorized Studio task. Use get_creator_work and report_creator_work when available, including start, milestones, review, explicit approval and readback.
+
+## Publishing and title SEO — mandatory release gate
+
+For any AdiChimp title, description, tags or publication task, including standalone
+metadata work, apply the [standing publishing and title SEO standard](references/documentary-motion.md#packaging-and-shorts).
+Prefer the current repository `docs/adichimp/DIRECTION.md#packaging-and-shorts`
+when available. Record the chosen title and QA in the existing release handoff.

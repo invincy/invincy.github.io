@@ -1,10 +1,11 @@
+import {mountDesk} from './desk.js';
 import {initializeMapProject} from './map-defaults.js?v=2026110903';
 import {attachImportedGroups} from './production-model.js?v=2026111002';
 import{createProductionWorkbench}from'./production-workbench.js?v=2026121701';
 import{createMediaClient,createStartingVoiceoverManifest,inspectMedia}from'./media-library.js?v=2026112201';
 import{PRESETS}from'./video-studio/model.js?v=2026120607';
 import{db,observeAuth,storageError}from'../shared/firebase-client.js';
-import{collection,deleteDoc,doc,getDoc,getDocs,onSnapshot,query,runTransaction,serverTimestamp,where}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import{collection,deleteDoc,doc,getDocFromServer,getDoc,getDocs,onSnapshot,query,runTransaction,serverTimestamp,where}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const $=id=>document.getElementById(id);
 const routeParams=new URLSearchParams(location.search),motionStudioMode=routeParams.get("studio")==="motion";
@@ -73,7 +74,34 @@ function renderMetrics(){
   $("inPipeline").textContent=active.length;$("readyCount").textContent=state.items.filter(item=>item.stage==="Record").length;$("publishedCount").textContent=state.items.filter(item=>item.stage==="Published").length;$("nextRelease").textContent=scheduled[0]?dateLabel(scheduled[0].publishDate):"—";$("nextReleaseTitle").textContent=scheduled[0]?.title||"nothing scheduled";
 }
 
+let deskData=new Map(),deskMessage='';
+const deskModal=$('deskDialog');
+const displayDesk=motionStudioMode?null:mountDesk($('desk'),deskModal,async(p,revision,patch)=>{
+ const uid=user?.uid,generation=authGeneration;
+ if(!uid||uid!==p.ownerUid)throw Error('Owner sign-in required.');
+ const ref=doc(db,'users',uid,'creatorDesk',p.id);
+ await runTransaction(db,async tx=>{
+  const project=(await tx.get(doc(db,'creatorProjects',p.id))).data();
+  const previous=(await tx.get(ref)).data();
+  if(generation!==authGeneration||project?.ownerUid!==uid||(project.writeRevision||0)!==(p.writeRevision||0)||
+    project.script!==p.script||(previous?.revision||0)!==revision)throw Error('Project changed. Reopen before saving.');
+  tx.set(ref,patch,{merge:true});
+ });
+ const saved=(await getDocFromServer(ref)).data();
+ if(generation!==authGeneration||saved?.revision!==patch.revision||
+   patch.review&&(saved.review?.text!==patch.review.text||saved.review?.decision!==patch.review.decision))
+  throw Error('Reopen to check the latest version.');
+ return saved;
+});
+function refreshDesk(){
+ displayDesk?.(state.items,deskData,user?.uid,navigator.onLine?deskMessage:'Offline · updates may be stale');
+}
+window.addEventListener('online',refreshDesk);
+window.addEventListener('offline',refreshDesk);
+setInterval(()=>{if(user&&!document.hidden)refreshDesk()},60000);
+
 function render(){
+  refreshDesk();
   renderMetrics();const items=filtered();
   const metricLabels={pipeline:"Active projects in the pipeline",record:"Projects ready to record",next:"Next scheduled release",published:"Published projects"};
   $("metricView").hidden=!metricFilter;$("metricViewLabel").textContent=metricLabels[metricFilter]||"";document.querySelectorAll("[data-metric]").forEach(card=>card.classList.toggle("active",card.dataset.metric===metricFilter));
@@ -280,9 +308,16 @@ $("deleteContent").onclick=async()=>{
 
 observeAuth(async current=>{
  const generation=++authGeneration;subscriptions.forEach(stop=>stop());subscriptions=[];
+ deskModal.close();deskModal.replaceChildren();deskData.clear();deskMessage='Loading activity…';
  user=current;ownedItems.clear();sharedItems.clear();state.items=[];render();$("app").hidden=true;$("addContent").disabled=!current;
  if($("contentDialog").open)$("contentDialog").close();
  if(!current){status("Sign in once on Dashboard to use Creator Studio.","error");$("status").insertAdjacentHTML("beforeend",' <a href="/invincible/">Open Dashboard</a>');return}
+ if(displayDesk)subscriptions.push(onSnapshot(collection(db,'users',current.uid,'creatorDesk'),{includeMetadataChanges:true},snap=>{
+  if(generation!==authGeneration)return;
+  deskData=new Map(snap.docs.map(s=>[s.id,s.data()]));
+  deskMessage=snap.metadata.fromCache?'Cached · waiting for server':'';
+  refreshDesk();
+ },()=>{if(generation===authGeneration){deskMessage='Activity unavailable · check connection';refreshDesk();}}));
  subscribeProjects();
  try{await migrateLegacyProjects()}catch(error){if(generation===authGeneration)status("Legacy import failed. "+storageError(error),"error")}
 }).catch(error=>status("Could not restore your Google session: "+error.message,"error"));

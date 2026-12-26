@@ -137,3 +137,28 @@ seven finite schematic paths crossing the equator using a bounded drawing
 stub. No media was re-rendered and no project was altered. Record exact source
 locator and checksum in the existing asset library README; Somali Jet remains
 pending. This is stronger than an indexed title but not visual or audio QA.
+
+## Production dashboard rollout · 27 December 2026
+
+Creator Studio opens Overview for signed-in users. Projects restores the
+existing gallery. The Planner suggests release order using dates, lesson
+numbers and one prerequisite per project. Saving details acknowledges the
+currently displayed prerequisite revision, including metadata edits. Results
+uses owner-entered figures. Match the period label and format exactly.
+Activity becomes stale after 24 hours. Published is the project's recorded
+stage, not independent confirmation from YouTube.
+
+Owner data lives in users/{uid}/creatorDesk/{projectId}. The separate review
+copy preserves timed scripts. MCP approvals are owner-authorized agent
+attestations, not independent proof of the conversation. Review copies are
+current snapshots, not archives. Shared editors use the existing handoff.
+The server logs the last successful project-scoped write. Start, milestones
+and approval require a client following AGENTS.md with read/write scopes.
+Older clients must refresh their tools. Disconnected work cannot be observed.
+
+Run node scripts/sync-master-instructor.mjs --check and node --test
+functions/test/desk.test.js functions/test/production-memory.test.js.
+After separate creatorPluginMcp deployment, use an owned test project to
+submit Review, confirm on mobile, check get_creator_work on another client
+and verify Changed after editing. Confirm a second account cannot read it.
+Local checks used fixtures. Signed-in and live-provider tests remain due.

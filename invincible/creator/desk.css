@@ -1,0 +1,31 @@
+#desk,#deskDialog{font:14px/1.45 system-ui;color:#edf5ff;overflow-wrap:anywhere}
+#desk{min-height:0;overflow:auto;scrollbar-width:thin;margin-bottom:10px}
+.creator-page .desk-visible>#projectGrid,.creator-page .desk-visible>#projectEmpty,.creator-page .desk-visible>.creator-section-head{display:none!important}
+#desk nav,#desk .stats{display:flex;gap:4px;background:#101d31;border-radius:14px;padding:4px}
+#desk nav{position:sticky;top:0;z-index:1}
+#desk button,#deskDialog button{font:inherit;font-size:13px;cursor:pointer;color:#adc2dc;border:none;box-shadow:none;background:none;border-radius:10px;min-height:44px;padding:5px;flex:1}
+#desk button[aria-pressed=true],#deskDialog button{background:#185fc7;color:white}
+#desk .stats{margin-top:12px;background:#162b46}
+#desk .stats button{font-size:12px;padding:9px 1px}
+#desk strong{display:block;font-size:23px;font-weight:550;color:#fff}
+#desk h4,#deskDialog h4{font-size:14px;margin:20px 0 4px;color:#8ebfff}
+#desk .job{width:100%;display:flex;align-items:center;gap:12px;justify-content:space-between;border-radius:0;border-bottom:1px solid #819cbb33;text-align:left;padding:13px 2px}
+#desk .job:hover{background:#19304b}
+#desk b{font-size:15px;font-weight:550;color:white}
+#desk small,#deskDialog small{display:block;color:#a4b7ce;font-size:12px}
+#desk em{font:500 12px system-ui;text-align:right;color:#94c8ff;max-width:38%;flex-shrink:0}
+#desk em[data-kind=Attention],#desk em[data-kind=Review]{color:#ffd096}
+#deskDialog{background:#101d31;padding:20px;border:1px solid #425671;border-radius:20px;width:min(92vw,490px);max-height:88dvh;box-sizing:border-box;margin:auto;overflow:auto}
+#deskDialog::backdrop{background:#030912ba}
+#deskDialog .exit{float:right;width:44px;font-size:24px;background:#223652}
+#deskDialog pre{white-space:pre-wrap;font:16px/1.6 system-ui}
+#deskDialog a{color:#98caff}
+#deskDialog label{display:block;margin:12px 0}
+#deskDialog :is(input,select){display:block;width:100%;box-sizing:border-box;border:1px solid #445974;background:#0b1626;color:white;padding:10px;border-radius:8px;font-size:16px}
+@media(max-width:900px){#desk{overflow:visible}#desk nav button{font-size:12px}}
+#desk:empty{display:none}
+#desk .job span{min-width:0}
+#desk button:focus-visible,#deskDialog button:focus-visible{outline:2px solid #adcfff}
+#desk .stats button{min-width:0}
+#deskDialog:not([open]){display:none}
+#deskDialog[open]{display:block}
