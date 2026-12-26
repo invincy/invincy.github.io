@@ -111,6 +111,22 @@ Chromium layout checks covered all three dashboard themes at 320, 390 and
 Motion Studio, quick preview, Map Editor, Battlefield Editor, Assets and
 the Agent Notebook.
 
+### Dashboard on phones
+
+The phone dashboard frames the shortcut ring the way desktop does. While the
+dashboard is the active space, `SpatialApp` publishes the ring's centre and
+size on the shared backdrop (`data-ring-focus` with `--mobile-ring-x/-y/-size`).
+Emerald Forest scales the arch photograph from that size so its glowing ring
+sits just outside the portal, with every shortcut inside it; Electric Blue
+draws its ring around the shortcuts and brings the circuit traces in from the
+side edges. Golden Orbit is unchanged.
+
+The bottom dock keeps a raised golden Home button pinned in the centre. The
+other spaces sit on a carousel around it, like the desktop arc: the current
+space moves next to Home and is highlighted, a sideways swipe on the dock turns
+the carousel, and Apps opens the full list. Checked at 360, 390 and 412 px
+wide, with desktop at 1440 × 900 unchanged.
+
 ### LIC on phones
 
 The LIC hub shows Staff, CRM, Plans and Cashier together as four compact phone
