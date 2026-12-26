@@ -157,6 +157,10 @@ Paste this into Project instructions:
 > review and completion. Ask before finalizing. Report Approved only after explicit
 > owner acceptance of the exact saved version. Verify by rereading. If unavailable,
 > use the shared handoff and flag any unsynced work.
+> For code discovery, use the shared private graphify-index branch as described in
+> AGENTS.md → Shared code graph (Graphify). Check source_revision and read current
+> source. Use narrow search when graph access is missing or cheaper. Do not upload
+> the graph to public Pages. Creator Studio is still the production authority.
 
 ## Maintenance and production contracts
 Canonical files: PLAYBOOK.md, DIRECTION.md, LESSONS_LEARNED.md and

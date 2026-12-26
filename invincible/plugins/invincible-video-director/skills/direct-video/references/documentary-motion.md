@@ -1,6 +1,6 @@
 # Invincible standing documentary motion standard
 Version: v1.2 | Updated: 2026-12-27
-Source SHA-256: fb81cc3ef77cd9a7f0960739612b9d7b825f66fa59d440af104ec55b483d1ed8
+Source SHA-256: 9708e489c4b4bf85a46d03e15667fc1947ad1ec2c3cd353640ae10ebc84faf79
 
 Generated from docs/adichimp/DIRECTION.md; use the repository source when available.
 

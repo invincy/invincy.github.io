@@ -1,6 +1,6 @@
 # AdiChimp shared context
 Version: v1.2 | Updated: 2026-12-27
-Source SHA-256: fb81cc3ef77cd9a7f0960739612b9d7b825f66fa59d440af104ec55b483d1ed8
+Source SHA-256: 9708e489c4b4bf85a46d03e15667fc1947ad1ec2c3cd353640ae10ebc84faf79
 
 Generated from four canonical files; replace old Project uploads when this changes.
 The embedded schema is editorial planning data, not a Studio import format.
@@ -166,6 +166,10 @@ Paste this into Project instructions:
 > review and completion. Ask before finalizing. Report Approved only after explicit
 > owner acceptance of the exact saved version. Verify by rereading. If unavailable,
 > use the shared handoff and flag any unsynced work.
+> For code discovery, use the shared private graphify-index branch as described in
+> AGENTS.md → Shared code graph (Graphify). Check source_revision and read current
+> source. Use narrow search when graph access is missing or cheaper. Do not upload
+> the graph to public Pages. Creator Studio is still the production authority.
 
 ## Maintenance and production contracts
 Canonical files: PLAYBOOK.md, DIRECTION.md, LESSONS_LEARNED.md and
