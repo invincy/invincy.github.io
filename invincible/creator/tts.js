@@ -365,7 +365,58 @@ async function record(preview){
  finally{if(current===epoch){busy=false;refreshAvailability();}}
 }
 // Imported recordings are already final: retain their bytes and play them at 1x.
-async function importFinalRecording(file){
+async function sha256(bytes){
+ const value=await crypto.subtle.digest('SHA-256',bytes);
+ return Array.from(new Uint8Array(value),n=>n.toString(16).padStart(2,'0')).join('');
+}
+async function recordingStore(){
+ const [{db},{doc,getDoc,setDoc}]=await Promise.all([import('../shared/firebase-client.js'),import('https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js')]);
+ return {db,doc,getDoc,setDoc};
+}
+async function rememberOpenAiTiming(){
+ if(!projectVoiceoverId||!user||!audioBytes||!timedTranscript||timingProvider!=='cloud'||!validTimedTranscript().valid)return;
+ const uid=user.uid,bytes=audioBytes,script=$('script').value.trim(),transcript=structuredClone(timedTranscript);
+ if(!script)return;
+ const {db,doc,setDoc}=await recordingStore(),hash=await sha256(bytes);
+ if(user?.uid!==uid)return;
+ await setDoc(doc(db,'users',uid,'creatorOpenAiTiming',hash),{provider:'openai',sha256:hash,scriptHash:await sha256(encoder.encode(script)),transcript});
+}
+async function loadPluginRecording(){
+ if(!user||!projectVoiceoverId||busy||analysisBusy||speedBusy||scenePlanBusy)return;
+ const owner=user.uid,current=epoch;
+ const {db,doc,getDoc}=await recordingStore();
+ const project=(await getDoc(doc(db,'creatorProjects',projectVoiceoverId))).data();
+ const ws=project?.scriptWorkspace,a=ws?.audio;
+ if(project?.ownerUid!==owner||!a?.jobId||a.cloudAssetId!=='cloud-'+a.sha256)throw Error('Attach a saved voiceover to this project with the Creator plugin first.');
+ if(!ws.script?.trim()||project.script?.trim()!==ws.script.trim())throw Error('The saved script has changed. Review it before loading audio.');
+ if(!ws.transcript&&ws.timingProvider==='openai'){
+  const cached=(await getDoc(doc(db,'users',owner,'creatorOpenAiTiming',a.sha256))).data();
+  if(cached?.provider==='openai'&&cached.sha256===a.sha256&&cached.scriptHash===await sha256(encoder.encode(ws.script.trim())))ws.transcript=cached.transcript;
+ }
+ const {createMediaClient}=await import('./media-library.js?v=2026112201');
+ const blob=await createMediaClient(owner).file(a.cloudAssetId);
+ if(await sha256(await blob.arrayBuffer())!==a.sha256)throw Error('The recording failed verification.');
+ if(current!==epoch||user?.uid!==owner)return;
+ if($('script').value.trim()&&$('script').value.trim()!==ws.script.trim())throw Error('Local script differs. Review the saved script before loading audio.');
+ if(audioBytes){
+  if(await sha256(audioBytes)!==a.sha256)throw Error('Another take is open on this device. Your checkpoint was kept.');
+  if(timedTranscript){
+   await rememberOpenAiTiming();
+   status('Matching local timing kept. No transcription requested.');return;
+  }
+ }
+ if(current===epoch&&user?.uid===owner&&!analysisBusy&&!scenePlanBusy)await importFinalRecording(new File([blob],a.sourceFilename,{type:'audio/mpeg'}),ws);
+}
+if(projectVoiceoverId){
+ const button=document.createElement('button');
+ button.type='button';button.className='secondary';button.textContent='Load plugin voiceover';
+ $('importRecording').after(button);
+ button.onclick=async()=>{
+  button.disabled=true;
+  try{await loadPluginRecording();}catch(e){status(e.message,true);}finally{button.disabled=false;}
+ };
+}
+async function importFinalRecording(file,ws=null){
  if(!file||!user||busy||speedBusy||analysisBusy||scenePlanBusy)return;
  const current=epoch,owner=user.uid;
  busy=true;refreshAvailability();
@@ -379,13 +430,29 @@ async function importFinalRecording(file){
   if(!Number.isFinite(decoded.duration)||decoded.duration<=0)throw Error('This MP3 has no playable audio.');
   if(current!==epoch||user?.uid!==owner)return;
   voiceDemo.stop();
-  if(projectVoiceoverId)clearScriptSyncCheckpoint(owner,projectVoiceoverId);
+  if(ws&&$('script').value.trim()&&$('script').value.trim()!==ws.script.trim())throw Error('The script changed while loading the recording.');
+  if(projectVoiceoverId&&!ws)clearScriptSyncCheckpoint(owner,projectVoiceoverId);
   clearAudio();audioBytes=bytes;sourceAudioBytes=bytes;sourceDuration=decoded.duration;
   sourceFilename=file.name;recordingLabel='Imported final recording';appliedSpeed=1;audioIsPreview=false;
   $('playbackSpeed').value='1';
   audioUrl=URL.createObjectURL(new Blob([bytes],{type:'audio/mpeg'}));
   $('player').src=audioUrl;applyPlaybackSpeed();$('download').href=audioUrl;$('download').download=file.name;
   $('recording').hidden=false;$('recordingInfo').textContent=decoded.duration.toFixed(1)+' sec · '+recordingLabel;
+  if(ws){
+   $('script').value=ws.script;
+   if(!$('creativeInstructions').value)$('creativeInstructions').value=ws.creativeInstructions||'';
+   recordingLabel=ws.audio.speaker+' · '+ws.audio.appliedSpeed+'× already applied';
+   $('recordingInfo').textContent=decoded.duration.toFixed(1)+' sec · '+recordingLabel;
+   timingProvider=ws.timingProvider==='openai'?'cloud':'local';updateProviderUi();meters();
+   if(ws.transcript){
+    timedTranscript=structuredClone(ws.transcript);
+    if(!validTimedTranscript().valid||Math.abs(decoded.duration-timedTranscript.duration)>.5){
+     timedTranscript=null;throw Error('Stored timing does not match this MP3.');
+    }
+    renderTranscript();await persistScriptSync({includeAudio:true});
+    status('Recording and measured timing restored. No transcription requested.');return;
+   }
+  }
   status('Final MP3 imported at its existing speed. Continue to timing.');
  }catch(error){if(current===epoch&&user?.uid===owner)status(error.message,true);}
  finally{if(context)await context.close().catch(()=>{});if(current===epoch){busy=false;refreshAvailability();updateAiFlow();}}
@@ -505,7 +572,7 @@ async function analyzeLocal(){
   const payload=timingProvider==='cloud'
    ?await runCreatorOpenAi({action:'transcribe',projectId:projectVoiceoverId,audioBase64:audioBase64()})
    :await localWorker.request('/api/voiceover/transcribe',{audioBase64:audioBase64()},{timeoutMs:180000});
-  timedTranscript=payload.transcript;renderTranscript();$('localAnalysisStatus').textContent=`${timingProviderName()} timing is ready. Saving this project checkpoint…`;try{await persistScriptSync({includeAudio:true});$('localAnalysisStatus').textContent=`${timingProviderName()} timing is saved. Review the words, add any film-specific instructions if needed, then generate the plan with ${providerName()}.`;}catch(saveError){$('localAnalysisStatus').textContent=`${timingProviderName()} timing is ready, but its project checkpoint could not be saved: ${saveError.message}`;}}
+  timedTranscript=payload.transcript;renderTranscript();if(payload.provider==='openai')rememberOpenAiTiming().catch(()=>status('OpenAI timing is available here but could not sync to your private library.',true));$('localAnalysisStatus').textContent=`${timingProviderName()} timing is ready. Saving this project checkpoint…`;try{await persistScriptSync({includeAudio:true});$('localAnalysisStatus').textContent=`${timingProviderName()} timing is saved. Review the words, add any film-specific instructions if needed, then generate the plan with ${providerName()}.`;}catch(saveError){$('localAnalysisStatus').textContent=`${timingProviderName()} timing is ready, but its project checkpoint could not be saved: ${saveError.message}`;}}
  catch(error){timedTranscript=null;$('retryAnalysis').hidden=false;$('localAnalysisStatus').textContent=timingProvider==='cloud'?`OpenAI timing failed: ${friendly(error)} Your MP3 is still here.`:localVoiceoverError(error,'Scripting · Step 2');}
  finally{analysisBusy=false;updateScenePlanGate();updateAiFlow();}
 }
@@ -538,7 +605,12 @@ $('playbackSpeed').addEventListener('change',()=>{applyPlaybackSpeed();if(timedT
 $('player').addEventListener('loadedmetadata',applyPlaybackSpeed);
 $('download').addEventListener('click',async event=>{event.preventDefault();if(!audioBytes||speedBusy)return;try{await ensureFinalSpeed();const link=document.createElement('a');link.href=$('download').href;link.download=$('download').download;link.click();}catch{}});
 $('generate').addEventListener('click',()=>record(false));$('preview').addEventListener('click',()=>record(true));
-$('analyzeLocal').addEventListener('click',analyzeLocal);
+$('analyzeLocal').addEventListener('click',()=>{
+ if(projectVoiceoverId&&timedTranscript&&validTimedTranscript().valid){
+  window.parent.postMessage({type:'invincible-open-script-timing'},location.origin);return;
+ }
+ return analyzeLocal();
+});
 $('retryAnalysis').addEventListener('click',analyzeLocal);
 $('copyMeasuredTiming').addEventListener('click',async()=>{
  const json=JSON.stringify(timedTranscript,null,2);$('measuredTimingExport').value=json;$('measuredTimingExport').hidden=false;
@@ -554,7 +626,7 @@ $('measureWordCues').addEventListener('click',async()=>{
   const words=payload.transcript?.segments?.flatMap(s=>s.words||[])||[];
   if(!words.length)throw Error('OpenAI returned no word cues. Existing timing is preserved.');
   timedTranscript={...previous,segments:previous.segments.map(s=>({...s,words:words.filter(w=>Number.isFinite(w.start)&&Number.isFinite(w.end)&&w.start>=s.start&&w.start<s.end)}))};
-  await persistScriptSync();renderTranscript();$('localAnalysisStatus').textContent='OpenAI word cues saved. Scene boundaries, narration and the sync plan are preserved.';
+  await persistScriptSync();renderTranscript();rememberOpenAiTiming().catch(()=>status('Word cues could not sync to your private library.',true));$('localAnalysisStatus').textContent='OpenAI word cues saved. Scene boundaries, narration and the sync plan are preserved.';
  }catch(error){timedTranscript=previous;$('localAnalysisStatus').textContent=friendly(error);}
  finally{if(current===epoch){analysisBusy=false;refreshAvailability();}}
 });

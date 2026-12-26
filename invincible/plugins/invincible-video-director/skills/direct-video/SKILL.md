@@ -120,7 +120,12 @@ After a patch, refresh the Creator Studio project and preview the affected scene
 
 Reuse the project's final MP3 and measured timing. Retrieve a known connector
 recording job through `get_creator_voiceover`; renew an expired link with the same
-read. For requested new narration, inspect `list_creator_voices`, submit approved
+read. When available, preview attach_creator_voiceover using projectId and jobId.
+Check the speaker, delivery, speed, timing and blockers. For an authorized match,
+confirm with confirmed=true and expectedRevision from the preview's writeRevision.
+In Script choose Load plugin voiceover. If timing is missing, check the original
+device checkpoint before requesting OpenAI measurement. Never regenerate to attach.
+For requested new narration, inspect `list_creator_voices`, submit approved
 text with a stable idempotency key, and poll that same job. Play final-speed audio
 at the returned playbackRate (normally 1); never speed it up twice. A legacy uploaded
 asset ID is not a recording job ID, and listing asset metadata does not download
