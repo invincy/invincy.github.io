@@ -1,5 +1,26 @@
 # INVINCIBLE MASTER INSTRUCTOR
 
+## Invincible Learn delivery
+
+Use the approved private Source revision and a native Studio snapshot per chapter
+(manifest, brands, mapAssets, measured cues and final sound layers). Resolve the
+originals locally. In cloud-render run npm ci and install Playwright Chromium or
+set CHROMIUM_EXECUTABLE. Put FFmpeg and ffprobe on PATH. From the repository root
+run `node cloud-render/learn.mjs PLAN.json NEW_DIRECTORY`. Use private files,
+with paths relative to PLAN.json. For example, a one-chapter revision uses
+
+```json
+{"revision":"approved-id","chapters":[{"number":3,"snapshot":"03.json","duration":133.2}],
+ "media":{"cloud-<sha256>":{"file":"audio/03.wav","mimeType":"audio/wav"}}}
+```
+
+Include all referenced media. Verify timings in seconds against the handoff.
+Each chapter uses temporary native picture and audio, then a fast-start web MP4.
+Only a completed batch has chapters.json. Review transitions, narration, scene
+links and mobile variants before updating Learn's media inventory. Keep private
+media outside Git. Publishing is separate. Generate a full film only for an
+explicit YouTube request when no verified matching master exists.
+
 The single routing authority is [creator/master-instructor.mjs](../creator/master-instructor.mjs),
 versioned in Git. It is an instruction/asset **index**, not a separate agent,
 knowledge database, renderer, queue or council. Existing AGENTS.md, Decision
