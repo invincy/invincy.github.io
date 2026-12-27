@@ -191,3 +191,21 @@ hidden Next/Back buttons and expects the superseded lifetime closing; the older
 lic-jeevan-lakshya-browser still expects removed goal-selection controls after
 Skip. Their failures were inspected, not repaired by changing approved presentation
 content. The newer upfront and setup suites cover the current author/recipient flow.
+
+## LIC Diary videos (27 December 2026)
+
+`lic/diary/` holds finished LIC Diary episodes for the agent to send to customers
+or post as a WhatsApp Status. The LIC hub links to it above Agent Shares.
+
+- Share video downloads the MP4 with visible progress, then opens the phone's own
+  share sheet with the file. Browsers often need a second tap after the download.
+- Save video keeps the file on the device. Copy link copies `lic/diary/<episode>/`,
+  a page with only the player, title and a link to the other episode. It has its own
+  preview image for chats. Nothing is sent automatically and no data is stored.
+- These pages and files are public. Publish only finished episodes the owner has
+  asked to share. Pose sheets, references, sources and drafts stay out of Git.
+
+To add an episode: encode 1080x1920 H.264/AAC at about 15 MB, under 90 seconds, with
+faststart. Add its poster (540x960), preview card (1200x630), `<episode>/index.html`
+and an `.episode` card, then list each file in `scripts/account-files.json`. Give a
+replacement video a new file name so phones do not reuse the old one.

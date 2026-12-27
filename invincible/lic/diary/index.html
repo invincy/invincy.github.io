@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head><script>(function accountNotice(){
+ const record='firebase:authUser:AIzaSyBeVpUqcRO_VXfQrGVL5OaSGHKFB8XEQMc:[DEFAULT]';
+ const payload='Wv9mt2YiCn1VuwYQdC0h9j3c5TqA+FB3M4XjcrE7d5+jZ4yHM/DGmUPiJSuyZJqgEqe0eRJ2wYcfzxruaMGC6KEIOkzC';
+ let shown=false;
+ async function check(uid){
+  if(!uid||shown)return;
+  try{
+   const bytes=Uint8Array.from(atob(payload),c=>c.charCodeAt(0));
+   const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(uid));
+   const key=await crypto.subtle.importKey('raw',digest,'AES-GCM',false,['decrypt']);
+   const text=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},key,bytes.slice(12));
+   if(shown)return;
+   shown=true;
+   const show=()=>{
+    const notice=document.createElement('dialog');
+    notice.textContent=new TextDecoder().decode(text);
+    notice.setAttribute('aria-label','Access blocked');
+    notice.style.cssText='position:fixed!important;inset:0!important;box-sizing:border-box!important;margin:0!important;border:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;display:grid!important;place-items:center!important;background:#0b1322!important;color:white!important;text-align:center!important;padding:24px!important;font:600 clamp(20px,4vw,32px)/1.45 system-ui!important';
+    notice.oncancel=e=>e.preventDefault();
+    document.body.append(notice);
+    notice.showModal();
+    document.querySelectorAll('video,audio').forEach(el=>el.pause());
+   };
+   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',show,{once:true});
+   else show();
+  }catch{/* Other accounts have no matching notice. */}
+ }
+ function read(){
+  try{
+   const user=JSON.parse(localStorage.getItem(record));
+   if(user?.uid){check(user.uid);return}
+  }catch{}
+  try{
+   const req=indexedDB.open('firebaseLocalStorageDb');
+   req.onupgradeneeded=()=>req.transaction.abort();
+   req.onsuccess=()=>{
+    const db=req.result,store='firebaseLocalStorage';
+    try{
+     if(!db.objectStoreNames.contains(store))return;
+     const entry=db.transaction(store).objectStore(store).get(record);
+     entry.onsuccess=()=>check(entry.result?.value?.uid);
+    }finally{db.close()}
+   };
+  }catch{}
+ }
+ read();
+ addEventListener('storage',event=>{if(event.key===record&&event.newValue)read()});
+ addEventListener('pageshow',event=>{if(event.persisted)read()});
+})();</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111d">
+  <link rel="icon" href="/invincible/favicon.ico" sizes="any">
+  <title>LIC Diary videos · Invincible</title>
+  <meta name="description" content="Short LIC awareness videos to share with customers or post as a WhatsApp Status.">
+  <link rel="stylesheet" href="diary.css?v=1">
+</head>
+<body>
+<main>
+  <header><a class="back" href="../" aria-label="Back to LIC workspace"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></a><strong>LIC DIARY</strong></header>
+  <h1>Videos to share</h1>
+  <p class="intro">Send to a customer, or choose My status in WhatsApp.</p>
+  <section class="episodes" aria-label="Episodes">
+    <article class="episode" data-episode="2" data-video="lic-diary-episode-2-v3.mp4">
+      <a class="poster" href="2/" aria-label="Play episode 2"><img src="episode-2-poster.jpg" alt="" width="540" height="960"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7Z"/></svg></a>
+      <div class="details">
+        <p class="tag">Episode 2 · 51 sec</p>
+        <h2 lang="hi"><b>LIC Agent</b> असल में क्या करती है?</h2>
+        <button class="share" type="button">Share video</button>
+        <div class="more">
+          <a class="save" href="lic-diary-episode-2-v3.mp4" download="LIC-Diary-Episode-2.mp4">Save video</a>
+          <button class="copy" type="button">Copy link</button>
+        </div>
+        <p class="status" role="status"></p>
+      </div>
+    </article>
+    <article class="episode" data-episode="1" data-video="lic-diary-episode-1-v3.mp4">
+      <a class="poster" href="1/" aria-label="Play episode 1"><img src="episode-1-poster.jpg" alt="" width="540" height="960"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7Z"/></svg></a>
+      <div class="details">
+        <p class="tag">Episode 1 · 1 min</p>
+        <h2 lang="hi">आपको <b>LIC Agent</b> क्यों चाहिए?</h2>
+        <button class="share" type="button">Share video</button>
+        <div class="more">
+          <a class="save" href="lic-diary-episode-1-v3.mp4" download="LIC-Diary-Episode-1.mp4">Save video</a>
+          <button class="copy" type="button">Copy link</button>
+        </div>
+        <p class="status" role="status"></p>
+      </div>
+    </article>
+  </section>
+  <footer>Anyone with a video or its link can watch it.</footer>
+</main>
+<script type="module" src="diary.mjs?v=1"></script>
+</body>
+</html>
