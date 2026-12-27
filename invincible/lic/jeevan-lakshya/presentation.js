@@ -43,11 +43,11 @@ const coin=$('goalCoin'),choices=$('goalChoices');
 // Keep the visible artwork centred despite different transparent margins in the PNGs.
 function coinArt(src){
  const artwork={
-  'study.png':[232.5,272.5,329],
-  'career.png':[235,245.5,338],
-  'marriage.png':[259.5,242.5,371],
-  'goals.png':[241.5,262.5,325],
-  'jeevan-lakshya.png':[250,235.5,315],
+  'study.webp':[232.5,272.5,329],
+  'career.webp':[235,245.5,338],
+  'marriage.webp':[259.5,242.5,371],
+  'goals.webp':[241.5,262.5,325],
+  'jeevan-lakshya.webp':[250,235.5,315],
   'maturity-coin.svg':[250,250,325]
  };
  const [x,y,diameter]=artwork[src.split('/').pop()];
@@ -137,7 +137,7 @@ function reveal(id){
 }
 function setCoin(role){
  const img=$('storyGoal');stage.dataset.coinRole=role;
- img.src=role==='plan'?'assets/jeevan-lakshya.png':role==='maturity'?'assets/maturity-coin.svg':'assets/jeevan-lakshya.png';
+ img.src=role==='plan'?'assets/jeevan-lakshya.webp':role==='maturity'?'assets/maturity-coin.svg':'assets/jeevan-lakshya.webp';
  img.alt=role==='plan'?'LIC Jeevan Lakshya · Plan 733':role==='maturity'?'Gold maturity coin':'LIC Jeevan Lakshya';
  centreCoinArt(img);alignMaturity();
 }

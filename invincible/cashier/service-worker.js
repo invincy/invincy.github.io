@@ -1,5 +1,5 @@
 // The Pages staging script stamps a new release ID for every Cashier change.
-const RELEASE = '6f85cad0f4ab753b6e5f';
+const RELEASE = '111e8ccd3bcff08a6576';
 const PREFIX = 'invincible-cashier-shell-';
 const CACHE = PREFIX + RELEASE;
 const ROOT = '/invincible/';

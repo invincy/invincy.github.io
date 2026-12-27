@@ -55,13 +55,13 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#000000"><title>LIC Follow-up Manager · Invincible</title>
   <link rel="stylesheet" href="../../site-nav.css?v=19"><link rel="stylesheet" href="follow-up.css?v=4">
-</head><body>
+<link rel="stylesheet" href="../../shared/dashboard-backdrop.css?v=5"><link rel="stylesheet" href="../../shared/page-chrome.css?v=3"><link rel="stylesheet" href="../../shared/workspace-polish.css?v=1"></head><body>
   <nav class="global-nav" aria-label="Primary navigation"><a class="nav-brand" href="/invincible/">INVINCIBLE</a></nav>
   <main class="workspace">
     <a class="back" href="../">← LIC workspace</a>
     <header class="page-header"><div><p class="eyebrow">LIC · MY STAFF WORK</p><h1>My Follow-ups</h1><p class="muted">Service cases, calls and follow-up history for my LIC work.</p></div><button id="openImport" class="primary" disabled>Import CSV</button></header>
     <p id="status" role="status" aria-live="polite">Restoring your Invincible account…</p>
-    <div id="metrics" class="metrics" aria-label="Policy overview"></div>
+    <div id="metrics" class="metrics" aria-label="Policy overview"><div class="metric"><strong>–</strong><span>Active cases</span></div><div class="metric"><strong>–</strong><span>Follow-ups due</span></div><div class="metric"><strong>–</strong><span>Not yet contacted</span></div><div class="metric"><strong>–</strong><span>Missing/invalid mobile + OP-NEFT</span></div></div>
     <section class="list-section" aria-label="Policy follow-ups">
       <div class="filters"><label class="search">Search policies<input id="search" type="search" placeholder="Name, policy, phone or OP-NEFT policy"></label><label>View<select id="view"><option value="all">Active cases</option><option value="archived">Archived cases</option><option value="everything">All saved cases + history</option><option value="due">Follow-ups due today / overdue</option><option value="new">Not yet contacted · valid mobile</option><option value="uncontactable">Uncontactable</option><option value="op">With OP-NEFT policies</option><option value="missing_op">Missing/invalid mobile + OP-NEFT</option><option value="completed">Completed</option></select></label><label>Plan<select id="plan"><option value="">All plans</option></select></label>
         <details id="contactFilters" open>

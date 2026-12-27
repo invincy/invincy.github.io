@@ -15,7 +15,7 @@ export function mountPageChrome(base) {
   window.addEventListener('invincible-theme-change', syncTheme);
   const visibility = () => root.classList.toggle('backdrop-paused', document.hidden);
   visibility(); document.addEventListener('visibilitychange', visibility);
-  for (const href of ['shared/dashboard-backdrop.css?v=5','shared/page-chrome.css?v=2','shared/workspace-polish.css?v=1']) {
+  for (const href of ['shared/dashboard-backdrop.css?v=5','shared/page-chrome.css?v=3','shared/workspace-polish.css?v=1']) {
     if (!document.querySelector('link[href$="'+href+'"]')) {
       const link = document.createElement('link');
       link.rel = 'stylesheet';

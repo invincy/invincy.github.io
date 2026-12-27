@@ -2348,3 +2348,20 @@ expectations). Backend checks were attempted: functions 25 passes/3 module-load
 failures, functions-media 2 passes/2 module-load failures because this checkout
 lacks firebase-functions/v2/https. Physical-device share sheets and iOS playback
 were not verified.
+
+## Site polish and publish fix — 27 December 2026
+
+Publishing was blocked at 1ac3327: a line typed into the generated
+CHATGPT_PROJECT_INSTRUCTIONS.txt was missing from PLAYBOOK.md, and the three
+creator/desk files were missing from scripts/account-files.json. Both are fixed.
+
+React now builds with a relative base. Lazy files load once from the same folder
+as the entry, for current pages and for older installs using /invincible/assets/.
+Nine Lakshya pictures have WebP copies; the PNGs stay at their old URLs. Native
+pages link the shared styles directly, so the layout no longer jumps. Offline
+visits show a retry page. A signed-out Journal shows a sign-in link.
+
+Checks: publish gate, site references, 37 staged pages on phone and desktop, and
+the V2 smoke test passed. The V2 test was updated for team tasks, the To-do name
+and the globe-only phone home. Signed-in screens used fixtures, not a real
+account. Physical phones and the Firestore emulator suites were not run.

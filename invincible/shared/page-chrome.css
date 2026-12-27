@@ -75,6 +75,11 @@ html.invincible-page-chrome body::after,
     padding: 2px 8px calc(2px + env(safe-area-inset-bottom));
     border-top: 1px solid #36474e;
   }
+  /* The assistant sits above the icon dock, never over its links. */
+  .invincible-page-chrome body:has(.global-nav[data-icon-nav]) .global-ai-widget {
+    bottom: calc(58px + env(safe-area-inset-bottom));
+    max-height: calc(100dvh - 116px - env(safe-area-inset-bottom));
+  }
   .invincible-page-chrome .global-nav[data-icon-nav] [data-page="dashboard"] {
     position: sticky;
     left: 0;

@@ -25,7 +25,7 @@ function creativePanel(m,s){
  const key=subjectOf(m,s)||'science';
  return `<details data-creative><summary>Art direction & assets</summary>
  <label>Reference<select data-direction>${Object.entries(directions).map(([id,[name]])=>`<option value="${id}" ${id===key?'selected':''}>${name}</option>`).join('')}</select></label>
- <a data-ref-link target="_blank" rel="noopener" href="${frameURL(key)}"><img loading="lazy" style="width:100%" alt="Open four reference frames" src="${frameURL(key)}"></a>
+ <a data-ref-link target="_blank" rel="noopener" ${frameURL(key)?`href="${frameURL(key)}"`:'hidden'}><img loading="lazy" style="width:100%" alt="Open four reference frames" ${frameURL(key)?`src="${frameURL(key)}"`:''}></a>
  <p class="vs-help" data-rule>${esc(directions[key][3])}</p>
  <label>Subject or label<input data-object maxlength="180" placeholder="e.g. Kingdom of Mysore"></label>
  <label>Asset format<select data-format><option value="auto">Suggest a medium</option><option value="png">Transparent PNG</option><option value="depth">2.5D layers</option><option value="model">3D model · GLB</option></select></label>
@@ -277,7 +277,8 @@ export function mountAssembly(root,api){
  root.addEventListener('change',e=>{if(e.target.closest('[data-focused-editor]'))return;const target=e.target,key=target.dataset.assemblyProp;
   if(target.matches('[data-direction]')){
    const link=root.querySelector('[data-ref-link]');
-   link.href=link.querySelector('img').src=frameURL(target.value);
+   const sheet=frameURL(target.value);link.hidden=!sheet;
+   if(sheet)link.href=link.querySelector('img').src=sheet;
    root.querySelector('[data-rule]').textContent=directions[target.value][3];
    root.querySelector('[data-asset-text]').hidden=true;return;
   }

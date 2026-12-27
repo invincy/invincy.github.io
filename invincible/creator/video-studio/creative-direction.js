@@ -18,10 +18,14 @@ export function subjectOf(m,s){
  if(s?.engineType==='map'||/\b(monsoon|winds?|geography|coriolis|climate)\b/i.test(topic))return 'geography';
  return null;
 }
+// History and Geography sheets are kept out of the public repository.
+const privateSheets=new Set(['company-to-crown','monsoon']);
 export function frameURL(key){
+ if(privateSheets.has(directions[key][1]))return null;
  return new URL('../../docs/visual-references/'+directions[key][1]+'/frames.jpg',import.meta.url).href;
 }
 function referenceURL(key){
+ if(privateSheets.has(directions[key][1]))return '(private sheet, ask the owner for it)';
  return 'https://invincy.github.io/invincible/docs/visual-references/'+directions[key][1]+'/frames.jpg';
 }
 export const formats={

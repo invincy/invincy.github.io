@@ -1,5 +1,5 @@
 import {mountAccountMenu} from './shared/account-menu.js?v=2';
-import {mountPageChrome} from './shared/page-chrome.js?v=2';
+import {mountPageChrome} from './shared/page-chrome.js?v=3';
 import{APP_ICON_URL}from'./shared/branding.js';
 import{APP_BASE as BASE,navigationPages as pages,mobilePages as selectableMobilePages,MOBILE_TABS_KEY,readMobileTabs,isActivePage}from'./shared/navigation.js';
 (() => {
