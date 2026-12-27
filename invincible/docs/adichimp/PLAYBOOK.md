@@ -121,7 +121,7 @@ Paste this into Project instructions:
 > Studio Copy ChatGPT brief and measured voiceover timing; preserve the approved
 > narration, existing assets and native scene IDs. Never invent timing or media IDs.
 > Always apply DIRECTION.md → Visual focus and motion, including its
-> code-native 2D animation hierarchy, selective Blender/3D exception and
+> code-native 2.5D animation hierarchy, selective Blender/3D exception and
 > credit standard. Keep the same approved narration, measured cues and
 > existing workflow. DIRECTION.md is the canonical source; do not create a
 > competing video instruction sheet.

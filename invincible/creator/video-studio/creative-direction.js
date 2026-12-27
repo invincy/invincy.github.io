@@ -25,7 +25,7 @@ function referenceURL(key){
  return 'https://invincy.github.io/invincible/docs/visual-references/'+directions[key][1]+'/frames.jpg';
 }
 export const formats={
- auto:'Default to high-quality code-native 2D: editable SVG/Canvas/HTML/CSS/JS, articulated parts and deterministic timeline motion. Draw detailed subjects, not bulky blocks or primitive cartoons. Use stills for evidence and measured speech anchors for typography. Blender or real 3D is an exception for zero to two high-value hero scenes per film; reuse and preview one short action before spending extra credits.',
+ auto:'Default to high-quality code-native 2.5D: layered detailed 2D artwork, depth-aware parallax, editable SVG/Canvas/HTML/CSS/JS, articulated parts and deterministic timeline motion. Use flat 2D diagrams where clearer. Draw detailed subjects, not bulky blocks or primitive cartoons. Use stills for evidence and measured speech anchors for typography. Blender or real 3D is an exception for zero to two high-value hero scenes per film; reuse and preview one short action before spending extra credits.',
  png:'Create a transparent PNG cutout with clean alpha edges, padding and no baked-in text. Supply its anchor point.',
  depth:'Prepare separate background, middle and foreground layers for 2.5D motion, with independently movable subject parts where action matters. Fill hidden areas, allow camera overscan and specify depth, joints/pivots and anchors.',
  model:'Prepare a self-contained GLB with embedded materials, correct scale and pivot. Check silhouette from both camera endpoints. Register the model in shared media before use.'

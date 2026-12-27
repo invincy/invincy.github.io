@@ -1,6 +1,6 @@
 # AdiChimp shared context
 Version: v1.2 | Updated: 2026-12-27
-Source SHA-256: c50f09bc443f3ffae05f701fdbffc035f98db643517a11e2b9ab02704f692f8f
+Source SHA-256: 6c2a57f22766a3954be76ea7df92979ee372b318e28a0f2039272483d0197f95
 
 Generated from four canonical files; replace old Project uploads when this changes.
 The embedded schema is editorial planning data, not a Studio import format.
@@ -130,7 +130,7 @@ Paste this into Project instructions:
 > Studio Copy ChatGPT brief and measured voiceover timing; preserve the approved
 > narration, existing assets and native scene IDs. Never invent timing or media IDs.
 > Always apply DIRECTION.md → Visual focus and motion, including its
-> code-native 2D animation hierarchy, selective Blender/3D exception and
+> code-native 2.5D animation hierarchy, selective Blender/3D exception and
 > credit standard. Keep the same approved narration, measured cues and
 > existing workflow. DIRECTION.md is the canonical source; do not create a
 > competing video instruction sheet.
@@ -277,11 +277,12 @@ loading all references or commissioning new assets for routine variants.
   zooms, forced cuts on timers, decorative bounces, perpetual title movement,
   chaotic particle effects and arbitrary pans. The eye needs time to settle.
 
-### Code-native 2D — standing animation and credit standard
+### Code-native 2.5D — standing animation and credit standard
 
-**Default to high-quality code-native 2D motion graphics.** Build the scene and
-its component motion in editable SVG, Canvas, HTML/CSS/JavaScript or equivalent
-supported 2D primitives; author on the existing timeline/HyperFrames workflow.
+**Default to high-quality code-native 2.5D motion graphics.** Compose layered,
+detailed 2D artwork with independently movable parts and spatial depth. Build
+component motion in editable SVG, Canvas, HTML/CSS/JavaScript or equivalent
+supported primitives; author on the existing timeline/HyperFrames workflow.
 Use a deterministic frame clock to compute motion, typography, camera and
 transitions from time, then render the frames with the existing supported
 workflow. Code is authored once and can be refined/reused; do not default to
@@ -295,10 +296,11 @@ Use the following hierarchy; choose the first adequate level for the beat.
 1. **Evidence and orientation:** use verified map, artifact, portrait, photo or
    clean diagram when identity or reading is the point. Reveal it purposefully;
    a still hold may be correct. Use existing assets rather than redraw evidence.
-2. **Code-native 2D (normal moving scenes):** compose rich, editorial-quality
-   vector or painted details, independent objects and component paths, pivots,
-   joints, masks, occlusion, layered 2.5D depth, coherent illumination and
-   motion paths. Animate the subject itself: a grazing cow has coordinated
+2. **Code-native 2.5D (normal moving scenes):** compose rich, editorial-quality
+   vector or painted details in distinct background, midground and foreground
+   planes; use selective depth-aware parallax, independent objects and component
+   paths, pivots, joints, masks, occlusion, coherent illumination and motion paths.
+   Keep flat 2D maps, diagrams and typography where depth would undermine clarity. Animate the subject itself: a grazing cow has coordinated
    head/jaw/ear/tail motion; a cart's wheels turn with distance; wind moves
    foliage and cloth locally; water flows through a channel; a machine reveals
    internal components. Use meaningful silhouette, proportion, anatomy,
@@ -313,7 +315,7 @@ Use the following hierarchy; choose the first adequate level for the beat.
 3. **Blender / real 3D (exceptional hero beats only):** default to zero, one or
    two 3D scenes per film, only where depth, an essential changing viewpoint
    or a difficult spatial mechanism adds substantially more learning or visual
-   value than 2D. Use supported Blender, GLB, compatible rendered assets or
+   value than code-native 2.5D. Use supported Blender, GLB, compatible rendered assets or
    existing 3D tools; do not commission 3D just to make the video look
    sophisticated. Confirm additional exceptions with the owner.
 
@@ -468,8 +470,9 @@ step at its spoken anchor. Plan progressive actions and motivated transitions
 inside each locked narration segment; do not settle for static slides or
 repetitive spins. Keep subtle meaningful motion through readable holds, with
 one primary focus, restrained support/ambient motion and clean coherent easing.
-Default to polished code-native 2D (SVG/Canvas/HTML/CSS/JS, deterministic
-timeline frames and measured speech-synced kinetic typography). Animate the
+Default to polished code-native 2.5D (layered detailed 2D artwork, depth-aware
+SVG/Canvas/HTML/CSS/JS motion, deterministic timeline frames and measured
+speech-synced kinetic typography). Animate the
 subject's articulated parts; avoid bulky primitives, crude cartoons and
 moving flat PNGs in action beats. Stills are valid for evidence and reading.
 Use Blender/real 3D only for zero to two exceptional hero scenes per film by
