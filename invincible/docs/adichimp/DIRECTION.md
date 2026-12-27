@@ -85,67 +85,80 @@ loading all references or commissioning new assets for routine variants.
   zooms, forced cuts on timers, decorative bounces, perpetual title movement,
   chaotic particle effects and arbitrary pans. The eye needs time to settle.
 
-### Selective high-fidelity subject animation — standing quality and credit standard
+### Code-native 2D — standing animation and credit standard
 
-Use the right level of detail for the learning beat. The capability ceiling is
-not a flat cutout: advanced models and code can create detailed, editable vector
-illustrations, articulated rigs, procedural components, layered 2.5D scenes and
-3D objects. A subject whose behavior is the explanation should animate its
-own meaningful parts. Moving a flattened PNG, zooming a background or adding
-particles is not sufficient evidence of that action. Do not prescribe cartoon
-graphics, a red/gold accent, 3D or a single visual treatment for every topic;
-retain the approved project look and choose period/subject-appropriate forms,
-materials, textures, lighting and colors.
+**Default to high-quality code-native 2D motion graphics.** Build the scene and
+its component motion in editable SVG, Canvas, HTML/CSS/JavaScript or equivalent
+supported 2D primitives; author on the existing timeline/HyperFrames workflow.
+Use a deterministic frame clock to compute motion, typography, camera and
+transitions from time, then render the frames with the existing supported
+workflow. Code is authored once and can be refined/reused; do not default to
+AI-generated video clips, one generated image per frame, or 3D for ordinary
+scenes. The approved narration, measured timing and current project brief govern
+the scene. Code-native refers to authoring the animation, not permission to
+inject executable code into native scene JSON or add a parallel renderer.
 
-- **Evidence / orientation:** use a verified portrait, artifact, real map, photo,
-  clean diagram or still when reading, identity or geographic context is the
-  point. Keep purposeful reveals, holds and simple continuity. Do not spend
-  credits rigging a still whose movement adds no information.
-- **Articulated action (preferred for relevant moving subjects):** choose the
-  least complex supported method that reaches the quality bar. Use editable
-  SVG paths/groups or Canvas geometry, joint/pivot-controlled character and
-  mechanism parts, masks/occlusion, separate depth planes, coordinated
-  keyframes, or reusable loops. Draw accurate silhouettes, anatomy, surface
-  detail and shading. A cattle-grazing shot can have independent head, jaw,
-  ears and tail; a walking figure needs coordinated limbs and believable foot
-  contact; a cart needs axle-linked wheel rotation. Wind, water and foliage
-  respond locally. Keep a strong visual subject and coherent background.
-- **Cinematic hero beat (selective):** for a decisive spatial relationship,
-  memorable reconstruction or changing viewpoint, use an available native
-  2.5D/3D/HyperFrames workflow, reusable rig/GLB or compatible composed asset.
-  Build plausible depth, geometry, perspective, materials, shadow and contact;
-  move the camera through the actual scene. Prefer a richly articulated 2D
-  solution when it communicates equally well. A beautiful still or an
-  overcomplicated mesh is not automatically a better explanation.
-- **Historical and physical accuracy:** period-grounded architecture, character
-  proportions, costume, artifacts and landscape; mark reconstructions as
-  illustrative. In battle beats choose a verified map or representative
-  animated formations rather than generic fighting icons. For science and
-  engineering, animate internal components and causal behavior rather than
-  decorative whole-object movement. Never invent tactics, identities or
-  precise scientific quantities to complete a picture.
-- **Credit and reuse budget:** search actual editable assets and existing rigs
-  first; preserve approved recording/scene IDs. Prioritize one or a few hero
-  beats where animation earns its cost. Test one short representative motion
-  loop/shot with lower-cost local preview or deterministic code before scaling;
-  use one promising route, then fix specific defects rather than generating
-  many full alternatives. Cache stable assets/intermediates, reuse parameterized
-  components and render only changed sections where supported. Save editable
-  source, dependencies, parameters, anchors, provenance and verified output for
-  future Shorts, full films and Learn. No additional paid generation, external
-  hosting, new service or full high-cost render without the owner's approval;
-  report actual cost/usage if available, otherwise label estimates or unknowns.
-- **Capability and QA:** check the actual installed renderer, tool/asset
-  support and account before choosing a method. Use existing native
-  composition/asset support and one deterministic clock; never promise that
-  arbitrary SVG scripts, rigs or GLBs can be imported as native scenes.
-  Author richer compatible reusable media with an existing authorized tool if
-  native support is insufficient, preserving editable source and timing.
-  Inspect real moving previews at start, within action and transition; verify
-  silhouette, relative parts, joint/contact motion, depth, timing, mobile
-  readability and narration relevance. If capability or budget blocks a
-  selected hero beat, state the limitation and use the best supported
-  alternative, not an undisclosed low-quality substitute.
+Use the following hierarchy; choose the first adequate level for the beat.
+
+1. **Evidence and orientation:** use verified map, artifact, portrait, photo or
+   clean diagram when identity or reading is the point. Reveal it purposefully;
+   a still hold may be correct. Use existing assets rather than redraw evidence.
+2. **Code-native 2D (normal moving scenes):** compose rich, editorial-quality
+   vector or painted details, independent objects and component paths, pivots,
+   joints, masks, occlusion, layered 2.5D depth, coherent illumination and
+   motion paths. Animate the subject itself: a grazing cow has coordinated
+   head/jaw/ear/tail motion; a cart's wheels turn with distance; wind moves
+   foliage and cloth locally; water flows through a channel; a machine reveals
+   internal components. Use meaningful silhouette, proportion, anatomy,
+   texture, shading, precise shapes, scale, foot contact and depth. Draw and
+   refine complex shapes rather than settling for bulky rectangular characters,
+   crude primitive geometry, toy-like block cities or clip-art. Simple
+   geometric diagrams remain appropriate when they accurately explain an
+   abstraction. A flattened PNG moving across the frame, camera zoom, or
+   particle overlay alone is not subject animation. Portraits, genuine
+   documentary images and detailed reusable cutouts may support a scene, not
+   replace a moving subject's necessary action.
+3. **Blender / real 3D (exceptional hero beats only):** default to zero, one or
+   two 3D scenes per film, only where depth, an essential changing viewpoint
+   or a difficult spatial mechanism adds substantially more learning or visual
+   value than 2D. Use supported Blender, GLB, compatible rendered assets or
+   existing 3D tools; do not commission 3D just to make the video look
+   sophisticated. Confirm additional exceptions with the owner.
+
+**Typography and audio:** bring the essential dates, names, quantities and
+words onto the scene at measured spoken anchors. Animate their entry, settle
+and exit through code/native timeline cues; keep them legible, purposeful and
+sparse. This is kinetic typography, not default on-screen transcripts. Use the
+existing approved narration/voiceover method, one synchronized clock and
+independent ambience/foley/music clips. Do not regenerate approved voice lines,
+guess exact speech timing or create a new sound pipeline.
+
+**Accuracy and visual quality:** use subject-appropriate palettes, natural
+materials, historical references and accurate geography/physical behavior.
+Keep dates, scale, identities and labels correct, mark reconstructions as
+illustrative, and use verified maps or representative formations for battles.
+Avoid a universal cartoon, red/gold, glow or blocky style. The complexity of
+artwork should serve comprehension; detail does not justify clutter.
+
+**Credit budget and reuse:** search the actual editable asset catalogue and
+source archives first. Reuse data, paths, components, rigs, timing helpers and
+cached intermediates. Prototype one representative short moving beat locally
+or through the existing low-cost preview route before scaling. Refine only
+defective parts; render changed segments where supported, rather than repeated
+full-film trials. Save reusable source with parameters, anchors, dependencies,
+provenance and verified output. No additional paid generation, new service,
+external hosting or high-cost render without owner approval. Report measured
+usage if available; do not invent a cost saving. Keep approved scene IDs and
+audio intact.
+
+**Capability and acceptance:** feature-detect native/HyperFrames and authorized
+asset tools. Where arbitrary code is not accepted by the native compositor,
+author compatible editable source/media using an existing supported route.
+Do not claim unverified SVG, rig or Blender import support. Inspect the actual
+moving preview, including artwork detail, internal component motion, synchronization,
+transitions and mobile legibility. Confirm that it is visually stronger than
+a flat moving image. Describe limits honestly and use the best compatible
+alternative if an asset, capability or budget is missing.
 
 ### Typography and composition
 
@@ -263,14 +276,15 @@ step at its spoken anchor. Plan progressive actions and motivated transitions
 inside each locked narration segment; do not settle for static slides or
 repetitive spins. Keep subtle meaningful motion through readable holds, with
 one primary focus, restrained support/ambient motion and clean coherent easing.
-For relevant character/object action, animate the subject's articulated parts,
-not only a flattened PNG or camera. Choose accurate detailed SVG/Canvas,
-layered 2.5D or supported 3D/rigs by learning value; stills remain suitable for
-evidence and orientation. Select a few cinematic hero beats; reuse editable
-rigs/assets and test one short low-cost motion preview before scaling. Cache
-intermediates and rerender changed sections where supported. Keep existing
-approved narration and use a verified native/compatible path; do not
-automatically spend generation credits or require 3D on every shot.
+Default to polished code-native 2D (SVG/Canvas/HTML/CSS/JS, deterministic
+timeline frames and measured speech-synced kinetic typography). Animate the
+subject's articulated parts; avoid bulky primitives, crude cartoons and
+moving flat PNGs in action beats. Stills are valid for evidence and reading.
+Use Blender/real 3D only for zero to two exceptional hero scenes per film by
+default; more needs owner agreement. Reuse editable components, test one short
+low-cost motion preview, cache intermediates and rerender changed sections.
+Use the existing supported native/HyperFrames route, preserve approved audio,
+and do not automatically spend generation credits.
 Use minimal essential labels, short masked/scale/fade entrances, anchored
 readable typography, and no repeated large text cards or automatic transcripts.
 Use dated leaders and verified faction emblems/flags/seals above political

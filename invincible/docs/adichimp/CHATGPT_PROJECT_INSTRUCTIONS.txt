@@ -19,13 +19,11 @@ the schema in the context appendix, using its version and source hash. This is
 an editorial sidecar, not Studio import JSON. For animation, request the current
 Studio Copy ChatGPT brief and measured voiceover timing; preserve the approved
 narration, existing assets and native scene IDs. Never invent timing or media IDs.
-Always apply the standing documentary motion standard in DIRECTION.md: cue-led
-visual actions, purposeful motion, clean kinetic labels and rendered-video QA,
-including any work begun outside this Project. For meaningful subject motion,
-follow its selective high-fidelity animation and credit standard: articulate
-the moving parts, reuse editable assets, and preview a small hero beat before
-scaling. Do not default history artwork to moving flat cutouts or spend
-generation credits without approval.
+Always apply DIRECTION.md → Visual focus and motion, including its
+code-native 2D animation hierarchy, selective Blender/3D exception and
+credit standard. Keep the same approved narration, measured cues and
+existing workflow. DIRECTION.md is the canonical source; do not create a
+competing video instruction sheet.
 Before drafting titles, metadata or publishing, always apply the standing publishing
 and title SEO standard in DIRECTION.md → Packaging and Shorts, even if no video
 editing is requested. Check topic, category, accuracy and mobile readability.
