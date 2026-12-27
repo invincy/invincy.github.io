@@ -7,16 +7,19 @@ header strong{letter-spacing:.14em;color:#ffcc00}
 .back svg{width:24px;fill:none;stroke:#eff7ff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 h1{margin:12px 0 4px;font-size:clamp(26px,6vw,34px);line-height:1.2;letter-spacing:-.02em}
 .intro{margin:0 0 20px;color:#b9d2e5}
-h1 b,h2 b,.next b,.watch p b{font-weight:inherit;color:#ffcc00}
+h1 b,h3 b,.next b,.watch p b{font-weight:inherit;color:#ffcc00}
 .episodes{display:grid;gap:16px}
 .episode{display:grid;grid-template-columns:116px minmax(0,1fr);gap:16px;padding:14px;border:1px solid #2b4058;border-radius:18px;background:#0d1c2d}
 .poster{position:relative;display:block;align-self:start;border-radius:12px;overflow:hidden}
 .poster img{display:block;width:100%;height:auto}
 .poster svg{position:absolute;inset:0;margin:auto;width:48px;height:48px;padding:10px;border-radius:50%;background:#07111dc7;fill:#fff}
+.guide .poster{display:grid;place-items:center;aspect-ratio:1;background:#143452}
+.guide .poster svg{position:static;width:78%;height:auto;margin:0;padding:0;border-radius:0;background:none;fill:none}
 .details{display:flex;flex-direction:column;min-width:0}
 .tag{margin:0;font-size:13px;color:#aec5da}
-h2{margin:4px 0 14px;font-size:19px;line-height:1.4;font-weight:650}
-button,.save{display:grid;place-items:center;min-height:46px;padding:8px 6px;border:1px solid #40556c;border-radius:12px;background:#13273e;color:inherit;font-family:inherit;font-size:15px;font-weight:600;line-height:1.2;text-align:center;text-decoration:none;cursor:pointer}
+.group{margin:24px 0 10px;font-size:15px;line-height:1.3;color:#b9d2e5}
+h3{margin:4px 0 14px;font-size:19px;line-height:1.4;font-weight:650}
+button,.save,.open{display:grid;place-items:center;min-height:46px;padding:8px 6px;border:1px solid #40556c;border-radius:12px;background:#13273e;color:inherit;font-family:inherit;font-size:15px;font-weight:600;line-height:1.2;text-align:center;text-decoration:none;cursor:pointer}
 .share{margin-top:auto;border-color:transparent;background:#ffcc00;color:#102033;font-size:16px}
 .share[data-ready]{background:#35d07f}
 .share:disabled{cursor:progress;background:linear-gradient(90deg,#ffcc00 var(--done,0%),#8f7a26 0)}

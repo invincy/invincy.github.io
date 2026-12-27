@@ -53,21 +53,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#07111d">
   <link rel="icon" href="/invincible/favicon.ico" sizes="any">
-  <title>LIC Diary videos · Invincible</title>
-  <meta name="description" content="Short LIC awareness videos to share with customers or post as a WhatsApp Status.">
-  <link rel="stylesheet" href="diary.css?v=1">
+  <title>Agent Shares · Invincible</title>
+  <meta name="description" content="Videos and guides to share with customers or post as a WhatsApp Status.">
+  <link rel="stylesheet" href="diary.css?v=2">
 </head>
 <body>
 <main>
-  <header><a class="back" href="../" aria-label="Back to LIC workspace"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></a><strong>LIC DIARY</strong></header>
-  <h1>Videos to share</h1>
-  <p class="intro">Send to a customer, or choose My status in WhatsApp.</p>
-  <section class="episodes" aria-label="Episodes">
+  <header><a class="back" href="../" aria-label="Back to LIC workspace"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></a><strong>AGENT SHARES</strong></header>
+  <h1>Share with customers</h1>
+  <p class="intro">Send in a chat, or choose My status in WhatsApp for videos.</p>
+  <h2 class="group" id="videos">LIC Diary videos</h2>
+  <section class="episodes" aria-labelledby="videos">
     <article class="episode" data-episode="2" data-video="lic-diary-episode-2-v3.mp4">
       <a class="poster" href="2/" aria-label="Play episode 2"><img src="episode-2-poster.jpg" alt="" width="540" height="960"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7Z"/></svg></a>
       <div class="details">
         <p class="tag">Episode 2 · 51 sec</p>
-        <h2 lang="hi"><b>LIC Agent</b> असल में क्या करती है?</h2>
+        <h3 lang="hi"><b>LIC Agent</b> असल में क्या करती है?</h3>
         <button class="share" type="button">Share video</button>
         <div class="more">
           <a class="save" href="lic-diary-episode-2-v3.mp4" download="LIC-Diary-Episode-2.mp4">Save video</a>
@@ -80,7 +81,7 @@
       <a class="poster" href="1/" aria-label="Play episode 1"><img src="episode-1-poster.jpg?v=2" alt="" width="540" height="960"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7Z"/></svg></a>
       <div class="details">
         <p class="tag">Episode 1 · 1 min</p>
-        <h2 lang="hi">आपको <b>LIC Agent</b> क्यों चाहिए?</h2>
+        <h3 lang="hi">आपको <b>LIC Agent</b> क्यों चाहिए?</h3>
         <button class="share" type="button">Share video</button>
         <div class="more">
           <a class="save" href="lic-diary-episode-1-v4.mp4" download="LIC-Diary-Episode-1.mp4">Save video</a>
@@ -90,8 +91,24 @@
       </div>
     </article>
   </section>
-  <footer>Anyone with a video or its link can watch it.</footer>
+  <h2 class="group" id="guides">Guides</h2>
+  <section class="episodes" aria-labelledby="guides">
+    <article class="episode guide">
+      <a class="poster" href="../share/" aria-label="Open policy guide"><svg viewBox="24 0 252 150" aria-hidden="true"><path fill="#bd851f" d="M43 141 34 37Q33 27 44 27H112L126 39H250Q261 39 260 50L253 141Z"/><rect x="69" y="10" width="161" height="128" rx="6" fill="#fff7e2"/><path stroke="#254369" stroke-width="7" d="M87 30H140"/><path stroke="#a8b5bb" stroke-width="6" d="M87 46H162M87 60H151"/><circle cx="197" cy="42" r="21" fill="#115765"/><path d="m186 42 8 8 14-17" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path fill="#ffcb48" d="M31 87Q29 78 40 78H258Q270 78 268 88L255 139Q254 146 246 146H51Q44 146 43 139Z"/></svg></a>
+      <div class="details">
+        <p class="tag">Guide · 4 questions</p>
+        <h3 lang="hi"><b>Policy</b> ले ली। अब क्या?</h3>
+        <button class="share" type="button">Share guide</button>
+        <div class="more">
+          <a class="open" href="../share/" aria-label="Open guide">Open</a>
+          <button class="copy" type="button">Copy link</button>
+        </div>
+        <p class="status" role="status"></p>
+      </div>
+    </article>
+  </section>
+  <footer>Anyone with a video or link can open it.</footer>
 </main>
-<script type="module" src="diary.mjs?v=1"></script>
+<script type="module" src="diary.mjs?v=2"></script>
 </body>
 </html>

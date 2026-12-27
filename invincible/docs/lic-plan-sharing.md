@@ -195,7 +195,10 @@ content. The newer upfront and setup suites cover the current author/recipient f
 ## LIC Diary videos (27 December 2026)
 
 `lic/diary/` holds finished LIC Diary episodes for the agent to send to customers
-or post as a WhatsApp Status. The LIC hub links to it above Agent Shares.
+or post as a WhatsApp Status. `lic/diary/index.html` is the
+Agent Shares page, the only sharing entry on the LIC hub. It lists the videos and the
+customer guide in `lic/share/`, whose address stays the same for links already sent.
+Put anything new for customers on this page, not in a separate hub entry.
 
 - Share video downloads the MP4 with visible progress, then opens the phone's own
   share sheet with the file. Browsers often need a second tap after the download.

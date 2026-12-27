@@ -1,5 +1,5 @@
 // Shares the finished episode file itself, so it can go to a chat or a WhatsApp Status.
-// Links contain only the episode page, never query strings or account data.
+// Links contain only the customer page, never query strings or account data.
 const canShareFiles=()=>{
  try{return navigator.canShare?.({files:[new File([''],'test.mp4',{type:'video/mp4'})]})===true}catch{return false}
 };
@@ -14,7 +14,19 @@ async function download(url,onProgress){
   if(total)onProgress(Math.min(100,Math.round(done/total*100)));
  }
 }
-for(const card of document.querySelectorAll('.episode')){
+async function copyLink(link,status){
+ try{
+  await navigator.clipboard.writeText(link);
+  status.textContent='Link copied. Paste it in WhatsApp.';
+ }catch{
+  const field=document.createElement('input');
+  field.readOnly=true;field.value=link;field.setAttribute('aria-label','Customer link');
+  status.replaceChildren('Select and copy this link.',field);
+  field.select();
+ }
+}
+const page=location.href.split(/[?#]/)[0];
+for(const card of document.querySelectorAll('[data-episode]')){
  const share=card.querySelector('.share'),status=card.querySelector('.status'),video=card.dataset.video,number=card.dataset.episode;
  let file;
  const send=async()=>{
@@ -52,16 +64,16 @@ for(const card of document.querySelectorAll('.episode')){
   if(navigator.userActivation?.isActive)await send();
   else status.textContent='Video is ready. Tap Share now.';
  });
- card.querySelector('.copy').addEventListener('click',async()=>{
-  const link=new URL(number+'/',location.href.split(/[?#]/)[0]).href;
-  try{
-   await navigator.clipboard.writeText(link);
-   status.textContent='Link copied. Paste it in WhatsApp.';
-  }catch{
-   const field=document.createElement('input');
-   field.readOnly=true;field.value=link;field.setAttribute('aria-label','Episode link');
-   status.replaceChildren('Select and copy this link.',field);
-   field.select();
-  }
- });
+ card.querySelector('.copy').addEventListener('click',()=>copyLink(new URL(number+'/',page).href,status));
 }
+const guide=document.querySelector('.guide'),guideStatus=guide.querySelector('.status'),guideLink=new URL('../share/',page).href;
+guide.querySelector('.copy').addEventListener('click',()=>copyLink(guideLink,guideStatus));
+guide.querySelector('.share').addEventListener('click',async()=>{
+ guideStatus.textContent='';
+ if(typeof navigator.share!=='function')return copyLink(guideLink,guideStatus);
+ try{
+  await navigator.share({title:'Policy ले ली। अब क्या?',url:guideLink});
+ }catch(error){
+  if(error.name!=='AbortError')await copyLink(guideLink,guideStatus);
+ }
+});
