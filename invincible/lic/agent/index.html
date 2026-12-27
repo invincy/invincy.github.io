@@ -58,7 +58,7 @@
   <meta name="theme-color" content="#000000">
   <link rel="stylesheet" href="../../site-nav.css?v=19">
   <link rel="stylesheet" href="../workspace.css?v=7">
-  <link rel="stylesheet" href="plans.css?v=3">
+  <link rel="stylesheet" href="plans.css?v=5">
 <link rel="stylesheet" href="../../shared/dashboard-backdrop.css?v=5"><link rel="stylesheet" href="../../shared/page-chrome.css?v=3"><link rel="stylesheet" href="../../shared/workspace-polish.css?v=1"></head>
 <body class="lic-agent-tools">
 <nav class="global-nav" aria-label="Primary navigation"><a class="nav-brand" href="/invincible/">INVINCIBLE</a></nav>
@@ -70,32 +70,50 @@
   </header>
   <div class="catalog-search" id="catalogSearch" hidden>
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
-    <input id="planSearch" type="search" placeholder="Find a plan or number" aria-label="Find a plan by name or number" autocomplete="off">
+    <input id="planSearch" type="search" placeholder="Search by name or plan number" aria-label="Find a plan by name or number" autocomplete="off">
+  </div>
+  <div id="planTopics" hidden>
+    <label for="planTopic">Life stage or need</label>
+    <select id="planTopic" aria-describedby="topicPrompt">
+      <option value="">All plans</option>
+      <optgroup label="Life stage">
+        <option value="start">Starting a career</option>
+        <option value="settle">Settling down</option>
+        <option value="family">Raising a family</option>
+        <option value="retire">Planning for retirement</option>
+      </optgroup>
+      <optgroup label="Need">
+        <option value="cover">Savings with life cover</option>
+        <option value="income">Income options</option>
+        <option value="lifetime">Lifetime income</option>
+      </optgroup>
+    </select>
+    <p id="topicPrompt"></p>
   </div>
   <p id="planResultCount" class="catalog-sr" role="status" aria-live="polite"></p>
   <section class="plan-grid" aria-label="Plans and sales pitches">
-    <a class="plan-card" href="../jeevan-lakshya/" aria-label="Open Jeevan Lakshya presentation" data-search="Jeevan Lakshya Plan 733 Family income protection">
+    <a class="plan-card" href="../jeevan-lakshya/" aria-label="Open Jeevan Lakshya presentation" data-topics="start settle family cover" data-search="Jeevan Lakshya Plan 733 Family income protection">
       <span class="plan-thumb lakshya-thumb" aria-hidden="true"><img src="../jeevan-lakshya/assets/dad&amp;daughter.webp" alt="" width="500" height="500"></span>
       <div class="plan-copy"><span class="plan-number">Plan 733</span><h2>Jeevan Lakshya</h2></div>
       <span class="plan-purpose"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6Z"/><path d="m8 12 3 3 5-6"/></svg><span>Savings + life cover</span></span>
       <svg class="plan-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg>
     </a>
-    <a class="plan-card" href="../bima-platinum/presentations.html" aria-label="Open Bima Platinum presentation" data-search="Bima Platinum Plan 770 Income savings">
+    <a class="plan-card" href="../bima-platinum/presentations.html" aria-label="Open Bima Platinum presentation" data-topics="settle family income" data-search="Bima Platinum Plan 770 Income savings">
       <span class="plan-thumb platinum-thumb" aria-hidden="true"><img src="../bima-platinum/assets/advisor-anniversary.webp" alt="" width="760" height="759"></span>
       <div class="plan-copy"><span class="plan-number">Plan 770</span><h2>Bima Platinum</h2></div>
       <span class="plan-purpose"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="8" cy="7" rx="5" ry="2"/><path d="M3 7v9c0 3 10 3 10 0V7M3 11c0 3 10 3 10 0M17 6h4m-2-2v4M17 13l2 2 3-4"/></svg><span>Income + Booster</span></span>
       <svg class="plan-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg>
     </a>
-    <a class="plan-card" href="../jeevan-utsav/presentations.html" aria-label="Open Jeevan Utsav presentations" data-search="Jeevan Utsav Plan 771 Lifelong income choice Flexi Life Reserve">
+    <a class="plan-card" href="../jeevan-utsav/presentations.html" aria-label="Open Jeevan Utsav presentations" data-topics="retire income lifetime" data-search="Jeevan Utsav Plan 771 Lifelong income choice Flexi Life Reserve">
       <span class="plan-thumb utsav-thumb" aria-hidden="true"><img src="../jeevan-utsav/assets/life-hero.webp" alt="" width="720" height="1279"></span>
       <div class="plan-copy"><span class="plan-number">Plan 771</span><h2>Jeevan Utsav</h2></div>
       <span class="plan-purpose"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c-3-6-9-6-9 0s6 6 9 0 9-6 9 0-6 6-9 0Z"/></svg><span>Lifetime income</span></span>
       <svg class="plan-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg>
     </a>
   </section>
-  <div class="catalog-empty" id="noPlans" hidden><p>No matching plans.</p><button type="button" id="clearPlanSearch">Clear search</button></div>
+  <div class="catalog-empty" id="noPlans" hidden><p>No matching plans.</p><button type="button" id="clearPlanSearch">Reset filters</button></div>
 </main>
-<script type="module" src="plans.mjs?v=1"></script>
+<script type="module" src="plans.mjs?v=3"></script>
 <script type="module" src="../../site-nav.js?v=7"></script>
 </body>
 </html>

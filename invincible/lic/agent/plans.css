@@ -31,3 +31,31 @@
 @media(min-width:760px){.lic-agent-tools .hub.plan-catalog{padding:30px 28px}.plan-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.catalog-search{max-width:440px;margin-inline:auto;margin-bottom:24px}.catalog-header h1{font-size:34px}.plan-card{padding:22px}.plan-card h2{font-size:27px;max-width:65%}.plan-purpose{font-size:14px}}
 @media(max-width:359px){.plan-card{padding:13px 11px;border-radius:18px}.plan-card h2{font-size:18px;margin-top:9px}.plan-purpose{gap:5px;margin-top:0}.plan-open{top:9px;right:9px}.plan-number{padding:4px 6px}}
 @media(prefers-reduced-motion:reduce){.plan-card{transition:none}.plan-card:hover{transform:none}.plan-thumb img{transition:none}}
+
+#planTopics{margin-bottom:16px}
+#planTopics label{display:block;font-size:14px;color:#a9bfd3;margin-bottom:6px}
+#planTopic{display:block;min-height:46px;width:100%;background:#0c1928;border:1px solid #2a3c50;border-radius:12px;color:#eff7ff;padding:8px 12px;font-size:16px}
+#topicPrompt{color:#bdd0df;font-size:14px;line-height:1.5;margin:8px 0 0}
+#topicPrompt:empty{display:none}
+
+.catalog-search{margin-bottom:12px}
+#planTopics{max-width:800px;margin:0 auto 16px}
+.plan-card:after{top:0;left:0;right:0;bottom:0;background:linear-gradient(0deg,#e6f5ff 0%,#e6f5ff 17%,transparent 32%)}
+.plan-thumb.utsav-thumb,.plan-thumb.platinum-thumb,.plan-thumb.lakshya-thumb{width:75%;height:67%;bottom:13%;right:-6%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28%)}
+.plan-thumb.utsav-thumb{width:61%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 50%);height:100%;bottom:0;right:-5%}
+.plan-card h2{max-width:60%;font-size:clamp(17px,4.2vw,25px);line-height:1.1}
+.plan-purpose{font-size:clamp(11px,3vw,14px)}
+.plan-purpose svg{width:15px}
+@media(max-width:759px){
+ .lic-agent-tools .hub.plan-catalog{padding-top:18px}
+ .catalog-header h1{padding-left:8px;font-size:26px}
+ .plan-card{padding:12px}
+ .plan-open{top:10px;right:10px}
+ .catalog-search input{padding-left:6px}
+}
+@media(max-width:359px){.plan-purpose svg{display:none}.plan-card{padding:10px}.plan-card h2{font-size:16px}}
+@supports not (aspect-ratio:1){
+ .plan-card{min-height:calc(50vw - 22px)}
+ .plan-purpose svg{margin-right:5px}
+ @media(min-width:760px){.plan-card{min-height:min(255px,calc((100vw - 92px)/3))}}
+}

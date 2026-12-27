@@ -87,7 +87,51 @@ loading all references or commissioning new assets for routine variants.
 
 ### Code-native 2.5D — standing animation and credit standard
 
-**Default to high-quality code-native 2.5D motion graphics.** Compose layered,
+**Default to hybrid painted artwork and native motion for narrative scenes.**
+Use LIC Diary Episode 01 (LIC_Diary_Hybrid.mp4) as the approved visual reference
+across future productions, including Modern Indian History and LIC. Match its
+warm, textured, realistic illustration, expressive faces, natural light and
+clear silhouettes. The reference establishes the look. Build more independent
+layers and poses than the original film used.
+
+**LIC Diary — recurring adviser identity and emotional continuity.**
+- Use the owner's approved recurring female adviser avatar in LIC Diary
+  and related LIC awareness/agent-service productions. Retrieve its illustrated
+  pose references from the authorized private asset library or owner-provided
+  avatar pack before generating new artwork. Do not substitute a generic male
+  or female agent or silently change the character's facial identity.
+- Use approachable modern professional clothes and appropriate expressions
+  in routine consultations. For bereavement and death-claim assistance,
+  change to subdued charcoal/navy professional attire, calm listening and
+  empathetic, serious expressions. No cheerful smile, celebratory gesture
+  or glamour pose while supporting a bereaved family; keep the closing
+  of that sequence quietly reassuring. Preserve the same identity.
+- Keep private likeness references and media out of Git, public site builds
+  and logs. If the authorized reference is unavailable, ask for the avatar
+  pack rather than inventing a replacement face. These instructions apply
+  equally to Claude, Codex and ChatGPT.
+
+- Frame slightly wider than the reference. Start conversations in a medium
+  two-shot with readable expressions, hands, chairs and enough of the room to
+  establish place. Use close-ups briefly for a telling detail or reaction.
+  For history, verify period, architecture, clothing and props. Present
+  reconstructed scenes as illustrations and preserve primary evidence.
+- Build a clean painted background (JPEG or PNG), separate furniture, one
+  transparent PNG per person per pose, movable objects and foreground occluders.
+  For two seated people, put chair backs behind each sitter and the appropriate
+  armrests and table edge in front. Match seat contact, shadows, scale and
+  eyelines. Keep the characters independently editable.
+- Prepare distinct poses for each active participant, such as listening,
+  leaning forward, pointing and settling back. Cut crisply to a new pose on
+  a spoken emphasis or reaction. Let the listener respond on a separate beat.
+  Register seated poses at the hips and preserve likeness, costume, lighting
+  and prop contact. Avoid rubbery warps, random swaps and camera-only action.
+- Use native code for timing, compositing, local motion, camera, effects and
+  transitions. Check a dialogue exchange at phone size and normal speed for
+  room context, believable gestures, drifting seats and incorrect overlaps.
+  Record layer order, pose assets and speech cues in the editable handoff.
+
+For code-native 2.5D motion graphics, compose layered,
 detailed 2D artwork with independently movable parts and spatial depth. Build
 component motion in editable SVG, Canvas, HTML/CSS/JavaScript or equivalent
 supported primitives; author on the existing timeline/HyperFrames workflow.
@@ -104,7 +148,7 @@ Use the following hierarchy; choose the first adequate level for the beat.
 1. **Evidence and orientation:** use verified map, artifact, portrait, photo or
    clean diagram when identity or reading is the point. Reveal it purposefully;
    a still hold may be correct. Use existing assets rather than redraw evidence.
-2. **Code-native 2.5D (normal moving scenes):** compose rich, editorial-quality
+2. **Hybrid illustration and code-native 2.5D:** compose rich, editorial-quality
    vector or painted details in distinct background, midground and foreground
    planes; use selective depth-aware parallax, independent objects and component
    paths, pivots, joints, masks, occlusion, coherent illumination and motion paths.
@@ -278,7 +322,12 @@ step at its spoken anchor. Plan progressive actions and motivated transitions
 inside each locked narration segment; do not settle for static slides or
 repetitive spins. Keep subtle meaningful motion through readable holds, with
 one primary focus, restrained support/ambient motion and clean coherent easing.
-Default to polished code-native 2.5D (layered detailed 2D artwork, depth-aware
+For story scenes including Modern Indian History, use the LIC Diary hybrid
+look: warm realistic painted artwork, slightly wider medium shots with room,
+hands and chairs visible. Separate the background, chairs, each person's
+transparent PNG poses, props and foreground. Switch registered poses crisply
+on speech and reaction beats. Keep seat contact and eyelines stable.
+Use native motion for the layers and code-native 2.5D where useful (depth-aware
 SVG/Canvas/HTML/CSS/JS motion, deterministic timeline frames and measured
 speech-synced kinetic typography). Animate the
 subject's articulated parts; avoid bulky primitives, crude cartoons and

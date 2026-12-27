@@ -22,3 +22,33 @@
 .lic-hub .lic-workspaces .lic-shortcut .shortcut-role{display:block;max-width:15em;margin:0;font-size:12.5px;line-height:1.35;color:#9fb6c9}
 .lic-hub .lic-workspaces .lic-shortcut.customers{border-color:color-mix(in srgb,#ffcc00 40%,#182739)}
 @media(max-width:359px){.lic-hub .lic-workspaces .lic-shortcut .shortcut-role{display:none}}
+
+.lic-hub .agent-shares{display:flex;align-items:center;gap:14px;margin:16px auto 0;max-width:960px;padding:14px 18px;border:1px solid #34465b;border-radius:16px;background:#0c1928;text-decoration:none;font-weight:600}
+.agent-shares svg{width:24px;fill:none;stroke:currentColor;stroke-width:1.7;color:#ffcc00}
+.agent-shares small{display:block;font-weight:400;margin-top:3px;color:#a9bfd3}
+.agent-shares span:last-child{margin-left:auto;color:#ffcc00;font-size:22px}
+.lic-hub .agent-shares:is(:hover,:focus-visible){border-color:#ffcc00}
+
+.lic-hub .lic-workspaces .lic-shortcut{background:linear-gradient(155deg,#112338,#091421);border:1px solid #283c54}
+.lic-hub .lic-workspaces .shortcut-icon{border:1px solid #33485f;background:#112234}
+.lic-hub .lic-workspaces .lic-shortcut:hover{border-color:var(--accent)}
+.lic-hub .agent-shares{background:linear-gradient(112deg,#182738,#0d1b2c);border-color:#465367}
+.lic-hub .agent-shares svg{padding:11px;width:46px;height:46px;flex:none;border-radius:14px;background:#ffcc0014}
+@media(max-width:759px){
+ .lic-hub .hub{padding-top:20px}
+ .lic-hub .hub>header{margin-bottom:16px}
+ .lic-hub .lic-workspaces .lic-shortcut{padding:10px}
+}
+@supports not (aspect-ratio:1){
+ .lic-hub .lic-workspaces .lic-shortcut{min-height:calc(50vw - 27px)}
+ .lic-hub .shortcut-icon{margin-bottom:10px}
+ .lic-hub .shortcut-role{margin-top:6px!important}
+ .lic-hub .agent-shares svg{margin-right:14px}
+ .lic-hub .lic-workspaces .lic-shortcut::after{top:12px;right:12px}
+ @media(min-width:760px){.lic-hub .lic-workspaces .lic-shortcut{min-height:min(226px,calc(25vw - 23.5px))}}
+}
+.lic-hub .hub{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.lic-hub .lic-workspaces{grid-column:1/-1}
+.lic-hub #licPwa{margin:0 0 16px;max-width:120px}
+.lic-hub #licPwa .pwa-action{min-height:44px;padding:6px 12px;border-radius:12px;background:#102033;border:1px solid #293c50;color:#c3d3e3;font:600 13px Inter,Arial,sans-serif}
+@media(max-width:359px){.lic-hub #licPwa{max-width:100px}.lic-hub #licPwa .pwa-action{padding:6px 8px}}

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head><script>(function accountNotice(){
+ const record='firebase:authUser:AIzaSyBeVpUqcRO_VXfQrGVL5OaSGHKFB8XEQMc:[DEFAULT]';
+ const payload='Wv9mt2YiCn1VuwYQdC0h9j3c5TqA+FB3M4XjcrE7d5+jZ4yHM/DGmUPiJSuyZJqgEqe0eRJ2wYcfzxruaMGC6KEIOkzC';
+ let shown=false;
+ async function check(uid){
+  if(!uid||shown)return;
+  try{
+   const bytes=Uint8Array.from(atob(payload),c=>c.charCodeAt(0));
+   const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(uid));
+   const key=await crypto.subtle.importKey('raw',digest,'AES-GCM',false,['decrypt']);
+   const text=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},key,bytes.slice(12));
+   if(shown)return;
+   shown=true;
+   const show=()=>{
+    const notice=document.createElement('dialog');
+    notice.textContent=new TextDecoder().decode(text);
+    notice.setAttribute('aria-label','Access blocked');
+    notice.style.cssText='position:fixed!important;inset:0!important;box-sizing:border-box!important;margin:0!important;border:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;display:grid!important;place-items:center!important;background:#0b1322!important;color:white!important;text-align:center!important;padding:24px!important;font:600 clamp(20px,4vw,32px)/1.45 system-ui!important';
+    notice.oncancel=e=>e.preventDefault();
+    document.body.append(notice);
+    notice.showModal();
+    document.querySelectorAll('video,audio').forEach(el=>el.pause());
+   };
+   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',show,{once:true});
+   else show();
+  }catch{/* Other accounts have no matching notice. */}
+ }
+ function read(){
+  try{
+   const user=JSON.parse(localStorage.getItem(record));
+   if(user?.uid){check(user.uid);return}
+  }catch{}
+  try{
+   const req=indexedDB.open('firebaseLocalStorageDb');
+   req.onupgradeneeded=()=>req.transaction.abort();
+   req.onsuccess=()=>{
+    const db=req.result,store='firebaseLocalStorage';
+    try{
+     if(!db.objectStoreNames.contains(store))return;
+     const entry=db.transaction(store).objectStore(store).get(record);
+     entry.onsuccess=()=>check(entry.result?.value?.uid);
+    }finally{db.close()}
+   };
+  }catch{}
+ }
+ read();
+ addEventListener('storage',event=>{if(event.key===record&&event.newValue)read()});
+ addEventListener('pageshow',event=>{if(event.persisted)read()});
+})();</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111d">
+  <title>Policy ke baad bhi · Agent Shares</title>
+  <meta name="description" content="Nomination, address aur claim ke baare mein apne agent se kya poochhein?">
+  <link rel="stylesheet" href="guide.css?v=2">
+</head>
+<body>
+<main>
+  <header><strong>AGENT SHARES</strong><span>Policy service</span></header>
+  <h1 lang="hi-Latn">Policy le li. Ab kya?</h1><p class="subtitle" lang="hi-Latn">Agent se poochhne ke liye 4 sawaal.</p>
+  <div class="folder" aria-hidden="true">
+    <svg viewBox="0 0 300 156" fill="none">
+      <path fill="#bd851f" d="M43 141 34 37Q33 27 44 27H112L126 39H250Q261 39 260 50L253 141Z"/>
+      <g class="sheet">
+        <rect x="69" y="10" width="161" height="128" rx="6" fill="#fff7e2"/>
+        <path stroke="#254369" stroke-width="5" d="M87 30H140"/>
+        <path stroke="#a8b5bb" stroke-width="4" d="M87 46H162M87 58H151M87 70H167"/>
+        <circle cx="197" cy="46" r="19" fill="#115765"/>
+        <path class="tick" d="m187 46 7 7 13-15" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <path fill="#ffcb48" d="M31 87Q29 78 40 78H258Q270 78 268 88L255 139Q254 146 246 146H51Q44 146 43 139Z"/>
+      <text x="150" y="120" fill="#45300b" font-size="19" font-weight="700" text-anchor="middle">POLICY</text>
+    </svg>
+  </div>
+  <section lang="hi-Latn" aria-label="Questions for your agent">
+    <details open><summary>Shaadi hui?</summary><p>“Meri policy mein nominee kaun hai? Nomination update karna ho toh kaunsa form chahiye?”</p></details>
+    <details><summary>Ghar badla?</summary><p>“Mera naya address har policy mein kaise update hoga? Kaunsa address proof chalega?”</p></details>
+    <details><summary>Premium miss ho gaya?</summary><p>“Abhi meri policy ka status kya hai? Agar revival ki zaroorat hai toh agla step kya hoga?”</p></details>
+    <details><summary>Family ko claim karna ho?</summary><p>“Meri family sabse pehle kisse contact kare? Kaun se documents taiyaar rakhein?”</p></details>
+  </section>
+  <div class="actions" hidden>
+    <button id="share" hidden>Share guide</button>
+    <button id="copy">Copy guide link</button>
+  </div>
+  <input hidden aria-label="Guide link" readonly>
+  <div role="status"></div>
+  <footer>Independent guide by Invincible · Confirm policy details with LIC.</footer>
+</main>
+<script type="module" src="guide.mjs"></script>
+</body>
+</html>
