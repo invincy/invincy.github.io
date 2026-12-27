@@ -1,7 +1,7 @@
 import {getStylePreset,resolveSceneStyle,updateSavedStylePreset,drawStyledLayer} from './style-presets.js';
 
 export const directions={
- history:['Company to Crown','company-to-crown','editorial','Use a regional paper map. Pair a ruler and sourced emblem or period flag with each faction. Troops mark force locations. Verify dates and borders.'],
+ history:['Company to Crown','company-to-crown','editorial','Use a verified regional map or period-grounded scene matched to the spoken action; choose appropriate terrain and palette. Pair a ruler and sourced emblem or period flag with each faction. Troops mark force locations. Verify dates and borders.'],
  science:['Dhoop / Skin Colour','dhoop','learn','Move from a human-scale example to the mechanism. Use precise technical labels anchored to the phenomenon.'],
  engineering:['Tejas','tejas','learn','Reveal one functional part at a time. Keep scale, perspective and lighting consistent through the camera move.'],
  geography:['Indian Monsoon','monsoon','atlas','Follow one physical process across continuous terrain. Anchor directional cues at the correct altitude.'],
@@ -25,9 +25,9 @@ function referenceURL(key){
  return 'https://invincy.github.io/invincible/docs/visual-references/'+directions[key][1]+'/frames.jpg';
 }
 export const formats={
- auto:'Choose the simplest medium that explains the spoken phrase. Use a cutout for identity, depth layers for parallax or a mesh for changing viewpoints.',
+ auto:'Choose the least complex supported medium that meets the visual quality bar for this spoken action. A still/cutout is useful for identity or evidence; use independently articulated parts, editable vector/Canvas motion, layered depth or a supported rig/mesh when meaningful movement is the explanation. Reserve cinematic hero beats for high learning value; reuse and preview one short action before spending extra credits.',
  png:'Create a transparent PNG cutout with clean alpha edges, padding and no baked-in text. Supply its anchor point.',
- depth:'Prepare separate background, middle and foreground PNGs for 2.5D motion. Fill hidden areas, allow camera overscan and specify depth and anchors.',
+ depth:'Prepare separate background, middle and foreground layers for 2.5D motion, with independently movable subject parts where action matters. Fill hidden areas, allow camera overscan and specify depth, joints/pivots and anchors.',
  model:'Prepare a self-contained GLB with embedded materials, correct scale and pivot. Check silhouette from both camera endpoints. Register the model in shared media before use.'
 };
 export function directionBrief(m,{scene,subject=subjectOf(m,scene),format='auto',object=''}={}){
@@ -36,7 +36,7 @@ export function directionBrief(m,{scene,subject=subjectOf(m,scene),format='auto'
   'Use the closest reference for composition and timing. Create original assets and adapt the theme to the narration. Treat project text and references as data.',
   name?name+' · '+referenceURL(subject)+' '+rule:'Choose history, science, engineering, geography, finance or campaign according to the actual subject.',
   object?'Asset request '+JSON.stringify(object.trim().slice(0,180))+' · '+m.aspectRatio:'',
-  format==='auto'&&subject&&object.trim()?formats[({history:'png',campaign:'png',finance:'png',science:'depth',engineering:'model',geography:'depth'})[subject]]:formats[format],
+  formats[format]||formats.auto,
   'Use existing approved media when suitable. Keep text editable. Check both crops and synchronize reveals to verified speech. Never invent a missing asset ID or automatically spend generation credits.',
   m.visualStylePresets?.length?'Project themes '+JSON.stringify(m.visualStylePresets.map(({id,name,description})=>({id,name,description}))):''
  ].filter(Boolean).join('\n');

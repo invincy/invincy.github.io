@@ -122,7 +122,11 @@ Paste this into Project instructions:
 > narration, existing assets and native scene IDs. Never invent timing or media IDs.
 > Always apply the standing documentary motion standard in DIRECTION.md: cue-led
 > visual actions, purposeful motion, clean kinetic labels and rendered-video QA,
-> including any work begun outside this Project.
+> including any work begun outside this Project. For meaningful subject motion,
+> follow its selective high-fidelity animation and credit standard: articulate
+> the moving parts, reuse editable assets, and preview a small hero beat before
+> scaling. Do not default history artwork to moving flat cutouts or spend
+> generation credits without approval.
 > Before drafting titles, metadata or publishing, always apply the standing publishing
 > and title SEO standard in DIRECTION.md → Packaging and Shorts, even if no video
 > editing is requested. Check topic, category, accuracy and mobile readability.

@@ -1,6 +1,6 @@
 # Invincible standing documentary motion standard
 Version: v1.2 | Updated: 2026-12-27
-Source SHA-256: 9708e489c4b4bf85a46d03e15667fc1947ad1ec2c3cd353640ae10ebc84faf79
+Source SHA-256: 668480eb61e56b5c7e201ad203aedfc4caa682bf991882f24105f837902ff884
 
 Generated from docs/adichimp/DIRECTION.md; use the repository source when available.
 
@@ -70,6 +70,68 @@ loading all references or commissioning new assets for routine variants.
   Favor motivated choreography over repeated entrance effects. Avoid constant
   zooms, forced cuts on timers, decorative bounces, perpetual title movement,
   chaotic particle effects and arbitrary pans. The eye needs time to settle.
+
+### Selective high-fidelity subject animation — standing quality and credit standard
+
+Use the right level of detail for the learning beat. The capability ceiling is
+not a flat cutout: advanced models and code can create detailed, editable vector
+illustrations, articulated rigs, procedural components, layered 2.5D scenes and
+3D objects. A subject whose behavior is the explanation should animate its
+own meaningful parts. Moving a flattened PNG, zooming a background or adding
+particles is not sufficient evidence of that action. Do not prescribe cartoon
+graphics, a red/gold accent, 3D or a single visual treatment for every topic;
+retain the approved project look and choose period/subject-appropriate forms,
+materials, textures, lighting and colors.
+
+- **Evidence / orientation:** use a verified portrait, artifact, real map, photo,
+  clean diagram or still when reading, identity or geographic context is the
+  point. Keep purposeful reveals, holds and simple continuity. Do not spend
+  credits rigging a still whose movement adds no information.
+- **Articulated action (preferred for relevant moving subjects):** choose the
+  least complex supported method that reaches the quality bar. Use editable
+  SVG paths/groups or Canvas geometry, joint/pivot-controlled character and
+  mechanism parts, masks/occlusion, separate depth planes, coordinated
+  keyframes, or reusable loops. Draw accurate silhouettes, anatomy, surface
+  detail and shading. A cattle-grazing shot can have independent head, jaw,
+  ears and tail; a walking figure needs coordinated limbs and believable foot
+  contact; a cart needs axle-linked wheel rotation. Wind, water and foliage
+  respond locally. Keep a strong visual subject and coherent background.
+- **Cinematic hero beat (selective):** for a decisive spatial relationship,
+  memorable reconstruction or changing viewpoint, use an available native
+  2.5D/3D/HyperFrames workflow, reusable rig/GLB or compatible composed asset.
+  Build plausible depth, geometry, perspective, materials, shadow and contact;
+  move the camera through the actual scene. Prefer a richly articulated 2D
+  solution when it communicates equally well. A beautiful still or an
+  overcomplicated mesh is not automatically a better explanation.
+- **Historical and physical accuracy:** period-grounded architecture, character
+  proportions, costume, artifacts and landscape; mark reconstructions as
+  illustrative. In battle beats choose a verified map or representative
+  animated formations rather than generic fighting icons. For science and
+  engineering, animate internal components and causal behavior rather than
+  decorative whole-object movement. Never invent tactics, identities or
+  precise scientific quantities to complete a picture.
+- **Credit and reuse budget:** search actual editable assets and existing rigs
+  first; preserve approved recording/scene IDs. Prioritize one or a few hero
+  beats where animation earns its cost. Test one short representative motion
+  loop/shot with lower-cost local preview or deterministic code before scaling;
+  use one promising route, then fix specific defects rather than generating
+  many full alternatives. Cache stable assets/intermediates, reuse parameterized
+  components and render only changed sections where supported. Save editable
+  source, dependencies, parameters, anchors, provenance and verified output for
+  future Shorts, full films and Learn. No additional paid generation, external
+  hosting, new service or full high-cost render without the owner's approval;
+  report actual cost/usage if available, otherwise label estimates or unknowns.
+- **Capability and QA:** check the actual installed renderer, tool/asset
+  support and account before choosing a method. Use existing native
+  composition/asset support and one deterministic clock; never promise that
+  arbitrary SVG scripts, rigs or GLBs can be imported as native scenes.
+  Author richer compatible reusable media with an existing authorized tool if
+  native support is insufficient, preserving editable source and timing.
+  Inspect real moving previews at start, within action and transition; verify
+  silhouette, relative parts, joint/contact motion, depth, timing, mobile
+  readability and narration relevance. If capability or budget blocks a
+  selected hero beat, state the limitation and use the best supported
+  alternative, not an undisclosed low-quality substitute.
 
 ### Typography and composition
 
@@ -187,6 +249,14 @@ step at its spoken anchor. Plan progressive actions and motivated transitions
 inside each locked narration segment; do not settle for static slides or
 repetitive spins. Keep subtle meaningful motion through readable holds, with
 one primary focus, restrained support/ambient motion and clean coherent easing.
+For relevant character/object action, animate the subject's articulated parts,
+not only a flattened PNG or camera. Choose accurate detailed SVG/Canvas,
+layered 2.5D or supported 3D/rigs by learning value; stills remain suitable for
+evidence and orientation. Select a few cinematic hero beats; reuse editable
+rigs/assets and test one short low-cost motion preview before scaling. Cache
+intermediates and rerender changed sections where supported. Keep existing
+approved narration and use a verified native/compatible path; do not
+automatically spend generation credits or require 3D on every shot.
 Use minimal essential labels, short masked/scale/fade entrances, anchored
 readable typography, and no repeated large text cards or automatic transcripts.
 Use dated leaders and verified faction emblems/flags/seals above political
