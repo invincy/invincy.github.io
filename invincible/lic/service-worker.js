@@ -1,5 +1,5 @@
 // LIC needs online data. Cache only a public offline explanation, never account content.
-const RELEASE = 'd3d6a54d1c192a4a1ffa';
+const RELEASE = '45f2ed3c1490d40226b0';
 const PREFIX = 'invincible-lic-offline-';
 const CACHE = PREFIX + RELEASE;
 const OFFLINE = '/invincible/lic/offline.html';
