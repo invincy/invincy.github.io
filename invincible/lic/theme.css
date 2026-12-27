@@ -1,0 +1,77 @@
+/* LIC workspace theme: LIC blue and yellow on a bright page. Load last, on LIC workspace pages only. */
+html.invincible-page-chrome,html{
+  color-scheme:light;background:#f1f7fe;
+  --lic-blue:#00529b;--lic-deep:#003f7d;--lic-yellow:#ffcc00;--lic-ink:#10294a;--lic-muted:#4c637d;--lic-line:#cfe0f1;
+  --ui-accent:#00529b;--ui-focus-ring:#0b6fd0;--app-canvas:#f1f7fe;--app-surface:#fff;--app-surface-raised:#fff;
+  --ui-border:#cfe0f1;--ui-text:#10294a;--ui-text-muted:#4c637d;
+  --nav-panel:#fff;--nav-line:#cfe0f1;--nav-accent:#00529b;--nav-text:#fff;--nav-muted:#4c637d;
+  --surface:#fff;--ink:#10294a;
+}
+html.invincible-page-chrome body,body{background:transparent!important;color:var(--lic-ink)}
+/* A calm sky instead of the app's dark circuit. */
+html .dashboard-backdrop{background:linear-gradient(180deg,#dcecfc 0,#f1f7fe 340px,#f6faff 100%)!important;box-shadow:none!important}
+html .dashboard-backdrop svg{display:none!important}
+
+/* Top bar */
+html.invincible-page-chrome .global-nav,.global-nav{background:linear-gradient(100deg,#003f7d,#00529b 55%,#0a69bd)!important;border-bottom:3px solid var(--lic-yellow);box-shadow:0 4px 16px #003f7d26;color:#fff}
+.global-nav .mobile-page-name{color:#d5e8fb}
+.global-nav .nav-mark{border-radius:10px}
+
+/* Bottom menu */
+html.invincible-page-chrome :is(.desktop-nav,.mobile-tabbar){background:#fff!important;border-color:var(--lic-line)!important;box-shadow:0 -6px 22px #003f7d14;scrollbar-color:#b6cde4 #fff}
+html :is(.desktop-nav,.mobile-tabbar) :is(.app-nav-link,.mobile-more-trigger){color:#4f6782}
+html .desktop-nav .app-nav-link:is(:hover,:focus-visible){color:var(--lic-blue);background:#eaf3fd;border-color:#c5daf0}
+html.invincible-page-chrome :is(.desktop-nav,.mobile-tabbar) [data-page="dashboard"]{color:var(--lic-blue);background:transparent}
+html.invincible-page-chrome .desktop-nav [data-page="dashboard"]{background:#fff}
+html :is(.desktop-nav .app-nav-link[aria-current=page],.mobile-tabbar .app-nav-link[aria-current=page],.mobile-more-trigger.is-current){color:var(--lic-blue);background:#e6f1fc;border-color:transparent;box-shadow:none}
+html :is(.mobile-tabbar .app-nav-link[aria-current=page],.mobile-more-trigger.is-current)::before{background:var(--lic-yellow);box-shadow:none;height:3px}
+
+/* More sheet */
+.app-more-sheet{color:var(--lic-ink);background:#fff;border-color:var(--lic-line);box-shadow:0 24px 70px #002a5740}
+.app-more-sheet::backdrop{background:#06254a80}
+.more-sheet-grip{background:#c3d6ea}
+.more-sheet-head span{color:var(--lic-blue)}
+:is(.more-sheet-head h2,.tab-customizer-copy h3){color:var(--lic-ink)}
+.more-sheet-close{color:var(--lic-blue);background:#eef5fd}
+.more-sheet-grid .app-nav-link,.customize-tabs-trigger,.tab-choice{color:var(--lic-ink);background:#f4f9ff;border-color:var(--lic-line)}
+.more-sheet-grid .app-nav-link .app-nav-icon{color:var(--lic-blue)}
+.more-sheet-grid .app-nav-link[aria-current=page],.tab-choice.is-selected{color:var(--lic-deep);background:#e1eefb;border-color:#8bb8e2;box-shadow:none}
+:is(.customize-tabs-trigger small,.tab-customizer-copy p,.tab-choice-count,.tab-customizer-cancel){color:var(--lic-muted)}
+.tab-choice b{color:#6a829c;background:#e4eef8}.tab-choice.is-selected b,.tab-customizer-save{color:#fff;background:var(--lic-blue)}
+
+/* Shared pieces of the workspace pages */
+.primary,.button.primary,.primary:hover:enabled{background:var(--lic-yellow);border-color:var(--lic-yellow);color:#14294a}
+.primary:hover:enabled,.button.primary:hover{background:#ffd633;border-color:#ffd633}
+html.invincible-page-chrome :is(button,a,input,select,textarea,summary):focus-visible{outline:3px solid #0b6fd0;outline-offset:3px}
+.global-nav a:focus-visible,.global-nav button:focus-visible{outline-color:var(--lic-yellow)!important}
+:is(input,textarea)::placeholder{color:#64798f;opacity:1}
+.eyebrow{color:var(--lic-blue)}
+.back{color:var(--lic-blue)}
+
+/* Account menu and settings opened from an LIC page */
+html .inv-account .inv-profile{color:#003f7d;border-color:#fff;background:var(--lic-yellow)}
+html .inv-account-options,html .inv-settings{color:var(--lic-ink);background:#fff;border-color:var(--lic-line);box-shadow:0 18px 50px #002a5740}
+html .inv-account-options button,html .inv-settings button,html .inv-motion select{color:var(--lic-ink);background:#f4f9ff;border-color:var(--lic-line)}
+html :is(.inv-account-options small,.inv-settings p,.inv-settings small){color:var(--lic-muted)}
+html .inv-settings .inv-update-status{color:var(--lic-ink)}
+html .inv-account-status{color:#a32a1c}
+html .inv-settings section{border-color:var(--lic-line)}
+html .inv-settings .inv-apply-update{color:#14294a;background:var(--lic-yellow);border-color:var(--lic-yellow)}
+html .inv-theme-options [aria-pressed="true"]{color:var(--lic-deep);background:#e1eefb;border-color:#00529b}
+html .inv-settings::backdrop{background:#06254a99}
+
+/* Plan calculators: share button, share dialog and the "next step" panel */
+html .lic-share-trigger{color:#14294a;background:var(--lic-yellow);border-color:var(--lic-yellow)}
+html .lic-share-dialog{color:var(--lic-ink);background:#fff;border-color:var(--lic-line)}
+html .lic-share-dialog::backdrop{background:#06254a99}
+html :is(.lic-share-dialog h2,.lic-share-preview){color:var(--lic-deep)}
+html .lic-share-close,html .lic-share-form :is(input,select){color:var(--lic-ink);background:#f4f9ff;border-color:#b9d2ea}
+html .lic-share-note{color:var(--lic-muted)}
+html .lic-share-error{color:#a32a1c}
+html .plan-share-tools{background:#fff;border-color:var(--lic-line)}
+html .plan-share-actions button{color:#14294a;background:var(--lic-yellow);border-color:var(--lic-yellow)}
+html :is(.plan-share-note,.plan-share-status,.plan-share-manual,.shared-plan-details){color:var(--lic-muted)}
+html .plan-share-manual input{color:var(--lic-ink);background:#f4f9ff;border-color:#b9d2ea}
+html .shared-plan-heading{color:var(--lic-deep)}
+html .bima-explore-entry{--ex-muted:#dcebfa;--ex-blue:#ffdb4d;color:#fff;background:linear-gradient(110deg,#003f7d,#0a69bd)}
+html .bima-explore-entry .explore-trigger{color:#14294a;background:var(--lic-yellow);border-color:var(--lic-yellow)}

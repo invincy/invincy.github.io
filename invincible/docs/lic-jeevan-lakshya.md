@@ -51,7 +51,7 @@ The death schedule assumes death just before the selected anniversary within tha
 | `docs/code-review.md` | Recorded completed work, verification and remaining limits. |
 | `docs/lic-jeevan-lakshya.md` | This implementation and verification record. |
 
-The migrated `plan.css`, unused `visual.css` and all 14 image/logo assets are retained without content changes. The empty migrated audio folder contains no recordings; narration uses browser speech. No Bima Platinum product files, Firebase paths/rules, shared navigation registry, React source or generated deployment assets were changed. A full build regenerated equivalent assets; line-ending-only output changes were restored.
+The migrated `plan.css` is retained. The unused `visual.css` and PNG originals that nothing used were removed on 27 December 2026. The Presentation Builder sample still uses the goal PNGs. The empty migrated audio folder contains no recordings; narration uses browser speech. No Bima Platinum product files, Firebase paths/rules, shared navigation registry, React source or generated deployment assets were changed. A full build regenerated equivalent assets; line-ending-only output changes were restored.
 
 ## Verification
 

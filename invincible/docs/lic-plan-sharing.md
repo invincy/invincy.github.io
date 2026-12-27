@@ -212,3 +212,9 @@ To add an episode: encode 1080x1920 H.264/AAC at about 15 MB, under 90 seconds, 
 faststart. Add its poster (540x960), preview card (1200x630), `<episode>/index.html`
 and an `.episode` card, then list each file in `scripts/account-files.json`. Give a
 replacement video a new file name so phones do not reuse the old one.
+
+## LIC theme
+
+`lic/theme.css` is the shared look for the LIC workspace pages: LIC blue and yellow on a bright page.
+Load it last on workspace pages and calculators. `lic/diary/` and `lic/share/` carry the same colours in
+their own small stylesheets. English words inside Hindi text are blue on light pages.

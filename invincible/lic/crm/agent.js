@@ -424,7 +424,7 @@ function followRow(f){
 function taskCell(f){
  const linked=rows('customers').find(c=>c.id===f.customerId)?.name;
  const l=f.lead,who=assignee(data.workspace,f.assignedUid,user.uid),accent=tab==='Leads'&&f.createdByUid?person(f.createdByUid):who;
- return '<article class="card" style="border-inline-start:3px solid '+accent.color+';background:linear-gradient('+accent.color+'10,'+accent.color+'10),#0b1b2c;overflow-wrap:anywhere">'+
+ return '<article class="card" style="border-inline-start:3px solid '+accent.color+';background:linear-gradient('+accent.color+'10,'+accent.color+'10),#fff;overflow-wrap:anywhere">'+
  (f.assignedUid?byline('Assigned to',f.assignedUid):'Unassigned')+' · '+esc(l?.stage||f.status)+
  '<h3>'+esc(l?.name||f.nextAction||f.category)+'</h3><p>'+esc([l?.phone,l?.need,l?.plan,linked!==l?.name?linked:''].filter(Boolean).join(' · '))+'</p>'+
  (validCampaignDay(f.campaignDay)?'<p class="muted">Gujarati campaign · Day '+f.campaignDay+'</p>':'')+authors(f)+response(f)+'<strong>'+esc(f.status==='Completed'?'Completed':f.due+(f.dueTime?' '+f.dueTime:'')+' · '+(l?f.nextAction:f.category))+'</strong>'+
