@@ -7,6 +7,30 @@ const palettes=[
 ];
 // Each row of art.webp holds payment, stop, income, booster, benefit and family.
 export function render(canvas,p,budget,theme=0,art=null){
+ // Every export uses these same measured drawing commands. Reject broken
+ // anchors before a preview can become a shareable image.
+ const tracks=[],arrows=[],icons=[],stops=[];
+ function requireLayout(valid){if(!valid)throw new Error('Invalid LIC flyer layout')}
+ function check(){
+  requireLayout(tracks.length>0&&arrows.length>0);
+  for(const {x,y} of stops)requireLayout(icons.some(i=>i.id===1&&i.x===x&&i.y<y&&y-i.y<=145));
+  if(p.story){
+   requireLayout(tracks.length===p.story.lines.length);
+   for(const [j,r] of p.story.lines.entries()){
+    const line=tracks[j];
+    if(r.died)requireLayout(stops.some(s=>s.y===line.y));
+    if(!r.lifetime)requireLayout(arrows.some(a=>a.x===line.end&&a.y>line.y&&a.y<line.y+160&&a.h>=100));
+   }
+  }else{
+   requireLayout(arrows.filter(a=>a.color===blue).length===p.ppt);
+   if(p.id==='term')requireLayout(arrows.some(a=>a.x===tracks.at(-1).end&&a.h>=200));
+  }
+  if(p.id==='family'&&(!p.story||p.story.lines.length===1)){
+   const end=tracks.at(-1).end;
+   const payout=arrows.find(a=>a.x===end&&a.h>=190);
+   requireLayout(payout&&icons.some(i=>i.id===4&&i.x===end&&i.y-i.w/2>payout.y+payout.h));
+  }
+ }
  const g=canvas.getContext('2d'),[base,end,ink,blue,green,rust]=palettes[theme];
  const flex=p.id==='flexi',stop=p.age+p.ppt,night=theme===1,lagoon=theme===2;
  const family=p.id==='family',regular=p.id==='regular',special=family||regular||flex;
@@ -18,6 +42,7 @@ export function render(canvas,p,budget,theme=0,art=null){
  bg.addColorStop(0,base);bg.addColorStop(1,end);
  g.fillStyle=bg;g.fillRect(0,0,1200,1680);
  function text(s,x,y,size,color=ink,max=1080,align='left',font='system-ui'){
+  requireLayout(Number.isFinite(x+y+size+max)&&x>=0&&x<=1200&&y>=size&&y<=1680&&!/undefined|NaN|Infinity/.test(s));
   g.font='700 '+size+'px '+font+', "Noto Sans Gujarati", sans-serif';
   g.fillStyle=color;g.textAlign=align;g.fillText(String(s),x,y,max);
  }
@@ -27,6 +52,8 @@ export function render(canvas,p,budget,theme=0,art=null){
   g.closePath();g.fillStyle=c;g.fill();
  }
  function down(x,y,h,w,c){
+  requireLayout(h>0&&w>0&&x-w*.86>=0&&x+w*.86<=1200&&y>=0&&y+h<=1680);
+  arrows.push({x,y,h,color:c});
   const b=y+h,a=b-Math.min(h*.43,w*.74);
   shape([[x-w/2,y],[x+w/2,y],[x+w/2,a],[x+w*.86,a],[x,b],[x-w*.86,a],[x-w/2,a]],c);
  }
@@ -35,10 +62,16 @@ export function render(canvas,p,budget,theme=0,art=null){
   for(let i=0;i<n;i++)down(x+i*step,y,63,Math.min(13,step*.42),c);
  }
  function axis(y,xs,c=ink){
+  requireLayout(xs.every((v,i)=>v>=0&&v<=1200&&(!i||v>=xs[i-1])));
+  tracks.push({y,end:xs.at(-1)});
   g.fillStyle=c;g.fillRect(xs[0],y-2,xs.at(-1)-xs[0],4);
   for(const x of xs){g.beginPath();g.arc(x,y,10,0,Math.PI*2);g.fill()}
  }
  function icon(i,x,y,w){
+  if(i!==5){
+   requireLayout(x-w/2>=0&&x+w/2<=1200&&y-w/2>=0&&y+w/2<=1680);
+   icons.push({id:i,x,y,w});
+  }
   if(art)g.drawImage(art,i*360,(i===1&&night?2:theme)*360,360,360,x-w/2,y-w/2,w,w);
  }
  function shield(x,y,k,edge){
@@ -88,6 +121,7 @@ export function render(canvas,p,budget,theme=0,art=null){
    for(let j=0;j<r.paid;j++)down(start+j*step,y-52,43,Math.min(11,step*.34),blue);
    if(r.died){
     g.fillStyle=rust;g.fillRect(halt-2,y-66,4,65);
+    stops.push({x:halt,y});
     icon(1,halt,y-89,74);
    }
    if(r.died)marker(hit,y);
@@ -117,6 +151,7 @@ export function render(canvas,p,budget,theme=0,art=null){
    text('ઉંમર '+q.age+' વર્ષ   •   મૂળ વીમો '+rs(q.bsa)+'   •   PPT '+q.ppt+' વર્ષ',65,516,35,ink,1068);
    const labelX=Math.min(954,Math.max(last,260));
    mid(early?'અહીં પ્રીમિયમ બંધ':'વર્ષ '+q.ppt+' • પ્રીમિયમ પૂરું',labelX,610,37,rust,380);
+   stops.push({x:last,y});
    icon(1,last,693,125);
    g.fillStyle=rust;g.fillRect(last-2,754,4,y-754);
    axis(y,[left,last,r.component?hit:right]);
@@ -154,7 +189,7 @@ export function render(canvas,p,budget,theme=0,art=null){
   g.fillStyle=accent;g.fillRect(64,1521,1072,2);
   text(accident?'DAB સહિત કોઈ રાઇડરનો લાભ કે ખર્ચ સામેલ નથી.':p.riders?p.riders+' સામેલ નથી • LIC પાસે તપાસો.':'માત્ર મૂળ પ્લાન • રાઇડર, લોન અને વધારાના ચાર્જ સિવાય',64,1581,32,rust,1072);
   text('સૂચક ઉદાહરણ • બધી પૉલિસી ચાલુ હોવી જરૂરી • અંતિમ લાભ અને પાત્રતા LIC પાસે તપાસો.',64,1636,28,ink,1072);
-  return;
+  check();return;
  }
  const first=flex?p.startAge:stop;
  if(lagoon){
@@ -268,4 +303,5 @@ export function render(canvas,p,budget,theme=0,art=null){
  g.fillStyle=ink;g.fillRect(60,1560,1080,1);
  text((p.gap>0?'બજેટ '+rs(budget)+' કરતાં '+rs(p.gap)+' વધુ દર મહિને • ':'')+(p.indicative?'સૂચક દર • ':'')+'અંતિમ ક્વોટ LIC પાસેથી લો.',60,1606,30,p.gap>0?rust:ink);
  text(p.riders?'માત્ર મૂળ પ્લાન • '+p.riders+' સામેલ નથી • પાત્રતા અને વધારાનું પ્રીમિયમ LIC પાસે તપાસો':'ઉદાહરણ માત્ર • પૉલિસી ચાલુ હોવી જરૂરી • વધારાના ચાર્જ અને રાઇડર સામેલ નથી',60,1652,28);
+ check();
 }

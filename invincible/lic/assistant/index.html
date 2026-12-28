@@ -81,6 +81,14 @@
 #pair{width:21px;min-height:21px;margin:0}
 #storyNote{font-weight:600;color:#0756a5}
 #storyForm select{font-size:15px}
+#bundle label{display:flex;gap:9px;align-items:center;min-height:44px;font-size:15px}
+#bundle input{width:20px;min-height:20px;margin:0;flex:none}
+#answers,#choiceText{white-space:pre-line;overflow-wrap:anywhere}
+#answers{color:#124d42}
+#batchImages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#batchImages img{width:100%;display:block}
+#batchImages a{font-size:13px;overflow-wrap:anywhere}
+#bundle{border-block:1px solid #c6d7e6;padding-block:8px}
 </style></head><body><main>
 <nav><a href="../">← LIC</a><button id="reset" class="quiet">નવો ગ્રાહક ↻</button></nav>
 <h1>LIC Assistant</h1><a href="?demo=family" target="_blank" rel="noopener">જીવનસાથી ડેમો ↗</a>
@@ -92,6 +100,8 @@
 <p class="muted">ફક્ત જરૂરી મેસેજ રાખો. ફોટો તમારા ઉપકરણ પર જ વાંચવામાં આવે છે. પહેલી વાર ભાષાની ફાઇલો ડાઉનલોડ થશે.</p>
 <small id="reader"></small><p role="status" id="status">ઉંમર કે બજેટ ન લખ્યું હોય તો નીચે ભરો.</p>
 <p id="ai" role="status" class="muted"></p><a href="../../ai/access/" id="login" hidden target="_blank" rel="noopener">AI sign-in</a>
+<label>ગ્રાહકનો પ્રશ્ન · વૈકલ્પિક<input id="question" placeholder="Maturity શું છે? ADAB? Retirement?" maxlength="450"></label>
+<p id="answers" role="status"></p><button id="copyAnswer" class="quiet" hidden>જવાબ કૉપી કરો</button><small id="copyNote"></small>
 <form id="details" autocomplete="off">
 <div class="fields">
 <label>હાલની ઉંમર (18–65)<input id="age" type="number" inputmode="numeric" min="18" max="65" required placeholder="વર્ષ"></label>
@@ -119,6 +129,15 @@
 <p id="market"></p><p>માત્ર માહિતી • બજારનું જોખમ છે. વળતરની ખાતરી નથી. પ્રથમ 5 વર્ષ ઉપાડ નહીં. આ વિકલ્પ માટે ગણતરી કે ક્વોટ નથી.</p></aside>
 <p id="warning"></p><p id="reason"></p>
 <details><summary>ગણતરી અને ધારણાઓ</summary><p id="numbers"></p></details>
+<details id="bundle"><summary>એક કે વધુ પ્લાનના ફ્લાયર બનાવો</summary>
+<small>અલગ વિકલ્પો • સંયુક્ત પૉલિસી નહીં. એક જ 771નો Regular અથવા Flexi વિકલ્પ પસંદ થાય છે.</small>
+<div class="row"><button id="suggest">સૂચવેલા</button><button id="allPlans">બધા ઉપલબ્ધ</button></div>
+<div id="planList"></div><p id="choiceText"></p><button id="copyPlans" class="quiet">સરખામણી કૉપી કરો</button><small id="copyPlansNote"></small>
+<label><input type="checkbox" id="allThemes">ત્રણેય ડિઝાઇન</label>
+<small>સામાન્ય પૉલિસી સમયરેખા • નીચે પસંદ કરેલો રંગ અને PNG/JPG ફોર્મેટ. અલગ પ્લાનના અંદાજ ચકાસો.</small>
+<button id="generate" class="primary">ફ્લાયર બનાવો</button>
+<p id="batchStatus" role="status"></p><div id="batchImages"></div>
+<a id="zip" hidden download="LIC-options.zip">ZIP ડાઉનલોડ</a></details>
 <h2>તમારા 3 ફ્લાયર</h2>
 <form id="storyForm" autocomplete="off">
 <label class="airow"><input id="pair" type="checkbox">જીવનસાથી · બે પૉલિસી સાથે જુઓ</label>
@@ -142,4 +161,4 @@
 <div class="row"><a id="save" hidden class="primary" download>PNG ડાઉનલોડ</a><button id="share" disabled hidden>Share</button></div><p id="notice" role="status"></p>
 <img id="preview" hidden style="width:100%" alt="Save image"></div></section>
 <footer>ત્રણ કેલ્ક્યુલેટર પર આધારિત ઉદાહરણ • વ્યક્તિગત સલાહ કે અધિકૃત ક્વોટ નથી.<br><a href="../jeevan-lakshya/calculator.html">733 Calculator</a><a href="../bima-platinum/calculator.html">770 Calculator</a><a href="../jeevan-utsav/">771 Life Reserve</a><a href="../agent/">All plans</a></footer>
-</main><script type="module" src="app.mjs?v=8"></script></body></html>
+</main><script type="module" src="app.mjs?v=9"></script></body></html>

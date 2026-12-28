@@ -5,9 +5,11 @@ const signals={
  flexi:/flexi|utsav|ઉત્સવ|lifelong|life long|lifetime|whole life|આજીવન|જીવનભર|आजीवन/,
  term:/platinum|પ્લેટિનમ|booster|બૂસ્ટર/,
  accident:/accident|અકસ્માત|દુર્ઘટના|\bdab\b|दुर्घटना/,
- couple:/husband|wife|spouse|couple|પત્ની|પતિ|જીવનસાથી|પતિ પત્ની|पति|पत्नी/,
+ rider:/\b(?:adab|ad[ &]*db|dab|rider|disability)\b|રાઇડર|અશક્તતા/,
+ couple:/husband (?:and|&) wife|wife (?:and|&) husband|both (?:of us|spouses)|couple|joint life|પતિ અને પત્ની|પતિ પત્ની|पति और पत्नी/,
+ spouse:/husband|wife|spouse|પત્ની|પતિ|જીવનસાથી|पति|पत्नी/,
  family:/lakshya|લક્ષ્ય પ્લાન|child|daughter|son['’]s|education|school|marriage|family|પરિવાર|બાળક|દીકરી|લગ્ન|બાળકો|બાળકના|बच्च|परिवार|dikri|dikra/,
- maturity:/maturity|મેચ્યોરિટી|એકસાથે|lump.?sum|एकमुश्त/,
+ maturity:/maturity|maturiti|મેચ્યુરિટી|મેચ્યોરિટી|મેચ્યોરિટી|એકસાથે|lump.?sum|एकमुश्त/,
  income:/regular income|annual income|yearly income|દર વર્ષે|નિયમિત આવક|પેન્શન|pension|हर साल|हर वर्ष/,
  retirement:/retir|નિવૃત્તિ|रिटायर/,
  death:/death|\bdies?\b|passed away|passes away|મૃત્યુ|અવસાન|मृत्यु/,
@@ -26,7 +28,7 @@ export function goalsFor(lines){
  const goals=[];
  if(all.includes('immediate')||all.includes('cash'))goals.push('cash');
  for(const s of all){
-  const g=({couple:'family',accident:'family',death:'family',term:'term',family:'family',flexi:'flexi',maturity:'maturity',income:'income',retirement:'retirement',growth:'growth'})[s];
+  const g=({spouse:'family',couple:'family',accident:'family',death:'family',term:'term',family:'family',flexi:'flexi',maturity:'maturity',income:'income',retirement:'retirement',growth:'growth'})[s];
   if(g&&!goals.includes(g))goals.push(g);
  }
  return goals;
@@ -46,7 +48,7 @@ export function storyChoices(lines){
 export function requestFor(lines,plans){
  const allowed=goalsFor(lines);
  const options=plans.map(p=>({plan:p.id,cost:p.tier,target:p.end===p.target,indicative:p.indicative===true}));
- return `LIC Assistant v1. Classify insurance intent only. No tools, app reads, actions or financial advice. Evidence is a sequence of concepts grouped by sentence. Resolve multiple needs using priority and negation. Never assume missing details. Do not infer instant access from Flexi. Family after death differs from survival income. A retirement lump sum differs from recurring income. Growth is not a guaranteed return. Compare the provided options only. family=733 conditional family benefit, term=770 scheduled income and maturity, flexi=771 delayed reserve, regular=771 regular income. Base is within budget. Lower costs less than 70%. Stretch is optional above budget up to 130%, never assumed affordable. Outside cannot be shortlisted. Keep explicit withdrawal needs among the two goals, even alongside retirement and family. Growth plus safety is a trade-off. Never suggest that an insurance reserve or a market-linked product supplies immediate liquidity. Use only allowed goals, strongest first. Return ONLY JSON {"goals":["primary","secondary"],"shortlist":["plan id"],"story":"one allowed story"}. Choose a flyer focus from ${JSON.stringify(storyChoices(lines))}. accident=accidental death question, first=insured death, couple=ask for separate spouse policy, survive=normal journey. Never infer spouse age or rider coverage. Use up to two distinct goals and up to two distinct matching base, lower or stretch plan IDs. Use empty arrays if uncertain. No amounts or prose.
+ return `LIC Assistant v1. Classify insurance intent only. No tools, app reads, actions or financial advice. Evidence is a sequence of concepts grouped by sentence. Resolve multiple needs using priority and negation. Never assume missing details. Do not infer instant access from Flexi. Family after death differs from survival income. A retirement lump sum differs from recurring income. Growth is not a guaranteed return. Compare the provided options only. Plan rules ${JSON.stringify(guide)}. For retirement compare term with regular or flexi where eligible. For maturity distinguish maturity from reserve. A rider question does not establish that cover exists. A spouse alone is one life unless both are explicitly requested. Never write flyer text or coordinates. Base is within budget. Lower costs less than 70%. Stretch is optional above budget up to 130%, never assumed affordable. Outside cannot be shortlisted. Keep explicit withdrawal needs among the two goals, even alongside retirement and family. Growth plus safety is a trade-off. Never suggest that an insurance reserve or a market-linked product supplies immediate liquidity. Use only allowed goals, strongest first. Return ONLY JSON {"goals":["primary","secondary"],"shortlist":["plan id"],"story":"one allowed story"}. Choose a flyer focus from ${JSON.stringify(storyChoices(lines))}. accident=accidental death question, first=insured death, couple=ask for separate spouse policy, survive=normal journey. Never infer spouse age or rider coverage. Use up to two distinct goals and up to two distinct matching base, lower or stretch plan IDs. Use empty arrays if uncertain. No amounts or prose.
 Evidence ${JSON.stringify(lines)}
 Allowed goals ${JSON.stringify(allowed)}
 Options ${JSON.stringify(options)}`;
@@ -74,4 +76,40 @@ export async function cloudReview(lines,plans,current){
   message:requestFor(lines,plans),conversationId:'lic_'+crypto.randomUUID()
  });
  if(current()&&auth.currentUser?.uid===uid)return parseAdvice(response.data,lines,plans);
+}
+
+// Reviewed product vocabulary. Never let model text supply prices, coordinates,
+// rider entitlement or a new product. Keep option IDs aligned with compare().
+export const guide={
+ term:'770 Bima Platinum: limited pay, annual survival income up to the year before maturity, booster and maturity. No lifetime income.',
+ family:'733 Jeevan Lakshya: maturity plus possible bonuses. Annual income applies on qualifying death, not during normal survival. A child goal does not establish nomination.',
+ regular:'771 Jeevan Utsav Regular: annual survival income for life from the eligible year, no maturity.',
+ flexi:'771 Jeevan Utsav Flexi: deferred annual income, limited access to accumulated benefits only, no maturity.'
+};
+export function topics(lines){
+ const tags=lines.filter(l=>!l.includes('negative')).flat();
+ return ['rider','maturity','retirement','death','cash'].filter(t=>tags.includes(t));
+}
+export const glossary={
+ rider:'ADAB / AD&DB વિશે પૂછ્યું છે? LIC’s Accidental Death and Disability Benefit Rider વધારાના પ્રીમિયમે મળે છે. શરતો મુજબ અકસ્માતે મૃત્યુમાં વધારાની રકમ અને પાત્ર કાયમી સંપૂર્ણ અશક્તતામાં હપ્તા તથા પ્રીમિયમમાં છૂટ મળી શકે. Accident Benefit Rider અલગ છે. સાચું નામ અને કવર LIC પાસે તપાસો. અહીં રાઇડરનો ખર્ચ કે લાભ ગણ્યો નથી.',
+ maturity:'Maturity એટલે વીમાધારક મુદતના અંતે જીવિત હોય ત્યારે શરતો મુજબ મળતી રકમ. પ્રીમિયમ પૂરું થાય અને પૉલિસી પૂરી થાય એ તારીખો અલગ હોઈ શકે. 770 અને 733માં મેચ્યોરિટી છે. 771માં નથી.',
+ retirement:'નિવૃત્તિ માટે આવક ક્યારથી અને ક્યાં સુધી મળે તે જુઓ. 770માં મર્યાદિત આવક અને મેચ્યોરિટી છે. 771 Regularમાં આજીવન આવક અને Flexiમાં આવક જમા રાખવાનો વિકલ્પ છે.',
+ death:'મૃત્યુ લાભ માટે વીમાધારક, પૉલિસી વર્ષ અને પૉલિસીની સ્થિતિ જરૂરી છે. નીચે અવસાનનું વર્ષ પસંદ કરો. નોમિનીની વિગતો પૉલિસીમાં તપાસો.',
+ cash:'જરૂર પડે ત્યારે આખી રકમ તરત મળે એવી ખાતરી નથી. 771 Flexiમાં આવક જમા થયા પછી જ નિયમો મુજબ ઉપાડ થાય.'
+};
+export function answer(p,topic,money){
+ if(topic==='rider')return glossary.rider;
+ if(topic==='maturity'){
+  if(p.id==='term')return p.end+' વર્ષે '+money(p.maturity)+' મેચ્યોરિટી (GA સહિત). અગાઉની આવક અને બૂસ્ટર અલગ છે.';
+  if(p.id==='family')return p.end+' વર્ષે મૂળ મેચ્યોરિટી '+money(p.guaranteedMaturity)+' + લાગુ બોનસ. બોનસની ખાતરી નથી.';
+  return 'મેચ્યોરિટી નથી. '+(p.id==='regular'?'વાર્ષિક આવક મળે છે.':'જમા Flexi રકમ મેચ્યોરિટી નથી.');
+ }
+ if(topic==='retirement'){
+  if(p.id==='term')return (p.age+p.ppt)+' થી '+(p.end-1)+' વર્ષે દર વર્ષે '+money(p.regular)+' • '+p.end+' વર્ષે '+money(p.maturity)+' મેચ્યોરિટી.';
+  if(p.id==='family')return answer(p,'maturity',money)+' જીવિત હોવા પર નિયમિત આવક નથી.';
+  return p.startAge+' વર્ષથી દર વર્ષે '+money(p.annualIncome)+(p.id==='regular'?' આજીવન આવક.':' Flexiમાં જમા. ઉપાડ શરતો મુજબ.')+' મેચ્યોરિટી નથી.';
+ }
+ if(topic==='cash')return p.id==='flexi'?p.startAge+' વર્ષથી જમા થતી રકમમાંથી પૉલિસી વર્ષમાં એક વાર 75% સુધી ઉપાડ.':'Flexi રિઝર્વ નથી. લોન કે સરન્ડરની શરતો અલગ તપાસો.';
+ if(topic==='death')return p.id==='family'?'પાત્ર વર્ષગાંઠે '+money(p.annualIncome)+' અને મૂળ મુદતે '+money(p.deathMaturity)+'ની લાભ રચના. અંતિમ ગણતરી LIC પાસે તપાસો.':'મૃત્યુ વીમા રકમ સાથે જમા થયેલા GA'+(p.id==='flexi'?' અને બાકી Flexi રકમ':'')+'. અંતિમ દાવો LIC પાસે તપાસો.';
+ return '';
 }

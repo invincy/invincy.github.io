@@ -1,5 +1,5 @@
 import {computePlan,eligibleTerms} from '../jeevan-lakshya/benefits.mjs';
-import {evidence,localGoal} from './insight.mjs?v=7';
+import {evidence,localGoal} from './insight.mjs?v=9';
 import '../bima-platinum/premium-rates.js';
 import '../bima-platinum/benefits.js';
 import {premiumFor} from '../jeevan-utsav/premium.mjs';
