@@ -1,19 +1,43 @@
-import {readNeeds,compare} from './model.mjs';
-import {render,rs} from './flyer.mjs';
+import {readNeeds,compare} from './model.mjs?v=3';
+import {render,rs,themes} from './flyer.mjs?v=3';
 const $=id=>document.getElementById(id);
-let serial=0,active,worker,engine;
+let serial=0,active,worker,engine,theme=0,revision=0;
+const sheet=new Image();
+let art;
+const styles=themes.map((name,index)=>{
+ const b=document.createElement('button'),thumb=document.createElement('canvas'),label=document.createElement('span');
+ thumb.setAttribute('aria-hidden','true');label.textContent=name;b.append(thumb,label);
+ b.onclick=()=>{if(theme!==index){theme=index;showDesign()}};
+ $('styles').append(b);return {b,thumb};
+});
+function showDesign(){
+ const checked=$('ok').checked;
+ revoke();
+ styles.forEach(({b},i)=>b.setAttribute('aria-pressed',String(i===theme)));
+ $('flyer').getContext('2d').drawImage(styles[theme].thumb,0,0);
+ $('flyer').setAttribute('aria-label',active.name+' • '+themes[theme]);
+ if(checked){$('ok').checked=true;$('ok').onchange()}
+}
+function drawAll(){
+ for(const [i,{thumb}] of styles.entries())render(thumb,active,+$('budget').value,i,art);
+ showDesign();
+}
+sheet.onload=()=>{art=sheet;if(active)drawAll()};
+sheet.src=new URL('./art.webp',import.meta.url).href;
 const say=msg=>$('status').textContent=msg;
 function revoke(){
+ revision++;
  if($('save').hasAttribute('href'))URL.revokeObjectURL($('save').href);
  $('save').removeAttribute('href');$('save').hidden=true;
  $('preview').removeAttribute('src');$('preview').hidden=true;$('flyer').hidden=false;
  $('notice').textContent='';$('share').disabled=true;$('ok').checked=false;
 }
 function clear(){
- revoke();
+ revoke();theme=0;
+ for(const {thumb} of styles)thumb.width=1;
  serial++;worker?.terminate();worker=null;
  $('details').reset();$('result').hidden=true;$('photo').value='';
- $('flyer').getContext('2d').clearRect(0,0,1080,1440);
+ $('flyer').getContext('2d').clearRect(0,0,1200,1680);
  $('offers').replaceChildren();$('ok').checked=false;active=null;
  for(const id of ['warning','reason','numbers','notice'])$(id).textContent='';
  say('ઉંમર કે બજેટ ન લખ્યું હોય તો નીચે ભરો.');
@@ -34,7 +58,7 @@ function select(p,{age,target,budget,goal}){
  flex?'ઉપાડની મર્યાદા '+rs(Math.floor(p.before.maxDraw))+' • પછી બાકી '+rs(p.after.remaining):rs(p.regular)+' × '+p.regularCount+' + '+rs(p.booster)+' + '+rs(p.maturity)+' = '+rs(p.totalBenefits),
  'Agent • standard life • no riders or extra charges • '+p.source,
  'બંને પ્લાન માટે ન્યૂનતમ વીમા રકમ. 770 માટે લક્ષ્યની નજીકની મેચ્યોરિટી અને લાંબી ચુકવણી મુદત, 771 માટે સૌથી લાંબી ચુકવણી મુદત.'].join('\n');
- render($('flyer'),p,budget);
+ drawAll();
 }
 function update(){
  revoke();
@@ -104,11 +128,11 @@ $('sample').onclick=()=>{
 };
 $('ok').onchange=()=>{
  if(!$('ok').checked){revoke();return}
- const current=active;
+ const current=active,token=revision;
  $('flyer').toBlob(blob=>{
-  if(!blob||!$('ok').checked||current!==active||!$('save').hidden)return;
+  if(token!==revision||!blob||!$('ok').checked||current!==active||!$('save').hidden)return;
   const url=URL.createObjectURL(blob);
-  $('save').href=url;$('save').download='LIC-'+current.id+'.png';$('save').hidden=false;
+  $('save').href=url;$('save').download='LIC-'+current.id+'-'+themes[theme].replace(/[^a-z]+/gi,'-')+'.png';$('save').hidden=false;
   $('preview').src=url;$('preview').hidden=false;$('flyer').hidden=true;
   $('notice').textContent='ફોટો સેવ કરવા ઉપરના ચિત્રને દબાવી રાખી શકો છો.';
   $('share').disabled=false;

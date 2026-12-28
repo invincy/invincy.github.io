@@ -52,10 +52,17 @@
 <title>LIC Assistant · Invincible</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#102c4c;font:16px/1.55 system-ui,sans-serif;background:#f7faff}main{margin:auto;max-width:690px;padding:20px 18px 64px}nav,header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}a,summary{color:#0756a5}h1{font-size:29px;letter-spacing:-.7px;margin:23px 0 3px}h2{font-size:21px;margin:16px 0 6px}p{margin:6px 0 13px}button,input,select,.pick{font:inherit;min-height:46px;border-radius:12px;padding:10px;border:1px solid #b9cbde;background:white;color:inherit;min-width:0}button,.pick,summary{cursor:pointer}input,select{display:block;width:100%;margin-top:5px}.pick,.primary{display:block;background:#0558ac;color:white;text-align:center;border:none;font-weight:650;width:100%;padding:14px}.pick:focus-within{outline:3px solid #e4af29}.pick input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0}.quiet{border:0;color:#0756a5;background:none;padding:6px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fields label,.muted,small{font-size:14px;color:#415873}form{margin:14px 0}#status{color:#0756a5;font-weight:600}#offers{display:flex;gap:8px}#offers button{flex:1;font-size:14px}#offers b{display:block;font-size:20px}#offers [aria-pressed=true]{border:2px solid #0756a5;background:#e7f3ff}#warning{color:#933913;font-weight:600}canvas{width:100%;height:auto;display:block;margin:16px auto;background:white}details{margin:12px 0}#save,#share{flex:1}button:disabled{opacity:.5}.primary[hidden],[hidden]{display:none!important}#check{display:flex;align-items:flex-start;gap:9px;font-size:14px;margin:14px 0}#ok{width:21px;min-height:21px;flex:none;margin:0}summary{padding:6px 0}#numbers{white-space:pre-line}nav{font-size:15px}#sample{font-size:14px}#lang{width:auto;font-size:14px}footer{margin-top:24px;font-size:14px}footer a{margin-right:12px}
+
+#styles{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+#styles button{padding:5px 4px;font-size:12px;line-height:1.25;font-weight:650;border:2px solid transparent}
+#styles [aria-pressed=true]{border-color:#0756a5;background:#e7f3ff}
+#styles canvas{margin:0 0 5px;border-radius:7px}
+#styles span{display:block;min-height:30px}
+#flyer{border-radius:10px}
 </style></head><body><main>
 <nav><a href="../">← LIC</a><button id="reset" class="quiet">નવો ગ્રાહક ↻</button></nav>
 <h1>LIC Assistant</h1>
-<p>ગ્રાહકની ચેટ પરથી પ્લાન, પ્રીમિયમ અને ગુજરાતી ફ્લાયર</p>
+<p>ગ્રાહકની ચેટ પરથી પ્લાન, પ્રીમિયમ અને 3 ગુજરાતી ફ્લાયર</p>
 <label class="pick"><input type="file" id="photo" accept="image/png,image/jpeg,image/webp">Screenshot પસંદ કરો</label>
 <div class="row"><select id="lang" aria-label="Screenshot language"><option value="eng+guj">ગુજરાતી + English</option><option value="eng">Roman Gujarati / English</option><option value="eng+hin">हिन्दी + English</option></select><button class="quiet" id="sample">Try sample</button></div>
 <p class="muted">ફક્ત જરૂરી મેસેજ રાખો. ફોટો તમારા ઉપકરણ પર જ વાંચવામાં આવે છે. પહેલી વાર ભાષાની ફાઇલો ડાઉનલોડ થશે.</p>
@@ -69,12 +76,14 @@
 </div></form>
 <section id="result" hidden>
 <h2>માસિક પ્રીમિયમનો અંદાજ</h2>
-<div id="offers"></div>
+<p class="muted">પહેલાં બજેટમાં આવતા વિકલ્પ, પછી જરૂરિયાત અને પછી ઓછું પ્રીમિયમ. ઇમરજન્સી માટે Flexiને પ્રાથમિકતા મળે છે. તાત્કાલિક ઉપાડની ખાતરી નથી.</p><div id="offers"></div>
 <p id="warning"></p><p id="reason"></p>
 <details><summary>ગણતરી અને ધારણાઓ</summary><p id="numbers"></p></details>
-<canvas id="flyer" width="1080" height="1440" aria-label="Gujarati timeline flyer"></canvas>
+<h2>તમારા 3 ફ્લાયર</h2>
+<div id="styles" role="group" aria-label="Flyer design"></div>
+<canvas id="flyer" width="1200" height="1680" aria-label="Gujarati timeline flyer"></canvas>
 <label id="check"><input type="checkbox" id="ok">મેં ઉંમર, બજેટ, લક્ષ્ય અને અંદાજ તપાસ્યાં છે. અંતિમ ક્વોટ LIC પાસેથી લેવો પડશે.</label>
 <div class="row"><a id="save" hidden class="primary" download>PNG ડાઉનલોડ</a><button id="share" disabled hidden>Share</button></div><p id="notice" role="status"></p>
 <img id="preview" hidden style="width:100%" alt="PNG • Save image"></section>
 <footer>બે પ્લાનનું ઉદાહરણ • વ્યક્તિગત સલાહ કે અધિકૃત ક્વોટ નથી.<br><a href="../bima-platinum/calculator.html">770 Calculator</a><a href="../jeevan-utsav/">771 Life Reserve</a><a href="../agent/">All plans</a></footer>
-</main><script type="module" src="app.mjs?v=2"></script></body></html>
+</main><script type="module" src="app.mjs?v=3"></script></body></html>
