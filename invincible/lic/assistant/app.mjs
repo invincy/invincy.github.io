@@ -1,3 +1,4 @@
+import {initShelf} from './catalogue.mjs?v=12';
 import {generalQuestion,topics,glossary,answer,storyChoices,evidence,goalsFor,localGoal,cloudReview} from './insight.mjs?v=10';
 import {storyFor,readNeeds,compare,extraCover,band,tier,costLabel} from './model.mjs?v=10';
 import {render,rs,themes} from './flyer.mjs?v=11';
@@ -140,6 +141,7 @@ function drawAll(){
 sheet.onerror=()=>say('ફ્લાયરના ચિત્રો મળ્યાં નથી. પેજ ફરી ખોલો.');
 sheet.onload=()=>{art=sheet;if(active&&!$('exports').hidden)drawAll()};
 sheet.src=new URL('./art.webp',import.meta.url).href;
+const syncShelf=initShelf($,sheet,archive,rs);
 const say=msg=>$('status').textContent=msg;
 function revoke(){
  revision++;
@@ -155,6 +157,7 @@ function clear(){
  for(const {thumb} of styles)thumb.width=1;
  serial++;worker?.terminate();worker=null;
  userStory=false;$('storyForm').reset();$('story').replaceChildren();$('year').replaceChildren();$('details').reset();$('options').open=false;$('filters').textContent='';$('result').hidden=true;$('photo').value='';
+ syncShelf('',true);
  $('flyer').getContext('2d').clearRect(0,0,1200,1680);
  $('offers').replaceChildren();$('ok').checked=false;active=null;
  for(const id of ['warning','reason','numbers','notice'])$(id).textContent='';
@@ -279,7 +282,7 @@ $('clearOptions').onclick=()=>{
  $('bsa').dispatchEvent(new Event('input',{bubbles:true}));
 };
 function update(defer=false){
- clearBatch();questions();
+ clearBatch();questions();syncShelf();
  clearTimeout(delay);
  revoke();$('result').hidden=true;active=null;
  const bsa=+$('bsa').value,payTerm=+$('ppt').value,policyTerm=$('term').value==='life'?'life':+$('term').value;
@@ -391,7 +394,7 @@ function applyText(text,method){
  evidenceLines=evidence(text);photoTopics=topics(evidenceLines);
  if(!goalsFor(evidenceLines).length||!$('cloud').checked)$('ai').textContent='સ્થાનિક ગણતરી';
  for(const key in needs)$(key).value=needs[key];
- say('ફોટો વાંચ્યો. ખૂટતી ઉંમર અથવા માસિક બજેટ ભરો.');update();
+ say('ફોટો વાંચ્યો. ખૂટતી ઉંમર અથવા માસિક બજેટ ભરો.');update();syncShelf(text);
 }
 async function scan(file){
  clear();const id=serial,lang=$('lang').value;

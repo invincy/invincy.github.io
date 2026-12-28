@@ -89,10 +89,31 @@
 #batchImages img{width:100%;display:block}
 #batchImages a{font-size:13px;overflow-wrap:anywhere}
 #bundle{border-block:1px solid #c6d7e6;padding-block:8px}
-</style></head><body><main>
+#library12 .row{margin-top:12px}#library12 select{max-width:100%}#library12 label{display:block;margin-top:8px}#library12 #jump12 button{flex:1;font-size:14px;padding:5px}#library12 #status12{font-size:14px;color:#844216}#library12 #note12{color:#06543d;font-weight:650}#library12 small{display:block}#library12 #related12{max-height:170px;overflow-y:auto}#related12 button{font-size:14px;text-align:left;width:100%;margin:3px 0}</style></head><body><main>
 <nav><a href="../">← LIC</a><button id="reset" class="quiet">નવો ગ્રાહક ↻</button></nav>
 <h1>LIC Assistant</h1><a href="?demo=family" target="_blank" rel="noopener">જીવનસાથી ડેમો ↗</a>
 <p>ગ્રાહકની ચેટ પરથી પ્લાન, પ્રીમિયમ અને 3 ગુજરાતી ફ્લાયર</p>
+<details id="library12">
+<summary><b>41 પ્લાન • વિડિયો, ફ્લાયર અને Rider દર</b></summary>
+<small>LIC brochure examples • 29 Dec 2026 • No customer data is sent. Archived plans are separate.</small>
+<div class="fields"><label>પ્રકાર<select id="group12"><option value="">All current</option><option value="savings">Savings</option><option value="income">Income</option><option value="child">Children</option><option value="term">Protection</option><option value="linked">Market-linked</option><option value="pension">Pension</option><option value="health">Health</option><option value="archive">Archive only</option></select></label>
+<label>રંગ<select id="theme12"><option>Saffron</option><option>Midnight</option><option>Lagoon</option></select></label></div>
+<details id="match12" hidden><summary id="matchTitle12"></summary><div id="related12"></div></details><label>પ્લાન<select id="plan12"></select></label>
+<p id="status12"></p><label id="ratesLabel">LIC examples • age / term / pay years / cover<select id="rates12"></select></label>
+<p id="note12"></p><a id="source12" target="_blank" rel="noopener">LIC product & brochure ↗</a>
+<div class="row"><button id="play12" class="primary">▶ 24s silent</button><button id="get12" class="primary">3 flyers ↓</button></div>
+<input id="scrub12" type="range" step=".05" min="0" max="23.95" value="5" aria-label="Video time">
+<div id="jump12" class="row"><button>Features</button><button>Benefit</button><button>Death</button></div>
+<canvas id="screen12" width="720" height="1280" style="max-width:390px"></canvas>
+<p id="desc12"></p>
+<details><summary>Riders • DAB / ADDB / PWB</summary><p id="list12"></p>
+<select id="rider12" aria-label="Rider"></select><p id="rules12"></p>
+<div id="acc12"><label>Accident cover ₹<input id="amount12" type="number" min="1000" step="1000" value="100000"></label><small>Regular pay • standard risk • no police duty</small></div>
+<div id="waive12"><div class="fields"><label>Minor age<input id="minor12" type="number" min="0" max="17" value="10"></label><label>Proposer age<input id="adult12" type="number" min="18" max="55" value="30"></label></div>
+<label>Remaining pay years<input id="remain12" type="number" min="5" max="60" value="10"></label><label>Covered base premium before mode adjustments ₹<input id="prem12" type="number" min="1" value="10000"></label></div>
+<p id="price12"></p><a id="rsource12" target="_blank" rel="noopener">LIC rider brochure ↗</a>
+<small>Illustrations only. Confirm permitted sum, term and underwriting with LIC. No rider cost included in base quotes.</small></details>
+</details>
 <label class="airow"><input id="cloud" type="checkbox" checked>Invincible AI</label>
 <p class="muted">અધિકૃત ખાતામાં જરૂરિયાતના સંકેતો અને વિકલ્પોની સ્થિતિ AI ચેટમાં સેવ થાય છે. ફોટો અને મૂળ મેસેજ મોકલાતા નથી. એક AI વિનંતી વપરાય છે.</p>
 <label class="pick"><input type="file" id="photo" accept="image/png,image/jpeg,image/webp">Screenshot પસંદ કરો</label>
@@ -171,4 +192,4 @@
 <div class="row"><a id="save" hidden class="primary" download>PNG ડાઉનલોડ</a><button id="share" disabled hidden>Share</button></div><p id="notice" role="status"></p>
 <img id="preview" hidden style="width:100%" alt="Save image"></div></section>
 <footer>ત્રણ કેલ્ક્યુલેટર પર આધારિત ઉદાહરણ • વ્યક્તિગત સલાહ કે અધિકૃત ક્વોટ નથી.<br><a href="../jeevan-lakshya/calculator.html?v=10">733 Calculator</a><a href="../bima-platinum/calculator.html">770 Calculator</a><a href="../jeevan-utsav/">771 Life Reserve</a><a href="../agent/">All plans</a></footer>
-</main><script type="module" src="app.mjs?v=11"></script></body></html>
+</main><script type="module" src="app.mjs?v=12"></script></body></html>
