@@ -1,6 +1,6 @@
-import {evidence,goalsFor,localGoal,cloudReview} from './insight.mjs?v=5';
-import {readNeeds,compare,extraCover,band,tier,costLabel} from './model.mjs?v=5';
-import {render,rs,themes} from './flyer.mjs?v=5';
+import {evidence,goalsFor,localGoal,cloudReview} from './insight.mjs?v=6';
+import {readNeeds,compare,extraCover,band,tier,costLabel} from './model.mjs?v=6';
+import {render,rs,themes} from './flyer.mjs?v=6';
 const $=id=>document.getElementById(id);
 let serial=0,active,worker,engine,theme=0,revision=0;
 const sheet=new Image();
@@ -37,7 +37,7 @@ function clear(){
  resetReview();$('reader').textContent='';$('ai').dataset.pending='no';revoke();theme=0;
  for(const {thumb} of styles)thumb.width=1;
  serial++;worker?.terminate();worker=null;
- $('details').reset();$('result').hidden=true;$('photo').value='';
+ $('details').reset();$('options').open=false;$('filters').textContent='';$('result').hidden=true;$('photo').value='';
  $('flyer').getContext('2d').clearRect(0,0,1200,1680);
  $('offers').replaceChildren();$('ok').checked=false;active=null;
  for(const id of ['warning','reason','numbers','notice'])$(id).textContent='';
@@ -61,6 +61,7 @@ function select(p,{age,target,budget,goal,secondary}){
  for(const b of $('offers').children)b.setAttribute('aria-pressed',String(b.dataset.id===(p.extra?'extra':p.id)));
  const flex=p.id==='flexi',family=p.id==='family',utsav=flex||p.id==='regular';
  $('warning').textContent=[
+  p.riders?p.riders+' માટે પાત્રતા અને વધારાનું પ્રીમિયમ LIC પાસેથી લો. બજેટમાં રાઇડર ગણ્યા નથી.':'',
   p.gap>0?'વૈકલ્પિક • '+costLabel(p,budget)+' દર મહિને.':'',
   p.indicative?'સૂચક દર છે. LIC ક્વોટથી ચકાસો.':'',
   [goal,secondary].includes('cash')?(flex?'ઉંમર '+p.startAge+' પહેલાં Flexi રિઝર્વ ઉપલબ્ધ નથી.':'આ પ્લાનમાં Flexi રિઝર્વ નથી.'):'',
@@ -74,7 +75,7 @@ function select(p,{age,target,budget,goal,secondary}){
   rs(p.installment)+' × 12 × '+p.ppt+' = '+rs(p.totalPremium),
   family?'મૂળ મેચ્યોરિટી '+rs(p.guaranteedMaturity)+' • બોનસની ખાતરી નથી.':flex?'ઉપાડની મર્યાદા '+rs(Math.floor(p.before.maxDraw))+' • પછી બાકી '+rs(p.after.remaining):utsav?'વાર્ષિક આવક '+rs(p.annualIncome):rs(p.regular)+' × '+p.regularCount+' + '+rs(p.booster)+' + '+rs(p.maturity)+' = '+rs(p.totalBenefits),
   'Agent • standard life • no riders or extra charges • '+p.source,
-  p.extra?'વધુ કવરનું ઉદાહરણ.':'ન્યૂનતમ વીમા રકમ. 733 અને 770 માટે +30% સુધી લક્ષ્યની નજીકની મુદત. 771 માટે આવકની શરૂઆત અને પ્રીમિયમ પ્રમાણે.'].join('\n');
+  p.fixedCover?'પસંદ કરેલી વીમા રકમ.':p.extra?'વધુ કવરનું ઉદાહરણ.':'ન્યૂનતમ વીમા રકમ. 733 અને 770 માટે +30% સુધી લક્ષ્યની નજીકની મુદત. 771 માટે આવકની શરૂઆત અને પ્રીમિયમ પ્રમાણે.'].join('\n');
  drawAll();
 }
 function explain(plans,inputs){
@@ -100,26 +101,44 @@ function explain(plans,inputs){
   }
  }
 }
+for(const [id,min,max] of [['term',13,40],['ppt',5,22]]){
+ for(let n=min;n<=max;n++)$(id).add(new Option(n+' વર્ષ',String(n)));
+}
+$('clearOptions').onclick=()=>{
+ for(const id of ['term','ppt','bsa'])$(id).value='';
+ $('dab').checked=$('termRider').checked=false;
+ $('bsa').dispatchEvent(new Event('input',{bubbles:true}));
+};
 function update(defer=false){
  clearTimeout(delay);
  revoke();$('result').hidden=true;active=null;
- if(!$('details').checkValidity())return;
+ const bsa=+$('bsa').value,payTerm=+$('ppt').value,policyTerm=$('term').value==='life'?'life':+$('term').value;
+ const riders=[$('dab').checked&&'DAB',$('termRider').checked&&'Term Rider'].filter(Boolean).join(' + ');
+ $('filters').textContent=[bsa&&rs(bsa),policyTerm&&('Term '+policyTerm),payTerm&&('PPT '+payTerm),riders&&riders+' • પ્રીમિયમ અલગ'].filter(Boolean).join(' · ');
+ if(!$('details').checkValidity()){
+  say(!$('bsa').validity.valid?'વીમાની રકમ ₹2 લાખથી ₹10 કરોડ સુધી હજારમાં ભરો.':'ઉંમર (18–65), માસિક બજેટ અને લક્ષ્ય તપાસો.');
+  return;
+ }
  const age=+$('age').value,budget=+$('budget').value,target=+$('target').value||Math.max(60,age+20),goal=$('goal').value;
  if(target<=age){say('લક્ષ્ય ઉંમર હાલની ઉંમર કરતાં વધુ હોવી જોઈએ.');return}
  const secondary=advice?.goals[1]||(!reviewed?goalsFor(evidenceLines).find(g=>g!==goal):undefined);
- const inputs={age,budget,target,goal,secondary,needs:goalsFor(evidenceLines),shortlist:advice?.shortlist},plans=compare(inputs);
+ const inputs={bsa,policyTerm,payTerm,age,budget,target,goal,secondary,needs:goalsFor(evidenceLines),shortlist:advice?.shortlist},plans=compare(inputs);
  $('offers').replaceChildren();
- if(!plans.length){say('આ ઉંમરે ગણતરી ઉપલબ્ધ નથી. LIC ક્વોટ લો.');return}
+ if(!plans.length){say('આ વિગતો માટે ગણતરી મળી નથી. વીમાની રકમ, Term કે PPT બદલો અથવા Auto રાખો.');return}
  say(plans.length+' પ્લાનની સરખામણી • વાંચેલી વિગતો તપાસો.');
  const extra=extraCover(plans,budget);
  const shown=extra?[...plans,extra]:plans;
+ for(const p of shown)p.riders=riders;
  explain(shown,inputs);
+ if(riders)$('range').textContent+=' • માત્ર મૂળ પ્રીમિયમ';
  for(const p of shown){
   const b=document.createElement('button'),price=document.createElement('b');
   b.dataset.id=p.extra?'extra':p.id;
   b.textContent=p.name+(p.extra?' • વધુ કવર':'');price.textContent='≈ '+rs(p.installment);
   const note=document.createElement('small');note.textContent=costLabel(p,budget);
-  b.append(price,note);
+  const info=document.createElement('small');
+  info.textContent=rs(p.bsa)+' • '+(p.term?p.term+' વર્ષ':'Whole Life')+' • PPT '+p.ppt;
+  b.append(price,info,note);
   b.onclick=()=>{cancelReview();select(p,inputs)};$('offers').append(b);
  }
  $('result').hidden=false;select(plans[0],inputs);

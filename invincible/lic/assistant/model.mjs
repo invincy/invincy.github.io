@@ -1,5 +1,5 @@
 import {computePlan,eligibleTerms} from '../jeevan-lakshya/benefits.mjs';
-import {evidence,localGoal} from './insight.mjs?v=5';
+import {evidence,localGoal} from './insight.mjs?v=6';
 import '../bima-platinum/premium-rates.js';
 import '../bima-platinum/benefits.js';
 import {premiumFor} from '../jeevan-utsav/premium.mjs';
@@ -39,34 +39,38 @@ export function readNeeds(input){
 export function matches(id,goal){
  return ({cash:['flexi'],family:['family'],term:['term'],flexi:['flexi'],income:['regular','term'],maturity:['term','family'],retirement:['term','family','regular','flexi']})[goal]?.includes(id)||false;
 }
-export function compare({age,budget,target,goal,secondary,shortlist=[],needs=[]}){
+export function compare({age,budget,target,goal,secondary,shortlist=[],needs=[],bsa=0,policyTerm=0,payTerm=0}){
  if(!Number.isInteger(age)||age<18||age>65||!Number.isInteger(budget)||budget<1||budget>1000000||!Number.isInteger(target)||target<=age||target>90)return [];
  const {high}=band(budget);
+ if(bsa!==0&&(!Number.isSafeInteger(bsa)||bsa<200000||bsa>100000000))return [];
+ const fixed=(term,ppt)=>(!policyTerm||policyTerm===term)&&(!payTerm||payTerm===ppt);
  const b=globalThis.BimaPlatinumBenefits,choices=[];
  function best(rows){
   const fit=rows.filter(r=>r.installment<=high);
   return (fit.length?fit:rows).sort((a,b)=>Math.abs(a.end-target)-Math.abs(b.end-target)||a.installment-b.installment)[0];
  }
- function add(p){if(p)choices.push({...p,tier:tier(p.installment,budget),target,gap:p.installment-budget})}
+ function add(p){if(p)choices.push({...p,fixedCover:!!bsa,tier:tier(p.installment,budget),target,gap:p.installment-budget})}
  const terms=[];
  for(const ppt of b.validPpts(age))for(const term of b.validTerms(age,ppt)){
+  if(!fixed(term,ppt)||(bsa&&(bsa<300000||bsa%10000)))continue;
   if(!globalThis.BIMA_PREMIUM_RATES?.[ppt]?.[age]?.[term])continue;
-  const p=b.calculate({...b.defaults,ppt,term,age,mode:'monthly',bsa:300000});
+  const p=b.calculate({...b.defaults,ppt,term,age,mode:'monthly',bsa:bsa||300000});
   terms.push({...p,id:'term',name:'Bima Platinum',end:age+term,source:'LIC rate book · 770'});
  }
  add(best(terms));
  const family=[];
  for(const term of eligibleTerms(age)){
-  const p=computePlan({age,term,sumAssured:200000});
+  if(!fixed(term,term-3)||bsa%(bsa<=400000?10000:50000))continue;
+  const p=computePlan({age,term,sumAssured:bsa||200000});
   if(!p.modes?.monthly)continue;
   family.push({...p,id:'family',name:'Jeevan Lakshya',bsa:p.sumAssured,installment:p.modes.monthly,
    totalPremium:p.modes.monthly*12*p.ppt,end:age+term,indicative:true,source:'733 • indicative monthly matrix'});
  }
  add(best(family));
- const options=validPpts(age).map(ppt=>{
-  const rate=premiumFor(age,ppt,500000);
+ const options=validPpts(age).filter(ppt=>fixed('life',ppt)).map(ppt=>{
+  const rate=premiumFor(age,ppt,bsa||500000);
   if(!rate)return null;
-  return {...planFor(age,ppt,500000),rate,installment:Math.round(rate.annual*1.0325/12)};
+  return {...planFor(age,ppt,bsa||500000),rate,installment:Math.round(rate.annual*1.0325/12)};
  }).filter(Boolean).sort((a,b)=>Number(a.installment>high)-Number(b.installment>high)||
    Number(a.startAge>target)-Number(b.startAge>target)||a.installment-b.installment);
  if(options.length){
@@ -99,7 +103,7 @@ export function compare({age,budget,target,goal,secondary,shortlist=[],needs=[]}
 // If all examples miss the optional upper band, look for higher cover with
 // the same term and payment period. Use the real calculator for every trial.
 export function extraCover(plans,budget){
- if(plans.some(p=>p.tier==='stretch'))return null;
+ if(plans.some(p=>p.fixedCover||p.tier==='stretch'))return null;
  const {high}=band(budget);
  for(const p of plans){
   if(p.gap>0)continue;

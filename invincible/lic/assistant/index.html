@@ -68,6 +68,13 @@
 #offers small{display:block;font-size:12px}#range{color:#0756a5;font-weight:700}
 #ulip{padding:8px 0 0;border-block:1px solid #cad8e4}
 #ulip a{font-weight:700}#format{width:auto;display:inline-block}
+#options summary{font-weight:650}
+#options input[type=checkbox]{width:21px;min-height:21px;margin:0;flex:none}
+#options .airow{min-height:44px}
+#options .fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+#options .wide{grid-column:1/-1}
+#options small{display:block}
+#filters{color:#0756a5}
 </style></head><body><main>
 <nav><a href="../">← LIC</a><button id="reset" class="quiet">નવો ગ્રાહક ↻</button></nav>
 <h1>LIC Assistant</h1>
@@ -85,7 +92,19 @@
 <label>માસિક બજેટ ₹<input id="budget" type="number" inputmode="numeric" min="1" max="1000000" required placeholder="₹"></label>
 <label>લક્ષ્ય ઉંમર<input id="target" type="number" inputmode="numeric" min="19" max="90" placeholder="વૈકલ્પિક"></label>
 <label>જરૂરિયાત<select id="goal"><option value="compare">સરખામણી</option><option value="term">Bima Platinum</option><option value="family">Family / Child</option><option value="income">Regular income</option><option value="maturity">Maturity</option><option value="retirement">Retirement</option><option value="growth">Growth</option><option value="cash">Emergency</option><option value="flexi">Lifetime / Flexi</option></select></label>
-</div></form>
+</div>
+<details id="options"><summary>વધુ વિગતો · Sum Assured, Term, Riders</summary>
+<div class="fields">
+<label class="wide">Basic Sum Assured ₹<input id="bsa" type="number" min="200000" max="100000000" step="1000" inputmode="numeric" placeholder="Auto"></label>
+<label>Policy Term<select id="term"><option value="">Auto</option><option value="life">Whole Life</option></select></label>
+<label>Premium Paying Term<select id="ppt"><option value="">Auto</option></select></label>
+</div>
+<small>મુદત વર્ષમાં પસંદ કરો. 771 માટે Whole Life અથવા Auto રાખો.</small>
+<label class="airow"><input id="dab" type="checkbox">DAB · Accident + Disability</label>
+<label class="airow"><input id="termRider" type="checkbox">Term Rider · વધારાનું જીવન કવર</label>
+<small>રાઇડર માટે પાત્રતા અને પ્રીમિયમ LIC પાસે તપાસો. ગણતરીમાં માત્ર મૂળ પ્લાન છે.</small>
+<button id="clearOptions" class="quiet" type="button">વધુ વિગતો સાફ કરો</button>
+</details><small id="filters" aria-live="polite"></small></form>
 <section id="result" hidden>
 <h2>માસિક પ્રીમિયમનો અંદાજ</h2>
 <p id="range"></p><p id="summary"></p><div id="offers"></div>
@@ -102,4 +121,4 @@
 <div class="row"><a id="save" hidden class="primary" download>PNG ડાઉનલોડ</a><button id="share" disabled hidden>Share</button></div><p id="notice" role="status"></p>
 <img id="preview" hidden style="width:100%" alt="Save image"></section>
 <footer>ત્રણ કેલ્ક્યુલેટર પર આધારિત ઉદાહરણ • વ્યક્તિગત સલાહ કે અધિકૃત ક્વોટ નથી.<br><a href="../jeevan-lakshya/calculator.html">733 Calculator</a><a href="../bima-platinum/calculator.html">770 Calculator</a><a href="../jeevan-utsav/">771 Life Reserve</a><a href="../agent/">All plans</a></footer>
-</main><script type="module" src="app.mjs?v=5"></script></body></html>
+</main><script type="module" src="app.mjs?v=6"></script></body></html>
