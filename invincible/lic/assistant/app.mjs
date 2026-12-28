@@ -3,7 +3,14 @@ import {render,rs} from './flyer.mjs';
 const $=id=>document.getElementById(id);
 let serial=0,active,worker,engine;
 const say=msg=>$('status').textContent=msg;
+function revoke(){
+ if($('save').hasAttribute('href'))URL.revokeObjectURL($('save').href);
+ $('save').removeAttribute('href');$('save').hidden=true;
+ $('preview').removeAttribute('src');$('preview').hidden=true;$('flyer').hidden=false;
+ $('notice').textContent='';$('share').disabled=true;$('ok').checked=false;
+}
 function clear(){
+ revoke();
  serial++;worker?.terminate();worker=null;
  $('details').reset();$('result').hidden=true;$('photo').value='';
  $('flyer').getContext('2d').clearRect(0,0,1080,1440);
@@ -14,7 +21,7 @@ function clear(){
 $('reset').onclick=clear;
 $('details').onsubmit=e=>e.preventDefault();
 function select(p,{age,target,budget,goal}){
- active=p;$('ok').checked=false;$('save').disabled=$('share').disabled=true;$('notice').textContent='';
+ revoke();active=p;
  for(const b of $('offers').children)b.setAttribute('aria-pressed',String(b.dataset.id===p.id));
  const flex=p.id==='flexi';
  $('warning').textContent=[p.gap>0?'બજેટ કરતાં '+rs(p.gap)+' વધુ દર મહિને.':'',p.indicative?'સૂચક દર છે. LIC ક્વોટથી ચકાસો.':'',goal==='cash'||flex?(flex?'ઉંમર '+p.startAge+' પહેલાં Flexi રિઝર્વ ઉપલબ્ધ નથી.':'નિયત ચુકવણી એ ગમે ત્યારે ઉપાડી શકાય તેવી રકમ નથી.'):'',target!==p.end?'લક્ષ્ય '+target+' વર્ષ છે. આ ઉદાહરણ '+p.end+' વર્ષ સુધીનું છે.':''].filter(Boolean).join(' ');
@@ -30,6 +37,7 @@ function select(p,{age,target,budget,goal}){
  render($('flyer'),p,budget);
 }
 function update(){
+ revoke();
  $('result').hidden=true;active=null;
  if(!$('details').checkValidity())return;
  const age=+$('age').value,budget=+$('budget').value,target=+$('target').value||Math.max(60,age+20),goal=$('goal').value;
@@ -94,15 +102,20 @@ $('sample').onclick=()=>{
  ['Age 30','Monthly budget 2000','Retirement age 60','Emergency withdrawal'].forEach((s,i)=>g.fillText(s,38,58+i*65));
  c.toBlob(scan);
 };
-$('ok').onchange=()=>{$('save').disabled=$('share').disabled=!$('ok').checked};
-$('share').hidden=!navigator.canShare;
-function download(){
- const a=document.createElement('a');a.href=$('flyer').toDataURL('image/png');a.download='LIC-'+active.id+'.png';a.click();
-}
-$('save').onclick=download;
-$('share').onclick=async()=>{
- const blob=await new Promise(resolve=>$('flyer').toBlob(resolve));
- if(!active||!$('ok').checked)return;
- const files=[new File([blob],'LIC-'+active.id+'.png',{type:'image/png'})];
- try{if(navigator.canShare({files}))await navigator.share({files});else download()}catch(e){if(e.name!=='AbortError')$('notice').textContent='PNG ડાઉનલોડ કરો.'}
+$('ok').onchange=()=>{
+ if(!$('ok').checked){revoke();return}
+ const current=active;
+ $('flyer').toBlob(blob=>{
+  if(!blob||!$('ok').checked||current!==active||!$('save').hidden)return;
+  const url=URL.createObjectURL(blob);
+  $('save').href=url;$('save').download='LIC-'+current.id+'.png';$('save').hidden=false;
+  $('preview').src=url;$('preview').hidden=false;$('flyer').hidden=true;
+  $('notice').textContent='ફોટો સેવ કરવા ઉપરના ચિત્રને દબાવી રાખી શકો છો.';
+  $('share').disabled=false;
+  $('share').onclick=async()=>{
+   const files=[new File([blob],$('save').download,{type:'image/png'})];
+   try{if(navigator.canShare({files}))await navigator.share({files});else $('save').click()}catch(e){if(e.name!=='AbortError')$('notice').textContent='PNG ડાઉનલોડ કરો.'}
+  };
+ },'image/png');
 };
+$('share').hidden=!navigator.canShare;
