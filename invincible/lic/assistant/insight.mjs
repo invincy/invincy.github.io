@@ -9,7 +9,7 @@ const signals={
  income:/regular income|annual income|yearly income|દર વર્ષે|નિયમિત આવક|પેન્શન|pension|हर साल|हर वर्ष/,
  retirement:/retir|નિવૃત્તિ|रिटायर/,
  death:/death|મૃત્યુ|અવસાન|मृत्यु/,
- growth:/mutual fund|market|profit|સૌથી વધુ વળતર|રિટર્ન|return|निवेश/,
+ growth:/growth|ulip|mutual\s*fund|market|નફો|વધુ વળતર|શેરબજાર|યુલિપ|मुनाफा|रिटर्न|profit|સૌથી વધુ વળતર|રિટર્ન|return|निवेश/,
  fixed:/guarantee|safe|સુરક્ષિત|सुरक्षित/,
  priority:/mainly|most important|priority|પ્રાથમિક|મુખ્ય|खास/,
  negative:/don.t want|do not want|નથી જોઈતું|નથી જોઇતું|નથી જોઈતી|नहीं चाहिए|nathi joit/
@@ -35,8 +35,8 @@ export function localGoal(lines){
 }
 export function requestFor(lines,plans){
  const allowed=goalsFor(lines);
- const options=plans.map(p=>({plan:p.id,affordable:p.gap<=0,target:p.end===p.target,indicative:p.indicative===true}));
- return `LIC Assistant v1. Classify insurance intent only. No tools, app reads, actions or financial advice. Evidence is a sequence of concepts grouped by sentence. Resolve multiple needs using priority and negation. Never assume missing details. Do not infer instant access from Flexi. Family after death differs from survival income. A retirement lump sum differs from recurring income. Growth is not a guaranteed return. Compare the provided options only. family=733 conditional family benefit, term=770 scheduled income and maturity, flexi=771 delayed reserve, regular=771 regular income. A budget breach is not a match. Use only allowed goals, strongest first. Return ONLY JSON {"goals":["primary","secondary"],"shortlist":["plan id"]}. Use up to two distinct goals and up to two distinct affordable matching plan IDs. Use empty arrays if uncertain. No amounts or prose.
+ const options=plans.map(p=>({plan:p.id,cost:p.tier,target:p.end===p.target,indicative:p.indicative===true}));
+ return `LIC Assistant v1. Classify insurance intent only. No tools, app reads, actions or financial advice. Evidence is a sequence of concepts grouped by sentence. Resolve multiple needs using priority and negation. Never assume missing details. Do not infer instant access from Flexi. Family after death differs from survival income. A retirement lump sum differs from recurring income. Growth is not a guaranteed return. Compare the provided options only. family=733 conditional family benefit, term=770 scheduled income and maturity, flexi=771 delayed reserve, regular=771 regular income. Base is within budget. Lower costs less than 70%. Stretch is optional above budget up to 130%, never assumed affordable. Outside cannot be shortlisted. Keep explicit withdrawal needs among the two goals, even alongside retirement and family. Growth plus safety is a trade-off. Never suggest that an insurance reserve or a market-linked product supplies immediate liquidity. Use only allowed goals, strongest first. Return ONLY JSON {"goals":["primary","secondary"],"shortlist":["plan id"]}. Use up to two distinct goals and up to two distinct matching base, lower or stretch plan IDs. Use empty arrays if uncertain. No amounts or prose.
 Evidence ${JSON.stringify(lines)}
 Allowed goals ${JSON.stringify(allowed)}
 Options ${JSON.stringify(options)}`;
@@ -45,7 +45,7 @@ export function parseAdvice(output,lines,plans){
  if(output?.actions?.length||typeof output?.text!=='string'||output.text.length>512)throw Error('invalid');
  const obj=JSON.parse(output.text.trim().replace(/^```(?:json)?\s*|\s*```$/gi,''));
  const ok=(a,values)=>Array.isArray(a)&&a.length<=2&&new Set(a).size===a.length&&a.every(k=>values.includes(k));
- if(!ok(obj?.goals,goalsFor(lines))||!obj.goals.length||!ok(obj.shortlist,plans.filter(p=>p.gap<=0).map(p=>p.id)))throw Error('invalid');
+ if(!ok(obj?.goals,goalsFor(lines))||!obj.goals.length||!ok(obj.shortlist,plans.filter(p=>['base','lower','stretch'].includes(p.tier)).map(p=>p.id)))throw Error('invalid');
  return {goals:obj.goals,shortlist:obj.shortlist};
 }
 export async function cloudReview(lines,plans,current){
