@@ -53,12 +53,12 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/invincible/assets/branding/invincible-cyan-orb-v1-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/invincible/assets/branding/invincible-cyan-orb-v1-180.png">
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
   <title>LIC Plans • Invincible</title><meta name="description" content="LIC plan presentations and calculators to open, personalise and share.">
   <meta name="theme-color" content="#00529b">
   <link rel="stylesheet" href="../../site-nav.css?v=19">
   <link rel="stylesheet" href="../workspace.css?v=8">
-  <link rel="stylesheet" href="plans.css?v=17">
+  <link rel="stylesheet" href="plans.css?v=18">
 <link rel="stylesheet" href="../../shared/dashboard-backdrop.css?v=5"><link rel="stylesheet" href="../../shared/page-chrome.css?v=3"><link rel="stylesheet" href="../../shared/workspace-polish.css?v=1"><link rel="stylesheet" href="../theme.css?v=1"></head>
 <body class="lic-agent-tools">
 <nav class="global-nav" aria-label="Primary navigation"><a class="nav-brand" href="/invincible/">INVINCIBLE</a></nav>
@@ -154,11 +154,45 @@
 </div>
   <section id="planView" hidden>
     <div class="view-tools"><a id="watchPlan" hidden>▶ 30s · हिन्दी / ગુજરાતી</a><select id="uiLang" aria-label="Interface language"><option value="en">English</option><option value="hi">हिन्दी</option></select></div>
-<details hidden id="pitches">
-<summary><b>10 LIC presentations · ગુજરાતી / हिन्दी</b></summary>
-<div style="max-width:370px;margin:12px auto"><div><div style="display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:6px"><select aria-label="Plan" id="pitch-choices"></select><select aria-label="Language" id="pitch-language"><option value="gu">ગુજરાતી</option><option value="hi">हिन्दी</option></select></div><canvas width="720" height="1280" id="pitch-film"></canvas>
-<div class="bar"><button id="pitch-play">Play</button><input aria-label="Seek" type="range" min="0" max="29.99" step=".01" value="0" id="pitch-time"><span id="pitch-sec">0s</span><button id="pitch-next">Next</button></div><div id="pitch-steps"></div><small id="pitch-audio" role="status"></small><small id="pitch-notice">Numbers are examples, subject to policy terms. Confirm eligibility, applicable taxes and current LIC illustration.</small></div>
-</div><a id="detailsLink">Brochure &amp; riders ↗</a></details>
+<section id="pitches" hidden>
+ <div id="pitch-pick">
+  <h2 id="pitch-heading"></h2>
+  <div class="story-choices">
+   <button id="pitch-narrated"><i></i><b></b><small></small></button>
+   <button id="pitch-guided"><i></i><b></b><small></small></button>
+  </div>
+  <a id="pitch-original" hidden></a>
+ </div>
+ <div id="pitch-setup" hidden>
+  <div class="pitch-row"><b id="pitch-mode"></b><button id="pitch-change">Change</button></div>
+  <label><span id="pitch-lab">Language</span><select id="pitch-language"><option value="hi">हिन्दी</option><option value="gu">ગુજરાતી</option></select></label>
+  <p id="pitch-hook"></p>
+  <div id="pitch-fields" class="fields">
+   <label><span id="pitch-age-label">Age</span><select id="pitch-age"></select></label>
+   <label><span id="pitch-term-label">Pay years</span><select id="pitch-term"></select></label>
+  </div>
+  <label id="pitch-goal-wrap" hidden><span id="pitch-goal-label"></span><select id="pitch-goal"></select></label>
+  <p id="pitch-facts"></p>
+  <small id="pitch-note"></small>
+  <button class="primary" id="pitch-start">Present →</button>
+ </div>
+ <a id="detailsLink"></a>
+</section>
+<dialog id="pitch-stage" aria-label="LIC presentation">
+ <canvas id="pitch-film" width="720" height="1280" tabindex="0" aria-label="Presentation"></canvas>
+ <div id="pitch-overlay">
+  <button id="pitch-exit" aria-label="Exit presentation">×</button>
+  <div id="pitch-controls">
+   <button id="pitch-prev" aria-label="Previous scene">‹</button>
+   <button id="pitch-play">Play</button>
+   <input id="pitch-time" aria-label="Seek" type="range" min="0" max="29.99" value="0" step=".01">
+   <span id="pitch-sec"></span>
+   <button id="pitch-next" aria-label="Next scene">›</button>
+   <button id="pitch-switch" aria-label="Switch language"></button>
+  </div>
+ </div>
+ <div id="pitch-audio" role="status"></div>
+</dialog>
 <details hidden id="library12">
 <summary><b>41 પ્લાન • વિડિયો, ફ્લાયર અને Rider દર</b></summary>
 <small>LIC brochure examples • 29 Dec 2026 • No customer data is sent. Archived plans are separate.</small>
@@ -185,7 +219,7 @@
 </details>
   </section>
 </main>
-<script type="module" src="plans.mjs?v=17"></script>
+<script type="module" src="plans.mjs?v=18"></script>
 <script type="module" src="../../site-nav.js?v=7"></script>
 </body>
 </html>

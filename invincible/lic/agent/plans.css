@@ -67,19 +67,8 @@
 .plan-card{border-color:#c5def4;box-shadow:0 8px 22px #003f7d1a}
 .plan-card:hover{box-shadow:0 14px 30px #003f7d2b}
 
-#library12 .row{margin-top:12px}#library12 select{max-width:100%}#library12 label{display:block;margin-top:8px}#library12 #jump12 button{flex:1;font-size:14px;padding:5px}#library12 #status12{font-size:14px;color:#844216}#library12 #note12{color:#06543d;font-weight:650}#library12 small{display:block}#library12 #related12{max-height:170px;overflow-y:auto}#related12 button{font-size:14px;text-align:left;width:100%;margin:3px 0}#pitches select,#pitches input{min-width:0;width:100%}
-#pitch-film{display:block;width:100%;height:auto;margin:10px auto}
-#pitches .bar,#pitch-steps{display:flex;gap:5px;align-items:center;margin-bottom:8px}
-#pitches button{padding:6px 9px;font-size:14px;min-width:0}
-#pitch-steps button{flex:1}#pitch-steps .active{background:#115955;color:white}
-#library12>summary,#pitches>summary{display:none}
-#pitch-film{max-height:55svh;width:auto;max-width:100%;border-radius:14px}
-#pitch-time{padding:0}
-#pitch-notice,#pitch-audio{display:block;margin-top:8px;font-size:13px}
-#pitch-audio{font-weight:650;color:#0d6091}
-#pitch-choices{padding-left:5px;font-size:14px}
-#pitch-film{object-fit:contain;height:auto}
-#pitch-language{font-size:14px}
+#library12 .row{margin-top:12px}#library12 select{max-width:100%}#library12 label{display:block;margin-top:8px}#library12 #jump12 button{flex:1;font-size:14px;padding:5px}#library12 #status12{font-size:14px;color:#844216}#library12 #note12{color:#06543d;font-weight:650}#library12 small{display:block}#library12 #related12{max-height:170px;overflow-y:auto}#related12 button{font-size:14px;text-align:left;width:100%;margin:3px 0}
+#library12>summary{display:none}
 .plan-catalog [hidden]{display:none!important}
 .plan-entry{position:relative;min-width:0}
 .plan-entry .plan-card{width:100%;box-sizing:border-box}
@@ -97,22 +86,44 @@
 #planView .primary,#planView #pitch-play,#planView #pitch-steps .active{background:#0758a7;color:white}
 #planView .row,#planView .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 #planView #jump12{grid-template-columns:repeat(3,minmax(0,1fr))}
-#planView #pitch-steps button{font-size:14px;padding:4px}
-#planView #pitch-time{padding:0}
-#planView #pitch-choices{font-size:14px}
 #planView #screen12{display:block;width:100%;margin:12px auto}
-#planView #pitch-film{max-height:54svh;width:auto;max-width:100%;object-fit:contain}
 #library12 details{margin:12px 0}
 #library12 label{font-size:14px}
-#planView #pitch-language{font-size:15px}
 @media(max-width:365px){.catalog-tools{font-size:12px}.plan-entry .quick{top:0;right:0}.plan-card.narrated h2{font-size:14px}}
 html body.lic-agent-tools:not(:has(.dashboard-backdrop)){background:#f1f7fe!important}
 .plan-catalog .view-tools{justify-content:flex-end}
-#planView #pitch-play,#planView #pitch-next{flex:none;min-width:50px}
-#planView .bar{gap:5px}
-#planView #pitch-time{flex:1;width:0}
-#planView #pitch-sec{flex:none}
 #planView .view-tools a{margin-right:auto}
 #planView .view-tools select{min-height:36px;padding:3px 6px}
 #planView select{max-width:100%}
 #planView [hidden]{display:none!important}
+#planView:has(#pitches:not([hidden])){background:transparent;padding:0}
+#planView:has(#pitches:not([hidden])) .view-tools{display:none}
+#pitches{padding:0 2px 24px}
+#pitches h2{font-size:clamp(20px,5vw,26px);letter-spacing:-.5px;margin:8px 0 20px}
+.story-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#planView .story-choices button{display:flex;flex-direction:column;align-items:center;gap:8px;justify-content:flex-start;padding:16px 8px;background:linear-gradient(150deg,#fff,#e3f1ff);border-radius:20px;color:#103c70;font-weight:650}
+#planView .story-choices button+button{background:linear-gradient(150deg,#fff,#d8f3ee);color:#12544a}
+.story-choices i{width:78%;aspect-ratio:1;max-width:150px;background:url('../assistant/art.webp') no-repeat;background-size:600% 300%}
+.story-choices small{font-size:13px;line-height:1.4;font-weight:500}
+#pitches a{display:block;margin:18px 0;color:#165aa0;font-size:14px}
+.pitch-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#planView #pitch-change{background:transparent;color:#0656a5;border:0;font-size:14px}
+#pitch-setup label{display:block;margin-top:12px;font-size:14px}
+#pitch-setup select{margin-top:5px;font-size:16px}
+#pitch-hook{font-size:clamp(20px,5vw,26px);font-weight:700;color:#0b518b;line-height:1.45;white-space:pre-line;margin:18px 0 10px}
+#pitch-facts{white-space:pre-line;font-weight:600;line-height:1.7}
+#pitch-note{color:#42617c;display:block}
+#planView #pitch-start{width:100%;font-weight:bold;margin:18px 0 0;min-height:50px}
+html:has(#pitch-stage[open]),body:has(#pitch-stage[open]){overflow:hidden!important;overscroll-behavior:none}
+#pitch-stage{box-sizing:border-box;position:fixed;inset:0;margin:0;padding:0;border:0;border-radius:0;max-width:none;max-height:none;width:100vw;height:100vh;height:100dvh;background:#102b47;overflow:hidden;touch-action:manipulation}
+#pitch-stage::backdrop{background:#102b47}
+#pitch-stage #pitch-film{display:block;position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;border-radius:0;margin:0;outline:0;touch-action:none}
+#pitch-overlay{transition:opacity .16s}
+#pitch-stage.clean #pitch-overlay{opacity:0;pointer-events:none}
+#pitch-stage button{color:white;background:#112942e8;border:0;border-radius:50%;min-width:40px;height:42px;font:600 16px system-ui;padding:4px;cursor:pointer}
+#pitch-exit{position:absolute;right:max(8px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));font-size:26px!important}
+#pitch-controls{display:flex;position:absolute;bottom:max(8px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);align-items:center;justify-content:space-between;gap:3px;background:#10253af0;border-radius:28px;padding:4px 6px;color:white;width:min(94vw,525px);box-sizing:border-box}
+#pitch-controls button{background:transparent;min-width:36px}
+#pitch-controls #pitch-play{font-size:14px}
+#pitch-controls input{min-width:0;flex:1;accent-color:white}
+#pitch-stage #pitch-audio:not(:empty){position:absolute;left:5%;bottom:20%;background:#10253af0;color:white;padding:10px}
