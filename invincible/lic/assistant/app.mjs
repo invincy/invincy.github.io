@@ -1,4 +1,4 @@
-import {initShelf} from './catalogue.mjs?v=12';
+import {archive} from '../shared/flyer-zip.mjs';
 import {generalQuestion,topics,glossary,answer,storyChoices,evidence,goalsFor,localGoal,cloudReview} from './insight.mjs?v=10';
 import {storyFor,readNeeds,compare,extraCover,band,tier,costLabel} from './model.mjs?v=10';
 import {render,rs,themes} from './flyer.mjs?v=11';
@@ -141,7 +141,7 @@ function drawAll(){
 sheet.onerror=()=>say('ફ્લાયરના ચિત્રો મળ્યાં નથી. પેજ ફરી ખોલો.');
 sheet.onload=()=>{art=sheet;if(active&&!$('exports').hidden)drawAll()};
 sheet.src=new URL('./art.webp',import.meta.url).href;
-const syncShelf=initShelf($,sheet,archive,rs);
+
 const say=msg=>$('status').textContent=msg;
 function revoke(){
  revision++;
@@ -157,7 +157,7 @@ function clear(){
  for(const {thumb} of styles)thumb.width=1;
  serial++;worker?.terminate();worker=null;
  userStory=false;$('storyForm').reset();$('story').replaceChildren();$('year').replaceChildren();$('details').reset();$('options').open=false;$('filters').textContent='';$('result').hidden=true;$('photo').value='';
- syncShelf('',true);
+
  $('flyer').getContext('2d').clearRect(0,0,1200,1680);
  $('offers').replaceChildren();$('ok').checked=false;active=null;
  for(const id of ['warning','reason','numbers','notice'])$(id).textContent='';
@@ -282,7 +282,7 @@ $('clearOptions').onclick=()=>{
  $('bsa').dispatchEvent(new Event('input',{bubbles:true}));
 };
 function update(defer=false){
- clearBatch();questions();syncShelf();
+ clearBatch();questions();
  clearTimeout(delay);
  revoke();$('result').hidden=true;active=null;
  const bsa=+$('bsa').value,payTerm=+$('ppt').value,policyTerm=$('term').value==='life'?'life':+$('term').value;
@@ -394,7 +394,7 @@ function applyText(text,method){
  evidenceLines=evidence(text);photoTopics=topics(evidenceLines);
  if(!goalsFor(evidenceLines).length||!$('cloud').checked)$('ai').textContent='સ્થાનિક ગણતરી';
  for(const key in needs)$(key).value=needs[key];
- say('ફોટો વાંચ્યો. ખૂટતી ઉંમર અથવા માસિક બજેટ ભરો.');update();syncShelf(text);
+ say('ફોટો વાંચ્યો. ખૂટતી ઉંમર અથવા માસિક બજેટ ભરો.');update();
 }
 async function scan(file){
  clear();const id=serial,lang=$('lang').value;
@@ -465,26 +465,6 @@ if(new URLSearchParams(location.search).get('demo')==='family'){
  storyList('first');userStory=true;update();
  say('જીવનસાથી • ઉદાહરણ માત્ર • નવી શરૂઆત માટે નવો ગ્રાહક દબાવો.');
  $('story').scrollIntoView({block:'start'});
-}
-
-// Generate an uncompressed ZIP locally. PNG/JPEG are already compressed.
-function archive(entries){
- const parts=[],index=[];let offset=0,size=0;
- function header(n,fields){
-  const a=new Uint8Array(n),v=new DataView(a.buffer);
-  for(const [i,x,width=2] of fields)v[width===4?'setUint32':'setUint16'](i,x,true);
-  return a;
- }
- for(const {name,data} of entries){
-  const key=new TextEncoder().encode(name),len=data.length;
-  let crc=-1;
-  for(const b of data){crc^=b;for(let i=0;i<8;i++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)}
-  const common=[[4,20],[12,33],[14,~crc,4],[18,len,4],[22,len,4],[26,key.length]];
-  parts.push(header(30,[[0,0x04034b50,4],...common]),key,data);
-  index.push(header(46,[[0,0x02014b50,4],[4,20],...common.map(([i,...a])=>[i+2,...a]),[42,offset,4]]),key);
-  offset+=30+key.length+len;size+=46+key.length;
- }
- return new Blob([...parts,...index,header(22,[[0,0x06054b50,4],[8,entries.length],[10,entries.length],[12,size,4],[16,offset,4]])],{type:'application/zip'});
 }
 
 if(new URLSearchParams(location.search).get('demo')==='retirement'){

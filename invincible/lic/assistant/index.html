@@ -89,11 +89,6 @@
 #batchImages img{width:100%;display:block}
 #batchImages a{font-size:13px;overflow-wrap:anywhere}
 #bundle{border-block:1px solid #c6d7e6;padding-block:8px}
-#library12 .row{margin-top:12px}#library12 select{max-width:100%}#library12 label{display:block;margin-top:8px}#library12 #jump12 button{flex:1;font-size:14px;padding:5px}#library12 #status12{font-size:14px;color:#844216}#library12 #note12{color:#06543d;font-weight:650}#library12 small{display:block}#library12 #related12{max-height:170px;overflow-y:auto}#related12 button{font-size:14px;text-align:left;width:100%;margin:3px 0}#pitches select,#pitches input{min-width:0;width:100%}
-#pitch-film{display:block;width:100%;height:auto;margin:10px auto}
-#pitches .bar,#pitch-steps{display:flex;gap:5px;align-items:center;margin-bottom:8px}
-#pitches button{padding:6px 9px;font-size:14px;min-width:0}
-#pitch-steps button{flex:1}#pitch-steps .active{background:#115955;color:white}
 body{background:radial-gradient(ellipse at 95% 0,#d7f6f5,transparent 55%),linear-gradient(145deg,#e7f0ff,#f6f9ff 70%);background-attachment:fixed;color:#132e51;min-height:100vh}
 main{max-width:740px;padding:20px clamp(14px,4vw,32px) 64px}
 nav,.split{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -101,11 +96,7 @@ nav a,.split a{font-weight:650;text-decoration:none;color:#184f9e}
 nav select{width:auto;background:transparent;border:0;min-height:40px;margin:0;font-weight:650}
 h1{font-size:clamp(25px,6vw,34px);letter-spacing:-.8px;margin:10px 0 15px}h2{font-size:19px}
 #reset{font-size:14px}
-.tools{display:flex;gap:6px;padding:5px;background:#dce9f7a6;border-radius:17px;margin:0 0 18px}
-.tools button{background:transparent;border:none;flex:1;font-size:14px;padding:8px 2px;color:#45607b;font-weight:600;line-height:1.2}
-.tools button[aria-pressed=true]{background:white;box-shadow:0 3px 10px #19346112;color:#0958c5}
-.sheet,#library12,#pitches,#result{padding:clamp(14px,4vw,24px);border-radius:24px;background:#ffffffdc;box-shadow:0 10px 32px #244a7710;border:1px solid white;margin:14px 0}
-#library12>summary,#pitches>summary{display:none}
+.sheet,#result{padding:clamp(14px,4vw,24px);border-radius:24px;background:#ffffffdc;box-shadow:0 10px 32px #244a7710;border:1px solid white;margin:14px 0}
 .capture{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 12px}
 .capture .pick{background:linear-gradient(135deg,#1366e1,#164cb2);color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;line-height:1.2;min-height:64px;border-radius:18px;padding:8px}
 .capture .secondary{background:#e9f2ff;color:#1254ac}
@@ -121,19 +112,18 @@ input,select{background:#f6f9fe;border-color:#dbe6f2;font-size:16px}
 #question{margin:7px 0}
 #cloud{flex:none}
 #result{overflow-wrap:anywhere}
-#pitch-film{max-height:55svh;width:auto;max-width:100%;border-radius:14px}
-#pitch-time{padding:0}
 footer{font-size:13px}
-@media(max-width:380px){.tools button{font-size:12px}.capture .pick{font-size:13px;gap:4px}#sample{padding:1px}.fields{gap:9px}}
-#pitch-notice,#pitch-audio{display:block;margin-top:8px;font-size:13px}
-#pitch-audio{font-weight:650;color:#0d6091}
-#pitch-choices{padding-left:5px;font-size:14px}
-#pitch-film{object-fit:contain;height:auto}
-#pitch-language{font-size:14px}
-</style></head><body><main>
+@media(max-width:380px){.capture .pick{font-size:13px;gap:4px}#sample{padding:1px}.fields{gap:9px}}
+</style><script>
+const oldLink=new URL(location.href);
+if(oldLink.searchParams.has('pitch')||oldLink.searchParams.has('plan')){
+ const plansPage=new URL('../agent/',oldLink);
+ for(const key of ['pitch','plan','lang','ui'])if(oldLink.searchParams.has(key))plansPage.searchParams.set(key,oldLink.searchParams.get(key));
+ location.replace(plansPage.href);
+}
+</script></head><body><main>
 <nav><a href="../">← LIC</a><select id="uiLang" aria-label="Interface language"><option value="en">English</option><option value="hi">हिन्दी</option></select></nav>
 <div class="split"><h1>LIC Assistant</h1><button id="reset" class="quiet">નવો ગ્રાહક ↻</button></div>
-<div class="tools"><button data-tab="customer">Customer</button><button data-tab="pitches">Presentations</button><button data-tab="library12">Plans &amp; riders</button></div>
 <div id="customer">
 <div class="sheet">
 <h2>Start with a photo</h2>
@@ -217,32 +207,5 @@ footer{font-size:13px}
 <label id="check"><input type="checkbox" id="ok">મેં ઉંમર, બજેટ, લક્ષ્ય અને અંદાજ તપાસ્યાં છે. અંતિમ ક્વોટ LIC પાસેથી લેવો પડશે.</label>
 <div class="row"><a id="save" hidden class="primary" download>PNG ડાઉનલોડ</a><button id="share" disabled hidden>Share</button></div><p id="notice" role="status"></p>
 <img id="preview" hidden style="width:100%" alt="Save image"></div></section>
-</div><details id="pitches">
-<summary><b>10 LIC presentations · ગુજરાતી / हिन्दी</b></summary>
-<div style="max-width:370px;margin:12px auto"><div><div style="display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:6px"><select aria-label="Plan" id="pitch-choices"></select><select aria-label="Language" id="pitch-language"><option value="gu">ગુજરાતી</option><option value="hi">हिन्दी</option></select></div><canvas width="720" height="1280" id="pitch-film"></canvas>
-<div class="bar"><button id="pitch-play">Play</button><input aria-label="Seek" type="range" min="0" max="29.99" step=".01" value="0" id="pitch-time"><span id="pitch-sec">0s</span><button id="pitch-next">Next</button></div><div id="pitch-steps"></div><small id="pitch-audio" role="status"></small><small id="pitch-notice">Numbers are examples, subject to policy terms. Confirm eligibility, applicable taxes and current LIC illustration.</small></div>
-</div></details>
-<script type="module" src="pitches.mjs?v=16"></script>
-<details id="library12">
-<summary><b>41 પ્લાન • વિડિયો, ફ્લાયર અને Rider દર</b></summary>
-<small>LIC brochure examples • 29 Dec 2026 • No customer data is sent. Archived plans are separate.</small>
-<div class="fields"><label>પ્રકાર<select id="group12"><option value="">All current</option><option value="savings">Savings</option><option value="income">Income</option><option value="child">Children</option><option value="term">Protection</option><option value="linked">Market-linked</option><option value="pension">Pension</option><option value="health">Health</option><option value="archive">Archive only</option></select></label>
-<label>રંગ<select id="theme12"><option>Saffron</option><option>Midnight</option><option>Lagoon</option></select></label></div>
-<details id="match12" hidden><summary id="matchTitle12"></summary><div id="related12"></div></details><label>પ્લાન<select id="plan12"></select></label>
-<p id="status12"></p><label id="ratesLabel">LIC examples • age / term / pay years / cover<select id="rates12"></select></label>
-<p id="note12"></p><a id="source12" target="_blank" rel="noopener">LIC product & brochure ↗</a>
-<div class="row"><button id="play12" class="primary">▶ 24s silent</button><button id="get12" class="primary">3 flyers ↓</button></div>
-<input id="scrub12" type="range" step=".05" min="0" max="23.95" value="5" aria-label="Video time">
-<div id="jump12" class="row"><button>Features</button><button>Benefit</button><button>Death</button></div>
-<canvas id="screen12" width="720" height="1280" style="max-width:390px"></canvas>
-<p id="desc12"></p>
-<details><summary>Riders • DAB / ADDB / PWB</summary><p id="list12"></p>
-<select id="rider12" aria-label="Rider"></select><p id="rules12"></p>
-<div id="acc12"><label>Accident cover ₹<input id="amount12" type="number" min="1000" step="1000" value="100000"></label><small>Regular pay • standard risk • no police duty</small></div>
-<div id="waive12"><div class="fields"><label>Minor age<input id="minor12" type="number" min="0" max="17" value="10"></label><label>Proposer age<input id="adult12" type="number" min="18" max="55" value="30"></label></div>
-<label>Remaining pay years<input id="remain12" type="number" min="5" max="60" value="10"></label><label>Covered base premium before mode adjustments ₹<input id="prem12" type="number" min="1" value="10000"></label></div>
-<p id="price12"></p><a id="rsource12" target="_blank" rel="noopener">LIC rider brochure ↗</a>
-<small>Illustrations only. Confirm permitted sum, term and underwriting with LIC. No rider cost included in base quotes.</small></details>
-</details>
-<footer>ત્રણ કેલ્ક્યુલેટર પર આધારિત ઉદાહરણ • વ્યક્તિગત સલાહ કે અધિકૃત ક્વોટ નથી.<br><a href="../jeevan-lakshya/calculator.html?v=10">733 Calculator</a><a href="../bima-platinum/calculator.html">770 Calculator</a><a href="../jeevan-utsav/">771 Life Reserve</a><a href="../agent/">All plans</a></footer>
-</main><script type="module" src="interface.mjs?v=16"></script><script type="module" src="app.mjs?v=16"></script></body></html>
+</div><footer>ત્રણ કેલ્ક્યુલેટર પર આધારિત ઉદાહરણ • વ્યક્તિગત સલાહ કે અધિકૃત ક્વોટ નથી.<br><a href="../jeevan-lakshya/calculator.html?v=10">733 Calculator</a><a href="../bima-platinum/calculator.html">770 Calculator</a><a href="../jeevan-utsav/">771 Life Reserve</a><a href="../agent/">All plans</a></footer>
+</main><script type="module" src="interface.mjs?v=17"></script><script type="module" src="app.mjs?v=17"></script></body></html>

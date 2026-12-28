@@ -897,20 +897,8 @@ const labels={
  ]
 };
 const el=id=>document.getElementById(id),lang=el('uiLang'),q=new URLSearchParams(location.search);
-const tabs=[...document.querySelectorAll('[data-tab]')];
-function show(name){
- for(const button of tabs){
-  const panel=el(button.dataset.tab),active=name===panel.id;
-  button.setAttribute('aria-pressed',String(active));
-  panel.hidden=!active;
-  if(panel.tagName==='DETAILS')panel.open=active;
- }
-}
-tabs.forEach(b=>b.onclick=()=>show(b.dataset.tab));
-el('reset').addEventListener('click',()=>show('customer'));
-show(q.has('pitch')?'pitches':q.has('plan')?'library12':'customer');
 try{lang.value=(q.get('ui')||localStorage.getItem('lic-ui'))==='hi'?'hi':'en'}catch{}
-if(lang.value==='hi')el('lang').value='eng+hin';
+if(el('lang')&&lang.value==='hi')el('lang').value='eng+hin';
 const sources=new WeakMap(),parts=Object.keys(labels).filter(s=>/[\u0a80-\u0aff]/.test(s)).sort((a,b)=>b.length-a.length);
 function localize(node){
  if(node.nodeType!==3||!node.parentElement||node.parentElement.closest('script,style,svg,#pitch-notice,#pitch-language,#lang,#uiLang,#reply,pre'))return;
@@ -931,7 +919,7 @@ function walk(root){
 function apply(){
  document.documentElement.lang=lang.value;
  walk(document.querySelector('main'));
- el('question').placeholder=lang.value==='hi'?'PWB क्या है? बोनस, मैच्योरिटी…':'What is PWB? Bonus, maturity…';
+ if(el('question'))el('question').placeholder=lang.value==='hi'?'PWB क्या है? बोनस, मैच्योरिटी…':'What is PWB? Bonus, maturity…';
 }
 lang.onchange=()=>{try{localStorage.setItem('lic-ui',lang.value)}catch{}apply()};
 apply();
@@ -943,7 +931,7 @@ new MutationObserver(events=>{
  }
 }).observe(document.querySelector('main'),{childList:true,subtree:true,characterData:true});
 let manualReader=false;
-el('lang').addEventListener('change',()=>{manualReader=true});
+el('lang')?.addEventListener('change',()=>{manualReader=true});
 lang.addEventListener('change',()=>{
- if(!manualReader)el('lang').value=lang.value==='hi'?'eng+hin':'eng+guj';
+ if(el('lang')&&!manualReader)el('lang').value=lang.value==='hi'?'eng+hin':'eng+guj';
 });

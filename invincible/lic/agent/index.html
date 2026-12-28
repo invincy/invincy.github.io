@@ -58,7 +58,7 @@
   <meta name="theme-color" content="#00529b">
   <link rel="stylesheet" href="../../site-nav.css?v=19">
   <link rel="stylesheet" href="../workspace.css?v=8">
-  <link rel="stylesheet" href="plans.css?v=6">
+  <link rel="stylesheet" href="plans.css?v=17">
 <link rel="stylesheet" href="../../shared/dashboard-backdrop.css?v=5"><link rel="stylesheet" href="../../shared/page-chrome.css?v=3"><link rel="stylesheet" href="../../shared/workspace-polish.css?v=1"><link rel="stylesheet" href="../theme.css?v=1"></head>
 <body class="lic-agent-tools">
 <nav class="global-nav" aria-label="Primary navigation"><a class="nav-brand" href="/invincible/">INVINCIBLE</a></nav>
@@ -68,6 +68,7 @@
     <h1>LIC Plans</h1>
     <a class="catalog-builder" href="../presentation-builder/" aria-label="Open Presentation Builder" title="Presentation Builder"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg></a>
   </header>
+  <div id="browsePlans">
   <div class="catalog-search" id="catalogSearch" hidden>
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
     <input id="planSearch" type="search" placeholder="Search by name or plan number" aria-label="Find a plan by name or number" autocomplete="off">
@@ -85,35 +86,106 @@
       <optgroup label="Need">
         <option value="cover">Savings with life cover</option>
         <option value="income">Income options</option>
+        <option value="education">Education</option>
+        <option value="linked">Market-linked</option>
         <option value="lifetime">Lifetime income</option>
       </optgroup>
     </select>
     <p id="topicPrompt"></p>
   </div>
+  <div class="catalog-tools"><span>▶ 30s · हिन्दी / ગુજરાતી</span><a href="?plan=733">Brochures &amp; riders ↗</a></div>
   <p id="planResultCount" class="catalog-sr" role="status" aria-live="polite"></p>
   <section class="plan-grid" aria-label="Plans and sales pitches">
-    <a class="plan-card" href="../jeevan-lakshya/" aria-label="Open Jeevan Lakshya presentation" data-topics="start settle family cover" data-search="Jeevan Lakshya Plan 733 Family income protection">
+    <div class="plan-entry"><a class="plan-card" href="../jeevan-lakshya/" aria-label="Open Jeevan Lakshya presentation" data-topics="start settle family cover education" data-search="Jeevan Lakshya Plan 733 Family income protection">
       <span class="plan-thumb lakshya-thumb" aria-hidden="true"><img src="../jeevan-lakshya/assets/dad&amp;daughter.webp" alt="" width="500" height="500"></span>
       <div class="plan-copy"><span class="plan-number">Plan 733</span><h2>Jeevan Lakshya</h2></div>
       <span class="plan-purpose"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6Z"/><path d="m8 12 3 3 5-6"/></svg><span>Savings + life cover</span></span>
-      <svg class="plan-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg>
-    </a>
-    <a class="plan-card" href="../bima-platinum/presentations.html" aria-label="Open Bima Platinum presentation" data-topics="settle family income" data-search="Bima Platinum Plan 770 Income savings">
+      
+    </a><a class="quick" href="?pitch=733" aria-label="Play Jeevan Lakshya in 30 seconds">▶</a></div>
+    <div class="plan-entry"><a class="plan-card" href="../bima-platinum/presentations.html" aria-label="Open Bima Platinum presentation" data-topics="settle family income" data-search="Bima Platinum Plan 770 Income savings">
       <span class="plan-thumb platinum-thumb" aria-hidden="true"><img src="../bima-platinum/assets/advisor-anniversary.webp" alt="" width="760" height="759"></span>
       <div class="plan-copy"><span class="plan-number">Plan 770</span><h2>Bima Platinum</h2></div>
       <span class="plan-purpose"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="8" cy="7" rx="5" ry="2"/><path d="M3 7v9c0 3 10 3 10 0V7M3 11c0 3 10 3 10 0M17 6h4m-2-2v4M17 13l2 2 3-4"/></svg><span>Income + Booster</span></span>
-      <svg class="plan-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg>
-    </a>
-    <a class="plan-card" href="../jeevan-utsav/presentations.html" aria-label="Open Jeevan Utsav presentations" data-topics="retire income lifetime" data-search="Jeevan Utsav Plan 771 Lifelong income choice Flexi Life Reserve">
+      
+    </a><a class="quick" href="?pitch=770" aria-label="Play Bima Platinum in 30 seconds">▶</a></div>
+    <div class="plan-entry"><a class="plan-card" href="../jeevan-utsav/presentations.html" aria-label="Open Jeevan Utsav presentations" data-topics="retire income lifetime" data-search="Jeevan Utsav Plan 771 Lifelong income choice Flexi Life Reserve">
       <span class="plan-thumb utsav-thumb" aria-hidden="true"><img src="../jeevan-utsav/assets/opening-family.webp" alt="" width="768" height="512"></span>
       <div class="plan-copy"><span class="plan-number">Plan 771</span><h2>Jeevan Utsav</h2></div>
       <span class="plan-purpose"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c-3-6-9-6-9 0s6 6 9 0 9-6 9 0-6 6-9 0Z"/></svg><span>Lifetime income</span></span>
-      <svg class="plan-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg>
-    </a>
+      
+    </a><a class="quick" href="?pitch=771" aria-label="Play Jeevan Utsav in 30 seconds">▶</a></div>
+    <div class="plan-entry"><a class="plan-card narrated" href="?pitch=715" aria-label="Play New Jeevan Anand in 30 seconds" data-topics="start settle family cover lifetime" data-search="New Jeevan Anand Plan 715 Whole-life cover">
+      <span class="plan-art" style="background-position:100% 0%" aria-hidden="true"></span>
+      <div class="plan-copy"><span class="plan-number">Plan 715</span><h2>New Jeevan Anand</h2></div>
+      <span class="plan-purpose">Whole-life cover</span><span aria-hidden="true" class="quick">▶</span>
+    </a></div>
+    <div class="plan-entry"><a class="plan-card narrated" href="?pitch=736" aria-label="Play Jeevan Labh in 30 seconds" data-topics="start settle family cover" data-search="Jeevan Labh Plan 736 Limited premiums">
+      <span class="plan-art" style="background-position:80% 0%" aria-hidden="true"></span>
+      <div class="plan-copy"><span class="plan-number">Plan 736</span><h2>Jeevan Labh</h2></div>
+      <span class="plan-purpose">Limited premiums</span><span aria-hidden="true" class="quick">▶</span>
+    </a></div>
+    <div class="plan-entry"><a class="plan-card narrated" href="?pitch=745" aria-label="Play Jeevan Umang in 30 seconds" data-topics="family retire income lifetime" data-search="Jeevan Umang Plan 745 Annual income">
+      <span class="plan-art" style="background-position:40% 50%" aria-hidden="true"></span>
+      <div class="plan-copy"><span class="plan-number">Plan 745</span><h2>Jeevan Umang</h2></div>
+      <span class="plan-purpose">Annual income</span><span aria-hidden="true" class="quick">▶</span>
+    </a></div>
+    <div class="plan-entry"><a class="plan-card narrated" href="?pitch=734" aria-label="Play Jeevan Tarun in 30 seconds" data-topics="family education" data-search="Jeevan Tarun Plan 734 Child education">
+      <span class="plan-art" style="background-position:100% 100%" aria-hidden="true"></span>
+      <div class="plan-copy"><span class="plan-number">Plan 734</span><h2>Jeevan Tarun</h2></div>
+      <span class="plan-purpose">Child education</span><span aria-hidden="true" class="quick">▶</span>
+    </a></div>
+    <div class="plan-entry"><a class="plan-card narrated" href="?pitch=714" aria-label="Play New Endowment Plan in 30 seconds" data-topics="start settle cover" data-search="New Endowment Plan Plan 714 Maturity benefit">
+      <span class="plan-art" style="background-position:60% 100%" aria-hidden="true"></span>
+      <div class="plan-copy"><span class="plan-number">Plan 714</span><h2>New Endowment Plan</h2></div>
+      <span class="plan-purpose">Maturity benefit</span><span aria-hidden="true" class="quick">▶</span>
+    </a></div>
+    <div class="plan-entry"><a class="plan-card narrated" href="?pitch=873" aria-label="Play Index Plus in 30 seconds" data-topics="start linked" data-search="Index Plus Plan 873 Market-linked">
+      <span class="plan-art" style="background-position:60% 50%" aria-hidden="true"></span>
+      <div class="plan-copy"><span class="plan-number">Plan 873</span><h2>Index Plus</h2></div>
+      <span class="plan-purpose">Market-linked</span><span aria-hidden="true" class="quick">▶</span>
+    </a></div>
+    <div class="plan-entry"><a class="plan-card narrated" href="?pitch=758" aria-label="Play New Jeevan Shanti in 30 seconds" data-topics="retire income lifetime" data-search="New Jeevan Shanti Plan 758 Deferred pension">
+      <span class="plan-art" style="background-position:80% 100%" aria-hidden="true"></span>
+      <div class="plan-copy"><span class="plan-number">Plan 758</span><h2>New Jeevan Shanti</h2></div>
+      <span class="plan-purpose">Deferred pension</span><span aria-hidden="true" class="quick">▶</span>
+    </a></div>
   </section>
   <div class="catalog-empty" id="noPlans" hidden><p>No matching plans.</p><button type="button" id="clearPlanSearch">Reset filters</button></div>
+</div>
+  <section id="planView" hidden>
+    <div class="view-tools"><a id="watchPlan" hidden>▶ 30s · हिन्दी / ગુજરાતી</a><select id="uiLang" aria-label="Interface language"><option value="en">English</option><option value="hi">हिन्दी</option></select></div>
+<details hidden id="pitches">
+<summary><b>10 LIC presentations · ગુજરાતી / हिन्दी</b></summary>
+<div style="max-width:370px;margin:12px auto"><div><div style="display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:6px"><select aria-label="Plan" id="pitch-choices"></select><select aria-label="Language" id="pitch-language"><option value="gu">ગુજરાતી</option><option value="hi">हिन्दी</option></select></div><canvas width="720" height="1280" id="pitch-film"></canvas>
+<div class="bar"><button id="pitch-play">Play</button><input aria-label="Seek" type="range" min="0" max="29.99" step=".01" value="0" id="pitch-time"><span id="pitch-sec">0s</span><button id="pitch-next">Next</button></div><div id="pitch-steps"></div><small id="pitch-audio" role="status"></small><small id="pitch-notice">Numbers are examples, subject to policy terms. Confirm eligibility, applicable taxes and current LIC illustration.</small></div>
+</div><a id="detailsLink">Brochure &amp; riders ↗</a></details>
+<details hidden id="library12">
+<summary><b>41 પ્લાન • વિડિયો, ફ્લાયર અને Rider દર</b></summary>
+<small>LIC brochure examples • 29 Dec 2026 • No customer data is sent. Archived plans are separate.</small>
+<div class="fields"><label>પ્રકાર<select id="group12"><option value="">All current</option><option value="savings">Savings</option><option value="income">Income</option><option value="child">Children</option><option value="term">Protection</option><option value="linked">Market-linked</option><option value="pension">Pension</option><option value="health">Health</option><option value="archive">Archive only</option></select></label>
+<label>રંગ<select id="theme12"><option>Saffron</option><option>Midnight</option><option>Lagoon</option></select></label></div>
+<details class="match-controls"><summary>Match brochure examples</summary><div class="fields">
+<label>Age<input id="age" type="number" min="0" max="100"></label><label>Cover ₹<input id="bsa" type="number" min="0"></label>
+<label>Policy term<input id="term" type="number" min="1"></label><label>Pay years<input id="ppt" type="number" min="1"></label></div>
+<details id="match12" hidden><summary id="matchTitle12"></summary><div id="related12"></div></details></details><label>પ્લાન<select id="plan12"></select></label>
+<p id="status12"></p><label id="ratesLabel">LIC examples • age / term / pay years / cover<select id="rates12"></select></label>
+<p id="note12"></p><a id="source12" target="_blank" rel="noopener">LIC product & brochure ↗</a>
+<div class="row"><button id="play12" class="primary">▶ 24s silent</button><button id="get12" class="primary">3 flyers ↓</button></div>
+<input id="scrub12" type="range" step=".05" min="0" max="23.95" value="5" aria-label="Video time">
+<div id="jump12" class="row"><button>Features</button><button>Benefit</button><button>Death</button></div>
+<canvas id="screen12" width="720" height="1280" style="max-width:390px"></canvas>
+<p id="desc12"></p>
+<details><summary>Riders • DAB / ADDB / PWB</summary><p id="list12"></p>
+<select id="rider12" aria-label="Rider"></select><p id="rules12"></p>
+<div id="acc12"><label>Accident cover ₹<input id="amount12" type="number" min="1000" step="1000" value="100000"></label><small>Regular pay • standard risk • no police duty</small></div>
+<div id="waive12"><div class="fields"><label>Minor age<input id="minor12" type="number" min="0" max="17" value="10"></label><label>Proposer age<input id="adult12" type="number" min="18" max="55" value="30"></label></div>
+<label>Remaining pay years<input id="remain12" type="number" min="5" max="60" value="10"></label><label>Covered base premium before mode adjustments ₹<input id="prem12" type="number" min="1" value="10000"></label></div>
+<p id="price12"></p><a id="rsource12" target="_blank" rel="noopener">LIC rider brochure ↗</a>
+<small>Illustrations only. Confirm permitted sum, term and underwriting with LIC. No rider cost included in base quotes.</small></details>
+</details>
+  </section>
 </main>
-<script type="module" src="plans.mjs?v=3"></script>
+<script type="module" src="plans.mjs?v=17"></script>
 <script type="module" src="../../site-nav.js?v=7"></script>
 </body>
 </html>
