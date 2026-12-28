@@ -96,68 +96,94 @@ try{pref=localStorage.getItem(key)}catch{}
 lang.value=(query.get('lang')||pref)==='hi'?'hi':'gu';
 lang.onchange=()=>{try{localStorage.setItem(key,lang.value)}catch{}show(+sel.value,true)};
 records.forEach((p,i)=>sel.add(new Option(p.n+" • "+p.title,i)));
-function paint(t){scrub.value=t;if(art.naturalWidth)frame(c,current,art,t);el("sec").textContent=Math.floor(t)+"s";[...el("steps").children].forEach((b,i)=>b.classList.toggle('active',i===Math.floor(t/6)))}
-function stop(){playing=false;cancelAnimationFrame(token);el("play").textContent="Play"}
+const cue={"715-hi": [0, 6.32, 13.37, 19.76, 26.78, 30], "736-hi": [0, 7.9, 11.9, 17.22, 23.77, 30], "733-hi": [0, 7.75, 11.67, 17.36, 26.71, 30], "771-hi": [0, 7.36, 11.77, 18.16, 26.09, 30], "770-hi": [0, 7.22, 10.53, 17.47, 21.44, 30], "745-hi": [0, 5.73, 10.55, 14.3, 25.53, 30], "734-hi": [0, 4.59, 8.28, 11.88, 24.0, 30], "714-hi": [0, 4.74, 12.92, 18.99, 23.2, 30], "873-hi": [0, 7.09, 10.05, 17.36, 24.45, 30], "758-hi": [0, 5.44, 7.59, 13.23, 25.7, 30], "715-gu": [0, 6.7, 14.15, 20.01, 27.44, 30], "736-gu": [0, 8.55, 13.88, 19.3, 26.89, 30], "733-gu": [0, 7.08, 10.47, 17.2, 26.69, 30], "771-gu": [0, 7.19, 11.84, 16.97, 27.77, 30], "770-gu": [0, 7.69, 11.68, 18.52, 23.88, 30], "745-gu": [0, 4.18, 7.85, 11.49, 21.97, 30], "734-gu": [0, 6.65, 9.3, 13.43, 25.69, 30], "714-gu": [0, 4.89, 12.84, 18.91, 23.28, 30], "873-gu": [0, 6.8, 10.63, 18.7, 26.07, 30], "758-gu": [0, 5.08, 8.76, 12.05, 25.79, 30]};
+const recording=k=>new URL('./audio/'+k+'.mp3',import.meta.url).href;
+const sound=new Audio();
+sound.preload='metadata';
+let generation=0,ready;
+const loaded=new Map();
+function loadTrack(id){
+ if(loaded.has(id))return loaded.get(id);
+ const src=recording(id);
+ const job=src.startsWith('data:')?Promise.resolve(src):fetch(src).then(async r=>{
+  if(!r.ok)throw Error('Track unavailable');
+  return URL.createObjectURL(await r.blob())
+ }).catch(()=>{loaded.delete(id);return null});
+ loaded.set(id,job);return job
+}
+function track(){return current.n+'-'+lang.value}
+function clock(t){
+ const a=cue[track()],j=Math.min(4,Math.floor(t/6));
+ return a[j]+(a[j+1]-a[j])*(t-j*6)/6;
+}
+function position(seconds){
+ const a=cue[track()];let j=0;
+ while(j<4&&seconds>=a[j+1])j++;
+ return Math.min(29.99,6*j+6*Math.max(0,seconds-a[j])/(a[j+1]-a[j]));
+}
+function paint(t){
+ scrub.value=t;
+ if(art.naturalWidth)frame(c,current,art,t);
+ el('sec').textContent=Math.floor(clock(t))+'s';
+ [...el('steps').children].forEach((b,i)=>{
+  b.classList.toggle('active',i===Math.floor(t/6));
+  const label=Math.round(cue[track()][i])+'s';
+  if(b.textContent!==label)b.textContent=label;
+ });
+}
+function stop(){
+ generation++;playing=false;cancelAnimationFrame(token);sound.pause();el("play").textContent="Play"
+}
+function audioError(){
+ stop();el('audio').textContent=lang.value==='hi'?'ऑडियो नहीं चला। फिर कोशिश करें।':'ઑડિયો શરૂ થયો નથી. ફરી પ્રયાસ કરો.';
+}
+function selectTrack(){
+ stop();
+ const id=track();
+ ready=loadTrack(id);
+ loadTrack(current.n+'-'+(lang.value==='hi'?'gu':'hi'));
+ sound.removeAttribute('src');sound.load();
+ ready.then(url=>{if(track()!==id)return;if(url){sound.dataset.track=id;sound.src=url}else audioError()});
+ el('audio').textContent='Aoede · '+(lang.value==='hi'?'हिन्दी':'ગુજરાતી')+' · 1.2×';
+}
+async function play(){
+ if(playing)return stop();
+ if(+scrub.value>=29.95)paint(0);
+ const id=++generation;
+ const when=clock(+scrub.value);
+ playing=true;el('play').textContent='Pause';
+ sound.onended=()=>{if(id===generation){paint(29.99);stop()}};
+ function draw(){if(!playing||id!==generation)return;paint(position(sound.currentTime));token=requestAnimationFrame(draw)}
+ const url=await ready;
+ if(id!==generation)return;
+ if(!url)return audioError();
+ if(sound.readyState===0){
+  await new Promise(resolve=>{
+   const done=()=>{sound.removeEventListener('loadedmetadata',done);sound.removeEventListener('error',done);clearTimeout(timer);resolve()};
+   const timer=setTimeout(done,12000);
+   sound.addEventListener('loadedmetadata',done);sound.addEventListener('error',done);
+   sound.preload='auto';
+  });
+ }
+ if(id!==generation)return;
+ if(!sound.readyState)return audioError();
+ sound.currentTime=when;
+ sound.play().then(()=>{if(id===generation)draw()}).catch(()=>{if(id===generation)audioError()});
+}
 function show(i,keep=false){
- if(!keep)stop();
+ const resume=keep&&playing;stop();
  sel.selectedIndex=i;
  const hi=lang.value==='hi';
  current=hi?{...records[i],...hindi[records[i].n],language:'hi'}:records[i];
  c.lang=lang.value;
  c.setAttribute('aria-label',current.title+' • '+current.tag);
- el('notice').textContent=hi?'30 सेकंड का ड्राफ्ट • बिना आवाज़। रकम सिर्फ उदाहरण है। पात्रता, कर और शर्तें LIC के मौजूदा Benefit Illustration में जाँचें।':'30 સેકન્ડનો ડ્રાફ્ટ • અવાજ વગર. રકમ માત્ર ઉદાહરણ છે. પાત્રતા, કર અને શરતો LICના હાલના Benefit Illustrationમાં તપાસો.';
- ;paint(keep?+scrub.value:0)}
+ el('notice').textContent=hi?'रकम सिर्फ उदाहरण है। पात्रता, कर और शर्तें LIC के मौजूदा Benefit Illustration में जाँचें।':'રકમ માત્ર ઉદાહરણ છે. પાત્રતા, કર અને શરતો LICના હાલના Benefit Illustrationમાં તપાસો.';
+ ;selectTrack();paint(keep?+scrub.value:0);if(resume)play()}
 for(let i=0;i<5;i++){let b=document.createElement("button");b.textContent=(i*6)+"s";b.onclick=()=>{stop();paint(i*6+.95)};el("steps").append(b)}
 sel.onchange=()=>show(+sel.value);el("next").onclick=()=>show((+sel.value+1)%10);scrub.oninput=()=>{stop();paint(+scrub.value)};
-el("play").onclick=()=>{if(playing)return stop();playing=true;el("play").textContent="Pause";const start=performance.now()-(+scrub.value>=29.95?0:+scrub.value)*1000;function step(now){if(!playing)return;let t=Math.max(0,(now-start)/1000);paint(Math.min(t,29.99));if(t>=29.99)return stop();token=requestAnimationFrame(step)}token=requestAnimationFrame(step)};
+el("play").onclick=play;
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
 show(Math.max(0,records.findIndex(p=>p.n===Number(query.get("pitch")))));art.onload=()=>paint(+scrub.value);art.src=new URL('./art.webp',import.meta.url).href;
 const panel=document.getElementById('pitches');
 panel.addEventListener('toggle',()=>{if(!panel.open)stop()});
 if(query.has('pitch'))panel.open=true;
-// Owner-only batch. No recording on load or on presentation playback.
-if(query.get('studio')==='voice'){
- const form=document.createElement('section');
- form.innerHTML='<h2>Aoede · LIC production</h2><input type="file" accept=".json" aria-label="Narration scripts"><p></p><button disabled>Record missing tracks</button> <button disabled>Export recordings</button><pre style="white-space:pre-wrap"></pre>';
- document.querySelector('main').prepend(form);
- const [start,save]=form.querySelectorAll('button'),log=form.querySelector('pre'),file=form.querySelector('input'),status=form.querySelector('p');
- let scripts,clips={},busy=false;
- const ids=['hi','gu'].flatMap(l=>records.map(p=>p.n+'-'+l));
- file.onchange=async()=>{
-  start.disabled=true;
-  if(!file.files.length)return;
-  try{
-   scripts=JSON.parse(await file.files[0].text());
-   if(ids.some(k=>typeof scripts[k]!=='string'||!scripts[k].trim()||scripts[k].length>750))throw Error('Check scripts');
-   status.textContent='10 plans · 20 scripts · Hindi + Gujarati · Gemini Flash · Aoede · Social media · 1.2× in player. Uses Creator Studio quota.';
-   start.disabled=false;
-  }catch(e){status.textContent=e.message}
- };
- save.onclick=()=>{
-  const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(clips)],{type:'application/json'}));link.download='LIC-Aoede.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),60000)
- };
- start.onclick=async()=>{
-  if(busy)return;
-  file.disabled=start.disabled=busy=true;
-  try{
-   const {loadVoices,generateVoiceover}=await import('../../creator/tts-api.js');
-   const voices=await loadVoices();
-   for(const id of ids){
-    if(clips[id])continue;
-    const languageCode=id.slice(-2)+'-IN',voiceName=languageCode+'-Gemini-Aoede';
-    if(!voices.some(v=>v.name===voiceName))throw Error('Missing '+voiceName);
-    const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(id+scripts[id])))).join('-');
-    const cache=await caches.open('lic-narration-v1'),key=new URL('recordings/'+hash,location.href).href;
-    const prior=await cache.match(key);
-    status.textContent='Recording '+id;
-    const result=prior?await prior.json():await generateVoiceover({engine:'gemini',modelName:'gemini-2.5-flash-tts',title:'LIC '+id,text:scripts[id],mode:'text',voiceName,languageCode,speed:1,pitch:0,volume:0,paragraphPause:0,delivery:'social',direction:'Speak naturally to one person, friendly, engaging and clear. Brief pauses between ideas. Keep the numbers precise.'});
-    if(!result.audioBase64||result.mimeType!=='audio/mpeg')throw Error('No MP3 for '+id);
-    clips[id]={audio:result.audioBase64,duration:result.durationSeconds,voiceName};
-    save.disabled=false;
-    log.textContent+=id+' · '+result.durationSeconds+'s\n';
-    if(!prior)await cache.put(key,new Response(JSON.stringify(result)));
-   }
-   status.textContent='20 tracks complete';
-  }catch(e){status.textContent+=' · '+e.message;start.disabled=false}
-  finally{busy=false}
- };
-}

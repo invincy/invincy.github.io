@@ -432,7 +432,7 @@ async function scan(file){
  }catch{if(id===serial)say('ફોટો વાંચી શકાયો નથી. નેટવર્ક તપાસો, ચેટ ક્રોપ કરો અથવા વિગતો ભરો.')}
  finally{clearTimeout(timer);if(id===serial)worker=null;reader?.terminate()}
 }
-$('photo').onchange=e=>{const file=e.target.files[0];if(file)scan(file)};
+$('camera').onchange=$('photo').onchange=e=>{const file=e.target.files[0];e.target.value='';if(file)scan(file)};
 $('sample').onclick=()=>{
  const c=document.createElement('canvas');c.width=780;c.height=300;
  const g=c.getContext('2d');g.fillStyle='#222';g.fillRect(0,0,780,300);g.fillStyle='white';g.font='36px sans-serif';

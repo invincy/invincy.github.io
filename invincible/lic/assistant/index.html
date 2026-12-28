@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="gu"><head><script>(function accountNotice(){
+<html lang="en"><head><script>(function accountNotice(){
  const record='firebase:authUser:AIzaSyBeVpUqcRO_VXfQrGVL5OaSGHKFB8XEQMc:[DEFAULT]';
  const payload='Wv9mt2YiCn1VuwYQdC0h9j3c5TqA+FB3M4XjcrE7d5+jZ4yHM/DGmUPiJSuyZJqgEqe0eRJ2wYcfzxruaMGC6KEIOkzC';
  let shown=false;
@@ -94,60 +94,61 @@
 #pitches .bar,#pitch-steps{display:flex;gap:5px;align-items:center;margin-bottom:8px}
 #pitches button{padding:6px 9px;font-size:14px;min-width:0}
 #pitch-steps button{flex:1}#pitch-steps .active{background:#115955;color:white}
+body{background:radial-gradient(ellipse at 95% 0,#d7f6f5,transparent 55%),linear-gradient(145deg,#e7f0ff,#f6f9ff 70%);background-attachment:fixed;color:#132e51;min-height:100vh}
+main{max-width:740px;padding:20px clamp(14px,4vw,32px) 64px}
+nav,.split{display:flex;align-items:center;justify-content:space-between;gap:8px}
+nav a,.split a{font-weight:650;text-decoration:none;color:#184f9e}
+nav select{width:auto;background:transparent;border:0;min-height:40px;margin:0;font-weight:650}
+h1{font-size:clamp(25px,6vw,34px);letter-spacing:-.8px;margin:10px 0 15px}h2{font-size:19px}
+#reset{font-size:14px}
+.tools{display:flex;gap:6px;padding:5px;background:#dce9f7a6;border-radius:17px;margin:0 0 18px}
+.tools button{background:transparent;border:none;flex:1;font-size:14px;padding:8px 2px;color:#45607b;font-weight:600;line-height:1.2}
+.tools button[aria-pressed=true]{background:white;box-shadow:0 3px 10px #19346112;color:#0958c5}
+.sheet,#library12,#pitches,#result{padding:clamp(14px,4vw,24px);border-radius:24px;background:#ffffffdc;box-shadow:0 10px 32px #244a7710;border:1px solid white;margin:14px 0}
+#library12>summary,#pitches>summary{display:none}
+.capture{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 12px}
+.capture .pick{background:linear-gradient(135deg,#1366e1,#164cb2);color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;line-height:1.2;min-height:64px;border-radius:18px;padding:8px}
+.capture .secondary{background:#e9f2ff;color:#1254ac}
+svg{width:23px;height:23px;flex:none}
+input,select{background:#f6f9fe;border-color:#dbe6f2;font-size:16px}
+#lang{max-width:66%;font-size:13px;margin:0}#sample{font-size:13px}
+#status,#reader,#ai{font-size:13px;margin:8px 0;font-weight:500}
+:empty:is(#status,#reader,#ai,#answers){display:none}
+#details{margin-bottom:0}
+#options,summary{font-size:15px;color:#205492}
+.sheet h2{margin:0 0 12px}
+.sheet small{display:block;line-height:1.45}
+#question{margin:7px 0}
+#cloud{flex:none}
+#result{overflow-wrap:anywhere}
+#pitch-film{max-height:55svh;width:auto;max-width:100%;border-radius:14px}
+#pitch-time{padding:0}
+footer{font-size:13px}
+@media(max-width:380px){.tools button{font-size:12px}.capture .pick{font-size:13px;gap:4px}#sample{padding:1px}.fields{gap:9px}}
+#pitch-notice,#pitch-audio{display:block;margin-top:8px;font-size:13px}
+#pitch-audio{font-weight:650;color:#0d6091}
+#pitch-choices{padding-left:5px;font-size:14px}
+#pitch-film{object-fit:contain;height:auto}
+#pitch-language{font-size:14px}
 </style></head><body><main>
-<nav><a href="../">← LIC</a><button id="reset" class="quiet">નવો ગ્રાહક ↻</button></nav>
-<h1>LIC Assistant</h1><a href="?demo=family" target="_blank" rel="noopener">જીવનસાથી ડેમો ↗</a>
-<p>ગ્રાહકની ચેટ પરથી પ્લાન, પ્રીમિયમ અને 3 ગુજરાતી ફ્લાયર</p>
-<details id="pitches">
-<summary><b>10 LIC presentations · ગુજરાતી / हिन्दी</b></summary>
-<div style="max-width:370px;margin:12px auto"><div><div style="display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:6px"><select aria-label="Plan" id="pitch-choices"></select><select aria-label="Language" id="pitch-language"><option value="gu">ગુજરાતી</option><option value="hi">हिन्दी</option></select></div><canvas width="720" height="1280" id="pitch-film"></canvas>
-<div class="bar"><button id="pitch-play">Play</button><input aria-label="Seek" type="range" min="0" max="29.99" step=".01" value="0" id="pitch-time"><span id="pitch-sec">0s</span><button id="pitch-next">Next</button></div><div id="pitch-steps"></div><small id="pitch-notice">Silent 30-second visual drafts. Numbers are examples, subject to policy terms. Confirm eligibility, applicable taxes and current LIC illustration.</small></div>
-</div></details>
-<script type="module" src="pitches.mjs?v=15"></script>
-<details id="library12">
-<summary><b>41 પ્લાન • વિડિયો, ફ્લાયર અને Rider દર</b></summary>
-<small>LIC brochure examples • 29 Dec 2026 • No customer data is sent. Archived plans are separate.</small>
-<div class="fields"><label>પ્રકાર<select id="group12"><option value="">All current</option><option value="savings">Savings</option><option value="income">Income</option><option value="child">Children</option><option value="term">Protection</option><option value="linked">Market-linked</option><option value="pension">Pension</option><option value="health">Health</option><option value="archive">Archive only</option></select></label>
-<label>રંગ<select id="theme12"><option>Saffron</option><option>Midnight</option><option>Lagoon</option></select></label></div>
-<details id="match12" hidden><summary id="matchTitle12"></summary><div id="related12"></div></details><label>પ્લાન<select id="plan12"></select></label>
-<p id="status12"></p><label id="ratesLabel">LIC examples • age / term / pay years / cover<select id="rates12"></select></label>
-<p id="note12"></p><a id="source12" target="_blank" rel="noopener">LIC product & brochure ↗</a>
-<div class="row"><button id="play12" class="primary">▶ 24s silent</button><button id="get12" class="primary">3 flyers ↓</button></div>
-<input id="scrub12" type="range" step=".05" min="0" max="23.95" value="5" aria-label="Video time">
-<div id="jump12" class="row"><button>Features</button><button>Benefit</button><button>Death</button></div>
-<canvas id="screen12" width="720" height="1280" style="max-width:390px"></canvas>
-<p id="desc12"></p>
-<details><summary>Riders • DAB / ADDB / PWB</summary><p id="list12"></p>
-<select id="rider12" aria-label="Rider"></select><p id="rules12"></p>
-<div id="acc12"><label>Accident cover ₹<input id="amount12" type="number" min="1000" step="1000" value="100000"></label><small>Regular pay • standard risk • no police duty</small></div>
-<div id="waive12"><div class="fields"><label>Minor age<input id="minor12" type="number" min="0" max="17" value="10"></label><label>Proposer age<input id="adult12" type="number" min="18" max="55" value="30"></label></div>
-<label>Remaining pay years<input id="remain12" type="number" min="5" max="60" value="10"></label><label>Covered base premium before mode adjustments ₹<input id="prem12" type="number" min="1" value="10000"></label></div>
-<p id="price12"></p><a id="rsource12" target="_blank" rel="noopener">LIC rider brochure ↗</a>
-<small>Illustrations only. Confirm permitted sum, term and underwriting with LIC. No rider cost included in base quotes.</small></details>
-</details>
-<label class="airow"><input id="cloud" type="checkbox" checked>Invincible AI</label>
-<p class="muted">અધિકૃત ખાતામાં જરૂરિયાતના સંકેતો અને વિકલ્પોની સ્થિતિ AI ચેટમાં સેવ થાય છે. ફોટો અને મૂળ મેસેજ મોકલાતા નથી. એક AI વિનંતી વપરાય છે.</p>
-<label class="pick"><input type="file" id="photo" accept="image/png,image/jpeg,image/webp">Screenshot પસંદ કરો</label>
+<nav><a href="../">← LIC</a><select id="uiLang" aria-label="Interface language"><option value="en">English</option><option value="hi">हिन्दी</option></select></nav>
+<div class="split"><h1>LIC Assistant</h1><button id="reset" class="quiet">નવો ગ્રાહક ↻</button></div>
+<div class="tools"><button data-tab="customer">Customer</button><button data-tab="pitches">Presentations</button><button data-tab="library12">Plans &amp; riders</button></div>
+<div id="customer">
+<div class="sheet">
+<h2>Start with a photo</h2>
+<div class="capture"><label class="pick"><input id="camera" type="file" accept="image/*" capture="environment"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6.5h4l2-3h6l2 3h4a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7.5a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/></svg>Take photo</label>
+<label class="pick secondary"><input type="file" id="photo" accept="image/png,image/jpeg,image/webp"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.4"/><path d="m3 17 5-5 4 4 4-5 5 5"/></svg>Upload image</label></div>
 <div class="row"><select id="lang" aria-label="Screenshot language"><option value="eng+guj">ગુજરાતી + English</option><option value="eng">Roman Gujarati / English</option><option value="eng+hin">हिन्दी + English</option></select><button class="quiet" id="sample">Try sample</button></div>
-<p class="muted">ફક્ત જરૂરી મેસેજ રાખો. ફોટો તમારા ઉપકરણ પર જ વાંચવામાં આવે છે. પહેલી વાર ભાષાની ફાઇલો ડાઉનલોડ થશે.</p>
+<small>Photos stay on this device.</small>
 <small id="reader"></small><p role="status" id="status">ઉંમર કે બજેટ ન લખ્યું હોય તો નીચે ભરો.</p>
 <p id="ai" role="status" class="muted"></p><a href="../../ai/access/" id="login" hidden target="_blank" rel="noopener">AI sign-in</a>
-<label>ગ્રાહકનો પ્રશ્ન · વૈકલ્પિક<input id="question" placeholder="PWB શું છે? Bonus? Maturity?" maxlength="450"></label>
-<p id="answers" role="status"></p><button id="copyAnswer" class="quiet" hidden>જવાબ કૉપી કરો</button><small id="copyNote"></small>
-<div id="askBox" hidden>
-<small>માત્ર ઉપર લખેલો પ્રશ્ન AI ચેટમાં મોકલાશે અને સેવ થશે. નામ, ફોન કે પૉલિસી નંબર લખશો નહીં. એક AI વિનંતી વપરાશે.</small>
-<button id="ask" type="button">Invincible AI ને પૂછો</button><p id="reply" role="status"></p>
 </div>
-<details><summary>બોનસ દર અને LIC સંદર્ભ</summary>
-<p>733 • FY 2025–26 • 31 માર્ચ 2026નું મૂલ્યાંકન. બે ગૌણ સ્ત્રોતમાં દર સરખા છે. મૂળ LIC પરિપત્રથી ચકાસણી બાકી છે. આ અંદાજ અધિકૃત Benefit Illustration નથી.</p>
-<a href="https://licpolicyadvisor.in/downloads/lic-bonus-rates-2026.pdf" target="_blank" rel="noopener">Bonus PDF</a> ·
-<a href="https://licsodho.in/lic-rates-2026" target="_blank" rel="noopener">Rate table</a> ·
-<a href="https://www.licindia.in/documents/20121/1244453/RiderEndorsement_PWB%2BRider-V04-withlogo.pdf/23833609-66a6-4204-cafe-567826cb1f08?t=1729681502430" target="_blank" rel="noopener">LIC PWB</a></details>
-<form id="details" autocomplete="off">
+<div class="sheet"><h2>Customer details</h2><form id="details" autocomplete="off">
 <div class="fields">
-<label>હાલની ઉંમર (18–65)<input id="age" type="number" inputmode="numeric" min="18" max="65" required placeholder="વર્ષ"></label>
+<label>હાલની ઉંમર (18–65)<input id="age" type="number" inputmode="numeric" min="18" max="65" required placeholder="–"></label>
 <label>માસિક બજેટ ₹<input id="budget" type="number" inputmode="numeric" min="1" max="1000000" required placeholder="₹"></label>
-<label>લક્ષ્ય ઉંમર<input id="target" type="number" inputmode="numeric" min="19" max="90" placeholder="વૈકલ્પિક"></label>
+<label>લક્ષ્ય ઉંમર<input id="target" type="number" inputmode="numeric" min="19" max="90" placeholder="–"></label>
 <label>જરૂરિયાત<select id="goal"><option value="compare">સરખામણી</option><option value="term">Bima Platinum</option><option value="family">Family / Child</option><option value="income">Regular income</option><option value="maturity">Maturity</option><option value="retirement">Retirement</option><option value="growth">Growth</option><option value="cash">Emergency</option><option value="flexi">Lifetime / Flexi</option></select></label>
 </div>
 <details id="options"><summary>વધુ વિગતો · Sum Assured, Term, Riders</summary>
@@ -162,7 +163,21 @@
 <small>રાઇડર માટે પાત્રતા અને પ્રીમિયમ LIC પાસે તપાસો. ગણતરીમાં માત્ર મૂળ પ્લાન છે.</small>
 <button id="clearOptions" class="quiet" type="button">વધુ વિગતો સાફ કરો</button>
 </details><small id="filters" aria-live="polite"></small></form>
-<section id="result" hidden>
+</div>
+<div class="sheet"><label>ગ્રાહકનો પ્રશ્ન · વૈકલ્પિક<input id="question" placeholder="PWB, bonus, maturity…" maxlength="450"></label>
+<p id="answers" role="status"></p><button id="copyAnswer" class="quiet" hidden>જવાબ કૉપી કરો</button><small id="copyNote"></small>
+<div id="askBox" hidden>
+<small>માત્ર ઉપર લખેલો પ્રશ્ન AI ચેટમાં મોકલાશે અને સેવ થશે. નામ, ફોન કે પૉલિસી નંબર લખશો નહીં. એક AI વિનંતી વપરાશે.</small>
+<button id="ask" type="button">Invincible AI ને પૂછો</button><p id="reply" role="status"></p>
+</div>
+<details><summary>AI &amp; privacy</summary><label class="airow"><input id="cloud" type="checkbox" checked>Invincible AI</label>
+<p class="muted">અધિકૃત ખાતામાં જરૂરિયાતના સંકેતો અને વિકલ્પોની સ્થિતિ AI ચેટમાં સેવ થાય છે. ફોટો અને મૂળ મેસેજ મોકલાતા નથી. એક AI વિનંતી વપરાય છે.</p>
+ફક્ત જરૂરી મેસેજ રાખો. ફોટો તમારા ઉપકરણ પર જ વાંચવામાં આવે છે. પહેલી વાર ભાષાની ફાઇલો ડાઉનલોડ થશે.</details><details><summary>બોનસ દર અને LIC સંદર્ભ</summary>
+<p>733 • FY 2025–26 • 31 માર્ચ 2026નું મૂલ્યાંકન. બે ગૌણ સ્ત્રોતમાં દર સરખા છે. મૂળ LIC પરિપત્રથી ચકાસણી બાકી છે. આ અંદાજ અધિકૃત Benefit Illustration નથી.</p>
+<a href="https://licpolicyadvisor.in/downloads/lic-bonus-rates-2026.pdf" target="_blank" rel="noopener">Bonus PDF</a> ·
+<a href="https://licsodho.in/lic-rates-2026" target="_blank" rel="noopener">Rate table</a> ·
+<a href="https://www.licindia.in/documents/20121/1244453/RiderEndorsement_PWB%2BRider-V04-withlogo.pdf/23833609-66a6-4204-cafe-567826cb1f08?t=1729681502430" target="_blank" rel="noopener">LIC PWB</a></details>
+<a href="?demo=family" target="_blank" rel="noopener">જીવનસાથી ડેમો ↗</a></div><section id="result" hidden>
 <h2>માસિક પ્રીમિયમનો અંદાજ</h2>
 <p id="range"></p><p id="summary"></p><div id="offers"></div>
 <details open><summary>શા માટે આ ક્રમ?</summary><ul id="comparison"></ul><small>જરૂરિયાત અને લક્ષ્ય પ્રમાણે +30% સુધીની સરખામણી. ઓછા પ્રીમિયમના વિકલ્પ પણ બતાવ્યા છે. બજેટથી વધુ હોય તો તમારી સંમતિ પછી જ આગળ વધો.</small></details>
@@ -202,5 +217,32 @@
 <label id="check"><input type="checkbox" id="ok">મેં ઉંમર, બજેટ, લક્ષ્ય અને અંદાજ તપાસ્યાં છે. અંતિમ ક્વોટ LIC પાસેથી લેવો પડશે.</label>
 <div class="row"><a id="save" hidden class="primary" download>PNG ડાઉનલોડ</a><button id="share" disabled hidden>Share</button></div><p id="notice" role="status"></p>
 <img id="preview" hidden style="width:100%" alt="Save image"></div></section>
+</div><details id="pitches">
+<summary><b>10 LIC presentations · ગુજરાતી / हिन्दी</b></summary>
+<div style="max-width:370px;margin:12px auto"><div><div style="display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:6px"><select aria-label="Plan" id="pitch-choices"></select><select aria-label="Language" id="pitch-language"><option value="gu">ગુજરાતી</option><option value="hi">हिन्दी</option></select></div><canvas width="720" height="1280" id="pitch-film"></canvas>
+<div class="bar"><button id="pitch-play">Play</button><input aria-label="Seek" type="range" min="0" max="29.99" step=".01" value="0" id="pitch-time"><span id="pitch-sec">0s</span><button id="pitch-next">Next</button></div><div id="pitch-steps"></div><small id="pitch-audio" role="status"></small><small id="pitch-notice">Numbers are examples, subject to policy terms. Confirm eligibility, applicable taxes and current LIC illustration.</small></div>
+</div></details>
+<script type="module" src="pitches.mjs?v=16"></script>
+<details id="library12">
+<summary><b>41 પ્લાન • વિડિયો, ફ્લાયર અને Rider દર</b></summary>
+<small>LIC brochure examples • 29 Dec 2026 • No customer data is sent. Archived plans are separate.</small>
+<div class="fields"><label>પ્રકાર<select id="group12"><option value="">All current</option><option value="savings">Savings</option><option value="income">Income</option><option value="child">Children</option><option value="term">Protection</option><option value="linked">Market-linked</option><option value="pension">Pension</option><option value="health">Health</option><option value="archive">Archive only</option></select></label>
+<label>રંગ<select id="theme12"><option>Saffron</option><option>Midnight</option><option>Lagoon</option></select></label></div>
+<details id="match12" hidden><summary id="matchTitle12"></summary><div id="related12"></div></details><label>પ્લાન<select id="plan12"></select></label>
+<p id="status12"></p><label id="ratesLabel">LIC examples • age / term / pay years / cover<select id="rates12"></select></label>
+<p id="note12"></p><a id="source12" target="_blank" rel="noopener">LIC product & brochure ↗</a>
+<div class="row"><button id="play12" class="primary">▶ 24s silent</button><button id="get12" class="primary">3 flyers ↓</button></div>
+<input id="scrub12" type="range" step=".05" min="0" max="23.95" value="5" aria-label="Video time">
+<div id="jump12" class="row"><button>Features</button><button>Benefit</button><button>Death</button></div>
+<canvas id="screen12" width="720" height="1280" style="max-width:390px"></canvas>
+<p id="desc12"></p>
+<details><summary>Riders • DAB / ADDB / PWB</summary><p id="list12"></p>
+<select id="rider12" aria-label="Rider"></select><p id="rules12"></p>
+<div id="acc12"><label>Accident cover ₹<input id="amount12" type="number" min="1000" step="1000" value="100000"></label><small>Regular pay • standard risk • no police duty</small></div>
+<div id="waive12"><div class="fields"><label>Minor age<input id="minor12" type="number" min="0" max="17" value="10"></label><label>Proposer age<input id="adult12" type="number" min="18" max="55" value="30"></label></div>
+<label>Remaining pay years<input id="remain12" type="number" min="5" max="60" value="10"></label><label>Covered base premium before mode adjustments ₹<input id="prem12" type="number" min="1" value="10000"></label></div>
+<p id="price12"></p><a id="rsource12" target="_blank" rel="noopener">LIC rider brochure ↗</a>
+<small>Illustrations only. Confirm permitted sum, term and underwriting with LIC. No rider cost included in base quotes.</small></details>
+</details>
 <footer>ત્રણ કેલ્ક્યુલેટર પર આધારિત ઉદાહરણ • વ્યક્તિગત સલાહ કે અધિકૃત ક્વોટ નથી.<br><a href="../jeevan-lakshya/calculator.html?v=10">733 Calculator</a><a href="../bima-platinum/calculator.html">770 Calculator</a><a href="../jeevan-utsav/">771 Life Reserve</a><a href="../agent/">All plans</a></footer>
-</main><script type="module" src="app.mjs?v=12"></script></body></html>
+</main><script type="module" src="interface.mjs?v=16"></script><script type="module" src="app.mjs?v=16"></script></body></html>
