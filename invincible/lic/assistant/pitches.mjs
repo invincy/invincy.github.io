@@ -114,3 +114,50 @@ show(Math.max(0,records.findIndex(p=>p.n===Number(query.get("pitch")))));art.onl
 const panel=document.getElementById('pitches');
 panel.addEventListener('toggle',()=>{if(!panel.open)stop()});
 if(query.has('pitch'))panel.open=true;
+// Owner-only batch. No recording on load or on presentation playback.
+if(query.get('studio')==='voice'){
+ const form=document.createElement('section');
+ form.innerHTML='<h2>Aoede · LIC production</h2><input type="file" accept=".json" aria-label="Narration scripts"><p></p><button disabled>Record missing tracks</button> <button disabled>Export recordings</button><pre style="white-space:pre-wrap"></pre>';
+ document.querySelector('main').prepend(form);
+ const [start,save]=form.querySelectorAll('button'),log=form.querySelector('pre'),file=form.querySelector('input'),status=form.querySelector('p');
+ let scripts,clips={},busy=false;
+ const ids=['hi','gu'].flatMap(l=>records.map(p=>p.n+'-'+l));
+ file.onchange=async()=>{
+  start.disabled=true;
+  if(!file.files.length)return;
+  try{
+   scripts=JSON.parse(await file.files[0].text());
+   if(ids.some(k=>typeof scripts[k]!=='string'||!scripts[k].trim()||scripts[k].length>750))throw Error('Check scripts');
+   status.textContent='10 plans · 20 scripts · Hindi + Gujarati · Gemini Flash · Aoede · Social media · 1.2× in player. Uses Creator Studio quota.';
+   start.disabled=false;
+  }catch(e){status.textContent=e.message}
+ };
+ save.onclick=()=>{
+  const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(clips)],{type:'application/json'}));link.download='LIC-Aoede.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),60000)
+ };
+ start.onclick=async()=>{
+  if(busy)return;
+  file.disabled=start.disabled=busy=true;
+  try{
+   const {loadVoices,generateVoiceover}=await import('../../creator/tts-api.js');
+   const voices=await loadVoices();
+   for(const id of ids){
+    if(clips[id])continue;
+    const languageCode=id.slice(-2)+'-IN',voiceName=languageCode+'-Gemini-Aoede';
+    if(!voices.some(v=>v.name===voiceName))throw Error('Missing '+voiceName);
+    const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(id+scripts[id])))).join('-');
+    const cache=await caches.open('lic-narration-v1'),key=new URL('recordings/'+hash,location.href).href;
+    const prior=await cache.match(key);
+    status.textContent='Recording '+id;
+    const result=prior?await prior.json():await generateVoiceover({engine:'gemini',modelName:'gemini-2.5-flash-tts',title:'LIC '+id,text:scripts[id],mode:'text',voiceName,languageCode,speed:1,pitch:0,volume:0,paragraphPause:0,delivery:'social',direction:'Speak naturally to one person, friendly, engaging and clear. Brief pauses between ideas. Keep the numbers precise.'});
+    if(!result.audioBase64||result.mimeType!=='audio/mpeg')throw Error('No MP3 for '+id);
+    clips[id]={audio:result.audioBase64,duration:result.durationSeconds,voiceName};
+    save.disabled=false;
+    log.textContent+=id+' · '+result.durationSeconds+'s\n';
+    if(!prior)await cache.put(key,new Response(JSON.stringify(result)));
+   }
+   status.textContent='20 tracks complete';
+  }catch(e){status.textContent+=' · '+e.message;start.disabled=false}
+  finally{busy=false}
+ };
+}
