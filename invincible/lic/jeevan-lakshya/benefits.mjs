@@ -68,3 +68,16 @@ export function deathSafeguards(plan,deathYear) {
   return {sevenTimesPremium:7*plan.annual,minimum105Percent:totalPaid*1.05,scheduled,
     needsLICReview:Math.max(7*plan.annual,totalPaid*1.05)>scheduled};
 }
+
+// 733 only. Historical simple reversionary bonus assumption, FY 2025–26,
+// valuation 31 March 2026. Secondary tables agree. Original LIC circular
+// 2305/4 of 10 June 2026 not independently verified. Never assume FAB.
+// https://licpolicyadvisor.in/bonus-rates/733/ and https://licsodho.in/lic-rates-2026
+export function reference733(term,sa){
+ if(!Number.isInteger(term)||term<13||term>25||!Number.isSafeInteger(sa)||sa<200000||sa%(sa<=400000?10000:50000))throw RangeError('Invalid 733 term or sum assured');
+ return (term<=15?38:term<=20?42:46)+(sa>=500000?2:0);
+}
+export function estimate733(profile){
+ const bonusRate=reference733(profile.term,profile.sumAssured);
+ return {...computePlan({...profile,bonusRate,fabRate:0}),bonusRate,bonusFY:'2025–26'};
+}

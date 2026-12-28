@@ -134,6 +134,7 @@ export function render(canvas,p,budget,theme=0,art=null){
    const timing=r.component?'મૃત્યુ સમયે':r.lifetime?'વર્ષ '+r.at+'થી':'વર્ષ '+r.at;
    text(timing+'  ·  '+r.caption,1138,top+366,32,ink,526,'right');
    text(rs(r.amount),1138,top+444,61,green,490,'right');
+   if(q.id==='family'&&!r.died)text('અંદાજ '+rs(q.illustratedMaturity)+'* • દર ₹'+q.bonusRate,1138,top+484,29,ink,500,'right');
    const annual=r.income&&r.from<=r.to;
    const detail=r.component?'વધારામાં':annual?'વર્ષ '+r.from+'–'+r.to+' દર વર્ષે':r.lifetime?'કવર':r.died?'વાર્ષિક હપ્તા':'કુલ પ્રીમિયમ';
    text(detail,222,top+365,31,ink,370);
@@ -188,7 +189,7 @@ export function render(canvas,p,budget,theme=0,art=null){
   }else singleClaim(lines[0]);
   g.fillStyle=accent;g.fillRect(64,1521,1072,2);
   text(accident?'DAB સહિત કોઈ રાઇડરનો લાભ કે ખર્ચ સામેલ નથી.':p.riders?p.riders+' સામેલ નથી • LIC પાસે તપાસો.':'માત્ર મૂળ પ્લાન • રાઇડર, લોન અને વધારાના ચાર્જ સિવાય',64,1581,32,rust,1072);
-  text('સૂચક ઉદાહરણ • બધી પૉલિસી ચાલુ હોવી જરૂરી • અંતિમ લાભ અને પાત્રતા LIC પાસે તપાસો.',64,1636,28,ink,1072);
+  text(pair&&lines.some(r=>r.p.id==='family'&&!r.died)?'* FY 2025–26નો સૂચક દર પ્રતિ ₹1,000 યથાવત્ માન્યો છે. દર બદલાઈ શકે છે. ખાતરી નથી. FAB સિવાય.':'સૂચક ઉદાહરણ • બધી પૉલિસી ચાલુ હોવી જરૂરી • અંતિમ લાભ અને પાત્રતા LIC પાસે તપાસો.',64,1636,28,ink,1072);
   check();return;
  }
  const first=flex?p.startAge:stop;
@@ -196,9 +197,9 @@ export function render(canvas,p,budget,theme=0,art=null){
   g.beginPath();g.moveTo(0,0);g.lineTo(1200,0);g.lineTo(1200,335);
   g.quadraticCurveTo(660,510,0,388);g.fillStyle='#103d50';g.fill();
   text('LIC’s '+plan,68,85,40,'#c1ebdf',850);
-  text(family?p.end+' વર્ષે મૂળ મેચ્યોરિટી':regular?p.startAge+' વર્ષથી વાર્ષિક આવક':flex?p.end+' વર્ષે અંદાજિત રિઝર્વ':'સમગ્ર મુદતની કુલ ચુકવણી',68,181,47,'#ffffff',730);
-  text(rs(family?p.guaranteedMaturity:regular?p.annualIncome:flex?p.last.remaining:p.totalBenefits),63,304,107,'#a2efd3',745);
-  text(family?'ભવિષ્યના બોનસ વગર':regular?'Regular Income':flex?'ઉદાહરણ મુજબ ઉપાડ પછી':'વાર્ષિક આવક + બૂસ્ટર + મેચ્યોરિટી',70,365,32,'#e3f2ef',770);
+  text(family?p.end+' વર્ષે અંદાજિત મેચ્યોરિટી*':regular?p.startAge+' વર્ષથી વાર્ષિક આવક':flex?p.end+' વર્ષે અંદાજિત રિઝર્વ':'સમગ્ર મુદતની કુલ ચુકવણી',68,181,47,'#ffffff',730);
+  text(rs(family?p.illustratedMaturity:regular?p.annualIncome:flex?p.last.remaining:p.totalBenefits)+(family?'*':''),63,304,107,'#a2efd3',745);
+  text(family?'મૂળ રકમ + અંદાજિત બોનસ':regular?'Regular Income':flex?'ઉદાહરણ મુજબ ઉપાડ પછી':'વાર્ષિક આવક + બૂસ્ટર + મેચ્યોરિટી',70,365,32,'#e3f2ef',770);
   if(special)shield(960,194,.71,"#a2efd3");else icon(4,965,206,275);icon(0,145,558,165);
   text(price+' દર મહિને',260,553,49,blue,490);
   text(p.ppt+' વર્ષમાં કુલ '+rs(p.totalPremium),260,615,35,ink,490);
@@ -248,9 +249,11 @@ export function render(canvas,p,budget,theme=0,art=null){
    icon(1,123,1121,132);text('પ્રીમિયમ પૂરું',62,1253,34,blue);
    down(1077,1022,198,94,green);icon(4,1077,1330,184);
    text('કુલ પ્રીમિયમ',62,1344,35);text(rs(p.totalPremium),62,1428,53,blue);
-   text('મૂળ મેચ્યોરિટી',950,1317,39,ink,436,'right');text(rs(p.guaranteedMaturity),950,1412,73,green,436,'right');
-   text('મૃત્યુ થાય તો શરતો મુજબ પરિવારને બાકીની પાત્ર વર્ષગાંઠે '+rs(p.annualIncome)+' અને મુદત પૂરી થતાં '+rs(p.deathMaturity),60,1490,29,ink,1080);
-   text('મૃત્યુ લાભ અને જીવિત વ્યક્તિની મેચ્યોરિટી અલગ છે • બોનસની ખાતરી નથી',60,1532,29,ink,1080);
+   text('મૂળ '+rs(p.guaranteedMaturity),950,1246,33,ink,437,'right');
+   text('+ અંદાજિત બોનસ '+rs(p.bonus),950,1301,33,ink,461,'right');
+   text('≈ '+rs(p.illustratedMaturity)+'*',950,1402,65,green,475,'right');
+   text('* FY '+p.bonusFY+'નો સૂચક દર ₹'+p.bonusRate+' પ્રતિ ₹1,000 દર વર્ષે યથાવત્ માનીને અંદાજ.',60,1480,32,ink,1080);
+   text('ભવિષ્યમાં દર બદલાઈ શકે છે. બોનસની ખાતરી નથી. FAB સામેલ નથી.',60,1530,31,ink,1080);
   }
  }else if(flex){
   mid(first+' વર્ષથી દર વર્ષે '+rs(p.annualIncome)+' જમા',600,913,48,green);

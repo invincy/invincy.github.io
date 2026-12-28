@@ -1,4 +1,4 @@
-import {BROCHURE_URL,eligibleTerms,computePlan,cashflows,deathSafeguards} from './benefits.mjs?v=2';
+import {reference733,BROCHURE_URL,eligibleTerms,computePlan,cashflows,deathSafeguards} from './benefits.mjs?v=10';
 import {getPlan,sharingFor} from '../shared/plans.mjs';
 const sharing=sharingFor(getPlan('733')),shareView=sharing.read(location.search);
 document.body.dataset.shared=String(shareView.shared);
@@ -18,6 +18,9 @@ function cells(target,items){
 }
 function render(){
   try{
+    const auto=$('#referenceRate').checked;
+    $('#bonusRate').readOnly=auto;
+    if(auto)$('#bonusRate').value=reference733(+$('#policyTerm').value,+$('#targetSumAssured').value);
     const plan=computePlan({age:Number($('#customerAge').value),term:Number($('#policyTerm').value),sumAssured:Number($('#targetSumAssured').value),bonusRate:$('#bonusRate').value===''?NaN:Number($('#bonusRate').value),fabRate:$('#fabRate').value===''?NaN:Number($('#fabRate').value)});
     $('#profileError').hidden=true;$('#results').hidden=false;$('#benefitGrid').hidden=false;
     $('#structureTitle').textContent=`${plan.term} years of cover · ${plan.ppt} years of premiums`;
@@ -25,7 +28,7 @@ function render(){
     $('#premiumValue').textContent=plan.annual===null?'LIC quotation required':`${money(plan.annual)} / year · ${plan.premiumStatus==='brochure'?'brochure sample':'indicative'}`;
     $('#premiumNote').textContent=plan.annual===null?'This rate is pending verification. Benefits remain explorable; premium outflows are unavailable.':`Standard life; excludes taxes, riders and underwriting extras. Total yearly-mode base premiums: ${money(plan.totalPremium)}. ${plan.premiumStatus==='brochure'?'Annual sample from LIC brochure.':'Indicative third-party rates; confirm with LIC before quoting.'}`;
     cells('#modePremiums',plan.modes?[['Yearly',money(plan.modes.yearly)],['Half-yearly',money(plan.modes.halfYearly)],['Quarterly',money(plan.modes.quarterly)],['Monthly',money(plan.modes.monthly)]]:[]);
-    cells('#benefitGrid',[['Contractual survival maturity',money(plan.guaranteedMaturity)],['Assumed future bonuses · not guaranteed',money(plan.bonus+plan.fab)],['Illustrated survival total · includes assumptions',money(plan.illustratedMaturity)]]);
+    cells('#benefitGrid',[['Contractual survival maturity',money(plan.guaranteedMaturity)],['Assumed future bonuses · not guaranteed',money(plan.bonus+plan.fab)],['Illustrated survival total · includes assumptions',money(plan.illustratedMaturity)+'*']]);
     const slider=$('#demiseYearSlider');slider.max=plan.term;slider.value=Math.min(Number(slider.value),plan.term);const d=Number(slider.value);
     $('#demiseYearLabel').textContent=d;$('#whatIfControlBar').hidden=journey==='survival';
     $('#timelineTitle').textContent=`${plan.term}-year ${journey==='survival'?'survival':'death-benefit'} schedule`;
@@ -40,6 +43,8 @@ function render(){
     $('#saPresetSelect').value=String(plan.sumAssured);
   }catch(error){$('#profileError').textContent=error.message;$('#profileError').hidden=false;$('#results').hidden=true;$('#benefitGrid').hidden=true;}
 }
+$('#referenceRate').onchange=()=>{if(!$('#referenceRate').checked)$('#bonusRate').value=0;render()};
+if(shareView.shared){$('#referenceRate').checked=false;$('#rateChoice').hidden=true;}
 $('#profileForm').addEventListener('submit',e=>e.preventDefault());
 $('#customerAge').addEventListener('input',()=>{terms();render();});
 ['policyTerm','targetSumAssured','customerName','childGoal','bonusRate','fabRate'].forEach(id=>$('#'+id).addEventListener('input',render));

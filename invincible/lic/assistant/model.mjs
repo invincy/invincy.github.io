@@ -1,5 +1,5 @@
-import {computePlan,eligibleTerms} from '../jeevan-lakshya/benefits.mjs';
-import {evidence,localGoal} from './insight.mjs?v=9';
+import {estimate733,eligibleTerms} from '../jeevan-lakshya/benefits.mjs?v=10';
+import {evidence,localGoal} from './insight.mjs?v=10';
 import '../bima-platinum/premium-rates.js';
 import '../bima-platinum/benefits.js';
 import {premiumFor} from '../jeevan-utsav/premium.mjs';
@@ -61,7 +61,7 @@ export function compare({age,budget,target,goal,secondary,shortlist=[],needs=[],
  const family=[];
  for(const term of eligibleTerms(age)){
   if(!fixed(term,term-3)||bsa%(bsa<=400000?10000:50000))continue;
-  const p=computePlan({age,term,sumAssured:bsa||200000});
+  const p=estimate733({age,term,sumAssured:bsa||200000});
   if(!p.modes?.monthly)continue;
   family.push({...p,id:'family',name:'Jeevan Lakshya',bsa:p.sumAssured,installment:p.modes.monthly,
    totalPremium:p.modes.monthly*12*p.ppt,end:age+term,indicative:true,source:'733 • indicative monthly matrix'});
@@ -113,7 +113,7 @@ export function extraCover(plans,budget){
     return {...p,...v};
    }
    if(p.id==='family'){
-    const v=computePlan({age:p.age,term:p.term,sumAssured:sa});
+    const v=estimate733({age:p.age,term:p.term,sumAssured:sa});
     return {...p,...v,bsa:sa,installment:v.modes.monthly,totalPremium:v.modes.monthly*12*p.ppt};
    }
    const v=planFor(p.age,p.ppt,sa),rate=premiumFor(p.age,p.ppt,sa);
