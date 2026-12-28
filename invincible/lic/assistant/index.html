@@ -59,24 +59,33 @@
 #styles canvas{margin:0 0 5px;border-radius:7px}
 #styles span{display:block;min-height:30px}
 #flyer{border-radius:10px}
+#offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(85px,1fr));gap:5px}
+#offers button{padding:8px 3px;overflow-wrap:anywhere;font-size:13px}#offers b{font-size:17px}
+#comparison{padding-left:20px;font-size:14px}#comparison li{margin-bottom:9px}
+#summary{color:#124d42;font-weight:650}#cloud{width:19px;min-height:19px;margin:0}
+.airow{display:flex;align-items:center;gap:8px;font-weight:600}
 </style></head><body><main>
 <nav><a href="../">← LIC</a><button id="reset" class="quiet">નવો ગ્રાહક ↻</button></nav>
 <h1>LIC Assistant</h1>
 <p>ગ્રાહકની ચેટ પરથી પ્લાન, પ્રીમિયમ અને 3 ગુજરાતી ફ્લાયર</p>
+<label class="airow"><input id="cloud" type="checkbox" checked>Invincible AI</label>
+<p class="muted">અધિકૃત ખાતામાં જરૂરિયાતના સંકેતો અને વિકલ્પોની સ્થિતિ AI ચેટમાં સેવ થાય છે. ફોટો અને મૂળ મેસેજ મોકલાતા નથી. એક AI વિનંતી વપરાય છે.</p>
 <label class="pick"><input type="file" id="photo" accept="image/png,image/jpeg,image/webp">Screenshot પસંદ કરો</label>
 <div class="row"><select id="lang" aria-label="Screenshot language"><option value="eng+guj">ગુજરાતી + English</option><option value="eng">Roman Gujarati / English</option><option value="eng+hin">हिन्दी + English</option></select><button class="quiet" id="sample">Try sample</button></div>
 <p class="muted">ફક્ત જરૂરી મેસેજ રાખો. ફોટો તમારા ઉપકરણ પર જ વાંચવામાં આવે છે. પહેલી વાર ભાષાની ફાઇલો ડાઉનલોડ થશે.</p>
 <p role="status" id="status">ઉંમર કે બજેટ ન લખ્યું હોય તો નીચે ભરો.</p>
+<p id="ai" role="status" class="muted"></p><a href="../../ai/access/" id="login" hidden target="_blank" rel="noopener">AI sign-in</a>
 <form id="details" autocomplete="off">
 <div class="fields">
 <label>હાલની ઉંમર (18–65)<input id="age" type="number" inputmode="numeric" min="18" max="65" required placeholder="વર્ષ"></label>
 <label>માસિક બજેટ ₹<input id="budget" type="number" inputmode="numeric" min="1" max="1000000" required placeholder="₹"></label>
 <label>લક્ષ્ય ઉંમર<input id="target" type="number" inputmode="numeric" min="19" max="90" placeholder="વૈકલ્પિક"></label>
-<label>જરૂરિયાત<select id="goal"><option value="compare">સરખામણી</option><option value="term">Maturity</option><option value="cash">Emergency</option><option value="flexi">Lifetime / Flexi</option></select></label>
+<label>જરૂરિયાત<select id="goal"><option value="compare">સરખામણી</option><option value="term">Bima Platinum</option><option value="family">Family / Child</option><option value="income">Regular income</option><option value="maturity">Maturity</option><option value="retirement">Retirement</option><option value="growth">Growth</option><option value="cash">Emergency</option><option value="flexi">Lifetime / Flexi</option></select></label>
 </div></form>
 <section id="result" hidden>
 <h2>માસિક પ્રીમિયમનો અંદાજ</h2>
-<p class="muted">પહેલાં બજેટમાં આવતા વિકલ્પ, પછી જરૂરિયાત અને પછી ઓછું પ્રીમિયમ. ઇમરજન્સી માટે Flexiને પ્રાથમિકતા મળે છે. તાત્કાલિક ઉપાડની ખાતરી નથી.</p><div id="offers"></div>
+<p id="summary"></p><div id="offers"></div>
+<details open><summary>શા માટે આ ક્રમ?</summary><ul id="comparison"></ul><small>પહેલાં બજેટ, પછી જરૂરિયાત, AIની પસંદગી, લક્ષ્ય અને પ્રીમિયમ. ઉંમર અને ઉપલબ્ધ દર પ્રમાણે 733, 770 અને 771માંથી એક-એક ઉદાહરણ.</small></details>
 <p id="warning"></p><p id="reason"></p>
 <details><summary>ગણતરી અને ધારણાઓ</summary><p id="numbers"></p></details>
 <h2>તમારા 3 ફ્લાયર</h2>
@@ -85,5 +94,5 @@
 <label id="check"><input type="checkbox" id="ok">મેં ઉંમર, બજેટ, લક્ષ્ય અને અંદાજ તપાસ્યાં છે. અંતિમ ક્વોટ LIC પાસેથી લેવો પડશે.</label>
 <div class="row"><a id="save" hidden class="primary" download>PNG ડાઉનલોડ</a><button id="share" disabled hidden>Share</button></div><p id="notice" role="status"></p>
 <img id="preview" hidden style="width:100%" alt="PNG • Save image"></section>
-<footer>બે પ્લાનનું ઉદાહરણ • વ્યક્તિગત સલાહ કે અધિકૃત ક્વોટ નથી.<br><a href="../bima-platinum/calculator.html">770 Calculator</a><a href="../jeevan-utsav/">771 Life Reserve</a><a href="../agent/">All plans</a></footer>
-</main><script type="module" src="app.mjs?v=3"></script></body></html>
+<footer>ત્રણ કેલ્ક્યુલેટર પર આધારિત ઉદાહરણ • વ્યક્તિગત સલાહ કે અધિકૃત ક્વોટ નથી.<br><a href="../jeevan-lakshya/calculator.html">733 Calculator</a><a href="../bima-platinum/calculator.html">770 Calculator</a><a href="../jeevan-utsav/">771 Life Reserve</a><a href="../agent/">All plans</a></footer>
+</main><script type="module" src="app.mjs?v=4"></script></body></html>

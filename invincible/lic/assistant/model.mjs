@@ -1,3 +1,5 @@
+import {computePlan,eligibleTerms} from '../jeevan-lakshya/benefits.mjs';
+import {evidence,localGoal} from './insight.mjs?v=4';
 import '../bima-platinum/premium-rates.js';
 import '../bima-platinum/benefits.js';
 import {premiumFor} from '../jeevan-utsav/premium.mjs';
@@ -17,34 +19,61 @@ export function readNeeds(input){
   const pre=s.slice(Math.max(0,m.index-32),m.index+1),post=s.slice(m.index+m[0].length,m.index+m[0].length+30);
   if(n>=100&&n<=1000000&&(new RegExp(monthly+'[^0-9\\n]{0,16}$').test(pre)||new RegExp('^[^0-9\\n]{0,11}'+monthly).test(post)))amounts.push(n);
  }
- const goal=/flexi|utsav|ઉત્સવ|lifelong|lifetime|આજીવન/.test(s)?'flexi':/platinum|maturity|પ્લેટિનમ|મેચ્યોરિટી/.test(s)?'term':/emergency|withdraw|ઉપાડ|ઇમરજન્સી/.test(s)?'cash':'compare';
+ const goal=localGoal(evidence(s));
  const target=s.match(/(?:retire\w*|target|નિવૃત્તિ|upto|upato|up to|સુધીની ઉંમર)[^\d\n]{0,14}(\d{2})(?:\s*[-–]\s*(\d{2}))?/);
  return {age:one(ages),budget:one(amounts),goal,target:target?Number(target[2]||target[1]):''};
 }
-export function compare({age,budget,target,goal}){
+// One representative estimate per calculator, with the closest affordable term first.
+export function matches(id,goal){
+ return ({cash:['flexi'],family:['family'],term:['term'],flexi:['flexi'],income:['regular','term'],maturity:['term','family'],retirement:['term','family','regular','flexi']})[goal]?.includes(id)||false;
+}
+export function compare({age,budget,target,goal,secondary,shortlist=[]}){
  if(!Number.isInteger(age)||age<18||age>65||!Number.isInteger(budget)||budget<1||budget>1000000||!Number.isInteger(target)||target<=age||target>90)return [];
  const b=globalThis.BimaPlatinumBenefits,choices=[];
- // Compare minimum cover at the longest available payment period for each example.
- const terms=b.validPpts(age).flatMap(ppt=>b.validTerms(age,ppt).map(term=>({ppt,term})));
- terms.sort((a,b)=>Math.abs(age+a.term-target)-Math.abs(age+b.term-target)||b.ppt-a.ppt);
- if(terms.length){
-  const p=b.calculate({...b.defaults,...terms[0],age,mode:'monthly',bsa:300000});
-  choices.push({...p,id:'term',name:'Bima Platinum',end:age+p.term,source:'LIC rate book · 770',gap:p.installment-budget});
+ function best(rows){
+  const fit=rows.filter(r=>r.installment<=budget);
+  return (fit.length?fit:rows).sort((a,b)=>Math.abs(a.end-target)-Math.abs(b.end-target)||a.installment-b.installment)[0];
  }
- const ppt=validPpts(age).at(-1);
- if(ppt){
-  const p=planFor(age,ppt,500000),rate=premiumFor(age,ppt,p.bsa);
-  if(rate){
-   const installment=Math.round(rate.annual*1.0325/12);
+ function add(p){if(p)choices.push({...p,target,gap:p.installment-budget})}
+ const terms=[];
+ for(const ppt of b.validPpts(age))for(const term of b.validTerms(age,ppt)){
+  if(!globalThis.BIMA_PREMIUM_RATES?.[ppt]?.[age]?.[term])continue;
+  const p=b.calculate({...b.defaults,ppt,term,age,mode:'monthly',bsa:300000});
+  terms.push({...p,id:'term',name:'Bima Platinum',end:age+term,source:'LIC rate book · 770'});
+ }
+ add(best(terms));
+ const family=[];
+ for(const term of eligibleTerms(age)){
+  const p=computePlan({age,term,sumAssured:200000});
+  if(!p.modes?.monthly)continue;
+  family.push({...p,id:'family',name:'Jeevan Lakshya',bsa:p.sumAssured,installment:p.modes.monthly,
+   totalPremium:p.modes.monthly*12*p.ppt,end:age+term,indicative:true,source:'733 • indicative monthly matrix'});
+ }
+ add(best(family));
+ const options=validPpts(age).map(ppt=>{
+  const rate=premiumFor(age,ppt,500000);
+  if(!rate)return null;
+  return {...planFor(age,ppt,500000),rate,installment:Math.round(rate.annual*1.0325/12)};
+ }).filter(Boolean).sort((a,b)=>Number(a.installment>budget)-Number(b.installment>budget)||
+   Number(a.startAge>target)-Number(b.startAge>target)||a.installment-b.installment);
+ if(options.length){
+  const {rate,...p}=options[0],ppt=p.ppt;
+  const common={...p,annualPremium:rate.annual,totalPremium:p.installment*12*ppt,source:rate.source,indicative:rate.status!=='source-backed'};
+  const death=protectionAmounts({bsa:p.bsa,ppt,year:ppt,annualizedPremium:rate.annual}).deathBenefit;
+  if(goal==='income'&&secondary!=='cash'){
+   add({...common,id:'regular',name:'Jeevan Utsav Regular',end:p.startAge,death});
+  }else{
    const drawAge=Math.max(p.startAge,target-5),end=Math.max(target,drawAge+1);
    const ledger={firstYear:p.startYear,lastYear:end-age,annualIncome:p.annualIncome};
    const before=flexiLedger(ledger).find(r=>r.year===drawAge-age);
    const draw=Math.floor(before.maxDraw/1000)*1000;
    const rows=flexiLedger({...ledger,goals:[{id:'example',year:drawAge-age,requested:draw}]});
-   const death=protectionAmounts({bsa:p.bsa,ppt,year:ppt,annualizedPremium:rate.annual});
-   choices.push({...p,id:'flexi',name:'Jeevan Utsav Flexi',end,drawAge,draw,rows,before,after:rows.find(r=>r.year===drawAge-age),last:rows.at(-1),death:death.deathBenefit,installment,annualPremium:rate.annual,totalPremium:installment*12*ppt,source:rate.source,indicative:rate.status!=='source-backed',gap:installment-budget});
+   add({...common,id:'flexi',name:'Jeevan Utsav Flexi',end,drawAge,draw,rows,before,after:rows.find(r=>r.year===drawAge-age),last:rows.at(-1),death});
   }
  }
- const preferred=goal==='cash'?'flexi':goal;
- return choices.sort((a,b)=>Number(a.gap>0)-Number(b.gap>0)||Number(b.id===preferred)-Number(a.id===preferred)||a.gap-b.gap);
+ // The model can break ties only between affordable goal matches.
+ const preference=p=>shortlist.includes(p.id)&&p.gap<=0&&matches(p.id,goal)?shortlist.indexOf(p.id):3;
+ return choices.sort((a,b)=>Number(a.gap>0)-Number(b.gap>0)||Number(matches(b.id,goal))-Number(matches(a.id,goal))||
+  Number(matches(b.id,secondary))-Number(matches(a.id,secondary))||preference(a)-preference(b)||
+  Math.abs(a.end-target)-Math.abs(b.end-target)||a.installment-b.installment);
 }

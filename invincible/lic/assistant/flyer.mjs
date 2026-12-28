@@ -9,8 +9,9 @@ const palettes=[
 export function render(canvas,p,budget,theme=0,art=null){
  const g=canvas.getContext('2d'),[base,end,ink,blue,green,rust]=palettes[theme];
  const flex=p.id==='flexi',stop=p.age+p.ppt,night=theme===1,lagoon=theme===2;
- const plan=p.name+'  /  '+(flex?'771':'770');
- const cover=flex?'આજીવન કવર':p.term+' વર્ષ જીવન વીમો';
+ const family=p.id==='family',regular=p.id==='regular',special=family||regular||flex;
+ const plan=p.name+'  /  '+(family?'733':flex||regular?'771':'770');
+ const cover=flex||regular?'આજીવન કવર':p.term+' વર્ષ જીવન વીમો';
  const sum='મૂળ વીમો '+rs(p.bsa),price=rs(p.installment);
  canvas.width=1200;canvas.height=1680;
  const bg=g.createLinearGradient(0,0,800,1680);
@@ -54,21 +55,21 @@ export function render(canvas,p,budget,theme=0,art=null){
   g.beginPath();g.moveTo(0,0);g.lineTo(1200,0);g.lineTo(1200,335);
   g.quadraticCurveTo(660,510,0,388);g.fillStyle='#103d50';g.fill();
   text('LIC’s '+plan,68,85,40,'#c1ebdf',850);
-  text(flex?p.end+' વર્ષે અંદાજિત રિઝર્વ':'સમગ્ર મુદતની કુલ ચુકવણી',68,181,47,'#ffffff',730);
-  text(rs(flex?p.last.remaining:p.totalBenefits),63,304,107,'#a2efd3',745);
-  text(flex?'ઉદાહરણ મુજબ ઉપાડ પછી':'વાર્ષિક આવક + બૂસ્ટર + મેચ્યોરિટી',70,365,32,'#e3f2ef',770);
-  if(flex)shield(960,194,.71,"#a2efd3");else icon(4,965,206,275);icon(0,145,558,165);
+  text(family?p.end+' વર્ષે મૂળ મેચ્યોરિટી':regular?p.startAge+' વર્ષથી વાર્ષિક આવક':flex?p.end+' વર્ષે અંદાજિત રિઝર્વ':'સમગ્ર મુદતની કુલ ચુકવણી',68,181,47,'#ffffff',730);
+  text(rs(family?p.guaranteedMaturity:regular?p.annualIncome:flex?p.last.remaining:p.totalBenefits),63,304,107,'#a2efd3',745);
+  text(family?'ભવિષ્યના બોનસ વગર':regular?'Regular Income':flex?'ઉદાહરણ મુજબ ઉપાડ પછી':'વાર્ષિક આવક + બૂસ્ટર + મેચ્યોરિટી',70,365,32,'#e3f2ef',770);
+  if(special)shield(960,194,.71,"#a2efd3");else icon(4,965,206,275);icon(0,145,558,165);
   text(price+' દર મહિને',260,553,49,blue,490);
   text(p.ppt+' વર્ષમાં કુલ '+rs(p.totalPremium),260,615,35,ink,490);
   icon(1,831,563,103);text(stop+' વર્ષે',905,553,36,rust);text('પ્રીમિયમ પૂરું',905,609,34);
-  if(!flex){shield(266,1255,.84,'#267989');mid(cover,266,1488,33,ink,435);text(sum,1120,1488,30,ink,490,'right')}
+  if(!special){shield(266,1255,.84,'#267989');mid(cover,266,1488,33,ink,435);text(sum,1120,1488,30,ink,490,'right')}
   else mid(cover+'   •   '+sum,570,479,31);
  }else{
   if(!night){
    g.beginPath();g.moveTo(627,0);g.lineTo(1200,0);g.lineTo(1200,605);
    g.quadraticCurveTo(735,825,663,335);g.fillStyle='#17453d';g.fill();
   }
-  text('LIC   /   PLAN '+(flex?771:770),66,83,31,night?rust:ink);
+  text('LIC   /   PLAN '+(family?733:flex||regular?771:770),66,83,31,night?rust:ink);
   text(p.name,62,181,72,ink,560,'left',night?'system-ui':'Georgia,serif');
   text('ઉંમર '+p.age+' વર્ષ',66,268,44);
   if(night){
@@ -77,19 +78,40 @@ export function render(canvas,p,budget,theme=0,art=null){
    text('મહિને • '+p.ppt+' વર્ષ સુધી',249,491,33,ink,365);icon(1,655,416,110);
   }else{
    text(p.ppt+' વર્ષ પ્રીમિયમ ભરો.',66,350,43,ink,560);
-   text(flex?first+' વર્ષથી આવક જમા થાય.':'પછી '+p.regularCount+' વર્ષ આવક મેળવો.',66,420,40,ink,570);
+   text(family?p.end+' વર્ષે મેચ્યોરિટી.':regular?p.startAge+' વર્ષથી વાર્ષિક આવક.':flex?first+' વર્ષથી આવક જમા થાય.':'પછી '+p.regularCount+' વર્ષ આવક મેળવો.',66,420,40,ink,570);
    icon(0,142,544,152);text(price,244,552,59,blue);text('દર મહિને',245,607,34);
   }
   shield(933,249,.91,night?'#ecb68b':'#d8ae61');
   mid(cover,965,527,34,'#fff4dc',394);mid(sum,965,579,30,'#fff4dc',370);
  }
- if(night||flex){
+ if(night||special){
   const y=night?625:757,right=night?692:lagoon?1100:730;
   ticks(92,right,p.ppt,y-86,blue);axis(y,[92,right],blue);
   text(p.age+' વર્ષે શરૂઆત',68,y+59,33,blue,270);
   text(stop+' વર્ષે પ્રીમિયમ પૂરું',right+15,y+59,33,blue,343,'right');
  }
- if(flex){
+ if(family||regular){
+  const milestone=regular?p.startAge:p.end;
+  mid(regular?'આજીવન વાર્ષિક આવક':'મુદત પૂરી થાય ત્યારે',600,912,47,green);
+  axis(1000,regular?[123,598,1077]:[123,1077]);
+  mid(stop+' વર્ષ',123,976,30);mid(milestone+' વર્ષ',regular?598:1077,976,30);
+  if(regular){
+   ticks(598,1090,7,1022,green);
+   icon(2,805,1190,179);icon(1,158,1117,128);
+   text('પ્રીમિયમ પૂરું',60,1252,34,blue);
+   mid(p.startAge+' વર્ષથી દર વર્ષે',806,1333,38);
+   mid(rs(p.annualIncome),806,1427,81,green);
+   text('કુલ પ્રીમિયમ',60,1351,34);text(rs(p.totalPremium),60,1423,54,blue);
+   text('જીવિત હોય અને તમામ પ્રીમિયમ ભર્યાં હોય તો • Regular Income વિકલ્પ • Flexi રિઝર્વ નથી',60,1531,30,ink,1080);
+  }else{
+   icon(1,158,1121,132);text('પ્રીમિયમ પૂરું',62,1253,34,blue);
+   down(1077,1022,232,105,green);icon(4,796,1123,184);
+   text('કુલ પ્રીમિયમ',62,1344,35);text(rs(p.totalPremium),62,1428,53,blue);
+   mid('મૂળ મેચ્યોરિટી',840,1317,39);mid(rs(p.guaranteedMaturity),840,1412,73,green);
+   text('મૃત્યુ થાય તો શરતો મુજબ પરિવારને બાકીની પાત્ર વર્ષગાંઠે '+rs(p.annualIncome)+' અને મુદત પૂરી થતાં '+rs(p.deathMaturity),60,1490,29,ink,1080);
+   text('મૃત્યુ લાભ અને જીવિત વ્યક્તિની મેચ્યોરિટી અલગ છે • બોનસની ખાતરી નથી',60,1532,29,ink,1080);
+  }
+ }else if(flex){
   mid(first+' વર્ષથી દર વર્ષે '+rs(p.annualIncome)+' જમા',600,913,48,green);
   mid('બાકી રિઝર્વ પર 5.5% વાર્ષિક ચક્રવૃદ્ધિ',600,973,34);
   axis(1035,[166,600,1034]);

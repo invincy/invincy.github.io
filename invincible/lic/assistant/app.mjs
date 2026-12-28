@@ -1,5 +1,6 @@
-import {readNeeds,compare} from './model.mjs?v=3';
-import {render,rs,themes} from './flyer.mjs?v=3';
+import {evidence,goalsFor,localGoal,cloudReview} from './insight.mjs?v=4';
+import {readNeeds,compare,matches} from './model.mjs?v=4';
+import {render,rs,themes} from './flyer.mjs?v=4';
 const $=id=>document.getElementById(id);
 let serial=0,active,worker,engine,theme=0,revision=0;
 const sheet=new Image();
@@ -33,7 +34,7 @@ function revoke(){
  $('notice').textContent='';$('share').disabled=true;$('ok').checked=false;
 }
 function clear(){
- revoke();theme=0;
+ resetReview();$('ai').dataset.pending='no';revoke();theme=0;
  for(const {thumb} of styles)thumb.width=1;
  serial++;worker?.terminate();worker=null;
  $('details').reset();$('result').hidden=true;$('photo').value='';
@@ -44,39 +45,125 @@ function clear(){
 }
 $('reset').onclick=clear;
 $('details').onsubmit=e=>e.preventDefault();
-function select(p,{age,target,budget,goal}){
+let evidenceLines=[],advice,reviewed=false,delay;
+function resetReview(){
+ clearTimeout(delay);
+ evidenceLines=[];advice=null;reviewed=false;
+ $('ai').textContent='';$('login').hidden=true;
+}
+function feature(p){
+ if(p.id==='family')return 'પરિવાર માટે • '+p.end+' વર્ષે મૂળ મેચ્યોરિટી '+rs(p.guaranteedMaturity)+' • સામાન્ય વાર્ષિક આવક નથી.';
+ if(p.id==='term')return (p.age+p.ppt)+' વર્ષથી દર વર્ષે '+rs(p.regular)+' • '+p.end+' વર્ષે મેચ્યોરિટી • આજીવન કવર નથી.';
+ return 'આજીવન કવર • '+p.startAge+' વર્ષથી દર વર્ષે '+rs(p.annualIncome)+(p.id==='flexi'?' રિઝર્વમાં • અગાઉ ઉપાડ નહીં.':' આવક • Flexi રિઝર્વ નથી.');
+}
+function select(p,{age,target,budget,goal,secondary}){
  revoke();active=p;
  for(const b of $('offers').children)b.setAttribute('aria-pressed',String(b.dataset.id===p.id));
- const flex=p.id==='flexi';
- $('warning').textContent=[p.gap>0?'બજેટ કરતાં '+rs(p.gap)+' વધુ દર મહિને.':'',p.indicative?'સૂચક દર છે. LIC ક્વોટથી ચકાસો.':'',goal==='cash'||flex?(flex?'ઉંમર '+p.startAge+' પહેલાં Flexi રિઝર્વ ઉપલબ્ધ નથી.':'નિયત ચુકવણી એ ગમે ત્યારે ઉપાડી શકાય તેવી રકમ નથી.'):'',target!==p.end?'લક્ષ્ય '+target+' વર્ષ છે. આ ઉદાહરણ '+p.end+' વર્ષ સુધીનું છે.':''].filter(Boolean).join(' ');
- $('reason').textContent=flex?'આજીવન કવર અને જમા થતી આવક. ઉપાડ ફક્ત એક ઉદાહરણ છે.':'નિયત વાર્ષિક આવક, બૂસ્ટર અને મેચ્યોરિટી. આજીવન કવર નથી.';
+ const flex=p.id==='flexi',family=p.id==='family',utsav=flex||p.id==='regular';
+ $('warning').textContent=[
+  p.gap>0?'બજેટ કરતાં '+rs(p.gap)+' વધુ દર મહિને.':'',
+  p.indicative?'સૂચક દર છે. LIC ક્વોટથી ચકાસો.':'',
+  [goal,secondary].includes('cash')?(flex?'ઉંમર '+p.startAge+' પહેલાં Flexi રિઝર્વ ઉપલબ્ધ નથી.':'આ પ્લાનમાં Flexi રિઝર્વ નથી.'):'',
+  target!==p.end?'લક્ષ્ય '+target+' વર્ષ છે. અહીં '+p.end+' વર્ષે '+(flex?'રિઝર્વનું ઉદાહરણ.':utsav?'આવક શરૂ થાય છે.':'મેચ્યોરિટી છે.'):''
+ ].filter(Boolean).join(' ');
+ $('reason').textContent=feature(p)+' '+(family?'પૉલિસી દરમિયાન મૃત્યુ થાય તો પરિવાર માટે નિયત લાભ. બોનસ ગણ્યો નથી.':flex?'ઉપાડ ફક્ત એક ઉદાહરણ છે.':'');
  $('numbers').textContent=[
- 'ઉંમર '+age+' • બજેટ '+rs(budget)+' • લક્ષ્ય '+target+(!$('target').value?' (ધારેલું)':''),
- 'મૂળ વીમો '+rs(p.bsa)+' • '+p.ppt+' વર્ષ પ્રીમિયમ',
- 'વાર્ષિક આધાર '+rs(p.annualPremium)+(flex?' × 1.0325 ÷ 12':' × 0.0861')+' ≈ '+rs(p.installment),
- rs(p.installment)+' × 12 × '+p.ppt+' = '+rs(p.totalPremium),
- flex?'ઉપાડની મર્યાદા '+rs(Math.floor(p.before.maxDraw))+' • પછી બાકી '+rs(p.after.remaining):rs(p.regular)+' × '+p.regularCount+' + '+rs(p.booster)+' + '+rs(p.maturity)+' = '+rs(p.totalBenefits),
- 'Agent • standard life • no riders or extra charges • '+p.source,
- 'બંને પ્લાન માટે ન્યૂનતમ વીમા રકમ. 770 માટે લક્ષ્યની નજીકની મેચ્યોરિટી અને લાંબી ચુકવણી મુદત, 771 માટે સૌથી લાંબી ચુકવણી મુદત.'].join('\n');
+  'ઉંમર '+age+' • બજેટ '+rs(budget)+' • લક્ષ્ય '+target+(!$('target').value?' (ધારેલું)':''),
+  'મૂળ વીમો '+rs(p.bsa)+' • '+p.ppt+' વર્ષ પ્રીમિયમ',
+  family?'સૂચક માસિક દર • વાર્ષિક પ્રીમિયમમાંથી અલગ ગણતરી': 'વાર્ષિક આધાર '+rs(p.annualPremium)+(utsav?' × 1.0325 ÷ 12':' × 0.0861')+' ≈ '+rs(p.installment),
+  rs(p.installment)+' × 12 × '+p.ppt+' = '+rs(p.totalPremium),
+  family?'મૂળ મેચ્યોરિટી '+rs(p.guaranteedMaturity)+' • બોનસની ખાતરી નથી.':flex?'ઉપાડની મર્યાદા '+rs(Math.floor(p.before.maxDraw))+' • પછી બાકી '+rs(p.after.remaining):utsav?'વાર્ષિક આવક '+rs(p.annualIncome):rs(p.regular)+' × '+p.regularCount+' + '+rs(p.booster)+' + '+rs(p.maturity)+' = '+rs(p.totalBenefits),
+  'Agent • standard life • no riders or extra charges • '+p.source,
+  'ન્યૂનતમ વીમા રકમ. 733 અને 770 માટે બજેટમાં લક્ષ્યની નજીકની મુદત. 771 માટે લક્ષ્ય સુધી આવક શરૂ થાય અને પ્રીમિયમ ઓછું હોય તેને પ્રાથમિકતા.'].join('\n');
  drawAll();
 }
-function update(){
- revoke();
- $('result').hidden=true;active=null;
+function explain(plans,inputs){
+ const {goal,target,secondary}=inputs,first=plans[0];
+ const cash=[goal,secondary].includes('cash')||goalsFor(evidenceLines).includes('cash');
+ const match=matches(first.id,goal);
+ const reason=first.gap>0?'કોઈ વિકલ્પ બજેટમાં નથી. નીચે ફક્ત સરખામણી છે.':
+  cash?'તાત્કાલિક ઉપાડની ખાતરી કોઈ વિકલ્પમાં નથી. '+(first.id==='flexi'?'Flexi બજેટમાં છે પણ રિઝર્વ '+first.startAge+' વર્ષથી જ મળે.':first.name+' બજેટમાં છે પણ તેમાં Flexi રિઝર્વ નથી.'):
+  goal==='growth'?'બજાર આધારિત રોકાણ અથવા સૌથી વધુ નફો આ સરખામણીથી નક્કી થતો નથી.':
+  goal==='compare'?'બજેટ અને લક્ષ્ય પ્રમાણે સરખામણી. મુખ્ય જરૂરિયાત પસંદ કરી શકો છો.':
+  !match?'બજેટ અને મુખ્ય જરૂરિયાત બંને માટે વિકલ્પ મળ્યો નથી.':
+  first.name+' પહેલાં છે કારણ કે પ્રીમિયમ બજેટમાં છે અને '+feature(first);
+ $('summary').textContent=reason;
+ $('comparison').replaceChildren();
+ for(const p of plans){
+  const item=document.createElement('li');
+  const cost=p.gap>0?rs(p.gap)+' વધુ':'બજેટમાં';
+  item.textContent=p.name+' • '+cost+(p.indicative?' • સૂચક':'')+' — '+feature(p)+
+   (p.end!==target&&!['regular','flexi'].includes(p.id)?' લક્ષ્યથી '+Math.abs(p.end-target)+' વર્ષ '+(p.end<target?'વહેલું.':'મોડું.'):'');
+  $('comparison').append(item);
+ }
+ for(const [name,limit] of [['733 • Jeevan Lakshya',50],['770 • Bima Platinum',55]]){
+  if(inputs.age>limit){
+   const item=document.createElement('li');item.textContent=name+' • પ્રવેશ ઉંમર '+limit+' વર્ષથી વધુ છે.';$('comparison').append(item);
+  }
+ }
+}
+function update(defer=false){
+ clearTimeout(delay);
+ revoke();$('result').hidden=true;active=null;
  if(!$('details').checkValidity())return;
  const age=+$('age').value,budget=+$('budget').value,target=+$('target').value||Math.max(60,age+20),goal=$('goal').value;
  if(target<=age){say('લક્ષ્ય ઉંમર હાલની ઉંમર કરતાં વધુ હોવી જોઈએ.');return}
- const inputs={age,budget,target,goal},plans=compare(inputs);
+ const secondary=advice?.goals[1]||(!reviewed?goalsFor(evidenceLines).find(g=>g!==goal):undefined);
+ const inputs={age,budget,target,goal,secondary,shortlist:advice?.shortlist},plans=compare(inputs);
  $('offers').replaceChildren();
- if(!plans.length){say('આ ઉંમરે આ બે પ્લાન માટે ગણતરી ઉપલબ્ધ નથી. LIC ક્વોટ લો.');return}
- say(plans.every(p=>p.gap>0)?'બતાવેલ કોઈ ઉદાહરણ બજેટમાં નથી.':'પ્લાન પસંદ કરો અને વાંચેલી વિગતો તપાસો.');
+ if(!plans.length){say('આ ઉંમરે ગણતરી ઉપલબ્ધ નથી. LIC ક્વોટ લો.');return}
+ say(plans.length+' પ્લાનની સરખામણી • વાંચેલી વિગતો તપાસો.');
+ explain(plans,inputs);
  for(const p of plans){
   const b=document.createElement('button'),price=document.createElement('b');
-  b.dataset.id=p.id;b.textContent=p.name;price.textContent='≈ '+rs(p.installment);b.append(price);b.onclick=()=>select(p,inputs);$('offers').append(b);
+  b.dataset.id=p.id;b.textContent=p.name;price.textContent='≈ '+rs(p.installment);b.append(price);
+  b.onclick=()=>{cancelReview();select(p,inputs)};$('offers').append(b);
  }
  $('result').hidden=false;select(plans[0],inputs);
+ if(!reviewed&&evidenceLines.length&&goalsFor(evidenceLines).length&&$('cloud').checked){
+  if(defer)delay=setTimeout(()=>review(plans),1100);else review(plans);
+ }
 }
-$('details').oninput=()=>{serial++;if(worker){worker.terminate();worker=null}update()};
+function cancelReview(){
+ clearTimeout(delay);
+ serial++;
+ if($('ai').dataset.pending==='yes'){
+  $('ai').dataset.pending='no';$('ai').textContent='સ્થાનિક ગણતરી • તમારી પસંદગી રાખી છે.';
+ }
+}
+async function review(plans){
+ const id=serial;reviewed=true;
+ $('ai').textContent='Invincible AI જરૂરિયાત તપાસે છે…';$('ai').dataset.pending='yes';
+ const current=()=>id===serial;
+ try{
+  const result=await cloudReview(evidenceLines,plans,current);
+  if(!current())return;
+  if(!result)throw Error('signin');
+  advice=result;
+  $('goal').value=result.goals[0];
+  const label=id=>Array.from($('goal').options).find(o=>o.value===id)?.textContent;
+  $('ai').textContent='Invincible AI • '+result.goals.map(label).join(' + ')+' • પ્રીમિયમ સ્થાનિક કેલ્ક્યુલેટરથી';
+  update();
+ }catch(e){
+  if(!current())return;
+  const login=e.message==='signin'||e.code==='functions/unauthenticated';
+  $('login').hidden=!login;
+  const quota=e.message==='quota'||['functions/permission-denied','functions/resource-exhausted'].includes(e.code);
+  $('ai').textContent='સ્થાનિક ગણતરી • '+(login?'AI માટે અધિકૃત સાઇન ઇન જરૂરી.':quota?'AI ઍક્સેસ અથવા મર્યાદા તપાસો.':'AI જવાબ ઉપલબ્ધ નથી.');
+ }finally{if(current())$('ai').dataset.pending='no'}
+}
+$('details').oninput=e=>{
+ cancelReview();if(worker){worker.terminate();worker=null}
+ if(advice||e.target.id==='goal'||reviewed){advice=null;reviewed=true;evidenceLines=[];$('ai').textContent='સ્થાનિક ગણતરી • સુધારેલી વિગતો'}
+ update(true);
+};
+$('cloud').onchange=()=>{
+ cancelReview();advice=null;reviewed=false;$('login').hidden=true;
+ $('ai').textContent=$('cloud').checked?'':'સ્થાનિક ગણતરી';
+ if(evidenceLines.length)$('goal').value=localGoal(evidenceLines);
+ update();
+};
+$('ok').addEventListener('change',cancelReview);
 function load(){
  if(!engine)engine=new Promise((resolve,reject)=>{
   const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/tesseract.min.js';
@@ -114,6 +201,8 @@ async function scan(file){
   const {data:{text}}=await reader.recognize(c);
   if(id!==serial)return;
   const needs=readNeeds(text);
+  evidenceLines=evidence(text);
+  if(!goalsFor(evidenceLines).length||!$('cloud').checked)$('ai').textContent='સ્થાનિક ગણતરી';
   for(const key in needs)$(key).value=needs[key];
   say('ફોટો વાંચ્યો. ખૂટતી ઉંમર અથવા માસિક બજેટ ભરો.');update();
  }catch{if(id===serial)say('ફોટો વાંચી શકાયો નથી. નેટવર્ક તપાસો, ચેટ ક્રોપ કરો અથવા વિગતો ભરો.')}
