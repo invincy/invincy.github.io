@@ -23,9 +23,10 @@ export function render(canvas,p,budget,theme=0,art=null){
    }
   }else{
    requireLayout(arrows.filter(a=>a.color===blue).length===p.ppt);
-   if(p.id==='term')requireLayout(arrows.some(a=>a.x===tracks.at(-1).end&&a.h>=200));
+   if(p.features)requireLayout(stops.length===1&&icons.length===5);
+   else if(p.id==='term')requireLayout(arrows.some(a=>a.x===tracks.at(-1).end&&a.h>=200));
   }
-  if(p.id==='family'&&(!p.story||p.story.lines.length===1)){
+  if(!p.features&&p.id==='family'&&(!p.story||p.story.lines.length===1)){
    const end=tracks.at(-1).end;
    const payout=arrows.find(a=>a.x===end&&a.h>=190);
    requireLayout(payout&&icons.some(i=>i.id===4&&i.x===end&&i.y-i.w/2>payout.y+payout.h));
@@ -35,7 +36,7 @@ export function render(canvas,p,budget,theme=0,art=null){
  const flex=p.id==='flexi',stop=p.age+p.ppt,night=theme===1,lagoon=theme===2;
  const family=p.id==='family',regular=p.id==='regular',special=family||regular||flex;
  const plan=p.name+'  /  '+(family?'733':flex||regular?'771':'770');
- const cover=flex||regular?'આજીવન કવર':p.term+' વર્ષ જીવન વીમો';
+ const cover=flex||regular?'આજીવન કવર • મેચ્યોરિટી નથી':p.term+' વર્ષ જીવન વીમો';
  const sum='મૂળ વીમો '+rs(p.bsa),price=rs(p.installment);
  canvas.width=1200;canvas.height=1680;
  const bg=g.createLinearGradient(0,0,800,1680);
@@ -190,6 +191,45 @@ export function render(canvas,p,budget,theme=0,art=null){
   g.fillStyle=accent;g.fillRect(64,1521,1072,2);
   text(accident?'DAB સહિત કોઈ રાઇડરનો લાભ કે ખર્ચ સામેલ નથી.':p.riders?p.riders+' સામેલ નથી • LIC પાસે તપાસો.':'માત્ર મૂળ પ્લાન • રાઇડર, લોન અને વધારાના ચાર્જ સિવાય',64,1581,32,rust,1072);
   text(pair&&lines.some(r=>r.p.id==='family'&&!r.died)?'* FY 2025–26નો સૂચક દર પ્રતિ ₹1,000 યથાવત્ માન્યો છે. દર બદલાઈ શકે છે. ખાતરી નથી. FAB સિવાય.':'સૂચક ઉદાહરણ • બધી પૉલિસી ચાલુ હોવી જરૂરી • અંતિમ લાભ અને પાત્રતા LIC પાસે તપાસો.',64,1636,28,ink,1072);
+  check();return;
+ }
+ if(p.features){
+  text('LIC   /   '+plan,65,92,40,ink,700);
+  text('મુખ્ય વિશેષતાઓ',62,209,76,ink,690);
+  text(cover,66,296,40,green,650);
+  text(sum,66,367,42,ink,650);
+  shield(940,245,.88,night?rust:blue);
+  icon(0,146,508,155);
+  text('≈ '+price+' મહિને',258,506,52,blue,580);
+  text(p.ppt+' વર્ષ સુધી પ્રીમિયમ',260,567,34,ink,560);
+  icon(1,1060,593,119);stops.push({x:1060,y:703});
+  ticks(105,1000,p.ppt,617,blue);axis(703,[105,1060],blue);
+  text(p.age+' વર્ષે શરૂઆત',70,772,36,blue);
+  text(stop+' વર્ષે પ્રીમિયમ પૂરું',1100,772,36,blue,550,'right');
+  const rows=family?[
+   [4,rs(p.guaranteedMaturity)+' + લાગુ બોનસ',p.end+' વર્ષે જીવિત હોય તો • બોનસની ખાતરી નથી'],
+   [2,'અવસાન પછી દર વર્ષે '+rs(p.annualIncome),'આગામી પૉલિસી વર્ષગાંઠથી મુદત પહેલાંની છેલ્લી વર્ષગાંઠ સુધી'],
+   [3,rs(p.deathMaturity)+' + લાગુ બોનસ','અવસાનના કિસ્સામાં મૂળ મુદત પૂરી થાય ત્યારે']
+  ]:flex||regular?[
+   [2,p.startAge+' વર્ષથી દર વર્ષે '+rs(p.annualIncome),flex?'Flexi Income જમા રાખી શકો છો':'જીવિત હો ત્યાં સુધી વાર્ષિક આવક'],
+   ...(flex?[
+    [3,'વર્ષે 5.5% ચક્રવૃદ્ધિ વ્યાજ','જમા રાખેલી Flexi Income પર'],
+    [4,'જમા રકમના 75% સુધી ઉપાડ','લેખિત વિનંતીથી પૉલિસી વર્ષમાં એક વાર']
+   ]:[
+    [3,'કુલ પ્રીમિયમ ≈ '+rs(p.totalPremium),stop+' વર્ષે પ્રીમિયમ પૂરું થાય પછી પણ કવર ચાલુ'],
+    [4,'મૃત્યુ લાભ','મૃત્યુ વીમા રકમ સાથે જમા થયેલ Guaranteed Additions']
+   ])
+  ]:[
+   [2,'દર વર્ષે '+rs(p.regular),stop+' થી '+(p.end-1)+' વર્ષની ઉંમર સુધી'],
+   [3,rs(p.booster)+' બૂસ્ટર',p.age+p.boosterYear+' વર્ષે • વાર્ષિક આવક ઉપરાંત'],
+   [4,rs(p.maturity)+' મેચ્યોરિટી',p.end+' વર્ષે • Guaranteed Additions સહિત']
+  ];
+  rows.forEach(([asset,head,detail],i)=>{
+   const y=918+i*224;
+   icon(asset,164,y,182);text(head,307,y-5,54,green,830);text(detail,308,y+65,35,ink,827);
+  });
+  text('સૂચક ઉદાહરણ • માત્ર ચાલુ મૂળ પૉલિસી • રાઇડરનો ખર્ચ અને લાભ સામેલ નથી.',66,1555,30,rust,1060);
+  text('અંતિમ પ્રીમિયમ, પાત્રતા અને લાભ LIC પાસે ચકાસો.',66,1625,31,ink,1060);
   check();return;
  }
  const first=flex?p.startAge:stop;

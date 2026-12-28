@@ -1,6 +1,6 @@
 import {generalQuestion,topics,glossary,answer,storyChoices,evidence,goalsFor,localGoal,cloudReview} from './insight.mjs?v=10';
 import {storyFor,readNeeds,compare,extraCover,band,tier,costLabel} from './model.mjs?v=10';
-import {render,rs,themes} from './flyer.mjs?v=10';
+import {render,rs,themes} from './flyer.mjs?v=11';
 const $=id=>document.getElementById(id);
 let userStory=false;
 let serial=0,active,worker,engine,theme=0,revision=0;
@@ -47,6 +47,10 @@ function questions(){
 function selected(){
  clearBatch();
  checkedPlans=options.filter((_,i)=>$('planList').children[i].firstChild.checked);
+ const limit=checkedPlans.length?Math.min(...checkedPlans.map(p=>storyFor([p],'first',1,0).maxYear)):0;
+ const chosen=Math.min(limit,+$('batchYear').value||5);
+ $('batchYear').replaceChildren(...Array.from({length:limit},(_,i)=>new Option(String(i+1),i+1)));
+ $('batchYear').value=chosen;
  $('generate').disabled=!checkedPlans.length;
  const main=intents.filter(t=>!['rider','pwb'].includes(t));
  $('copyPlans').hidden=!checkedPlans.length;$('copyPlansNote').textContent='';
@@ -82,6 +86,7 @@ function setupOptions(plans,inputs,riders){
 }
 $('suggest').onclick=()=>{cancelReview();choose(false)};
 $('allPlans').onclick=()=>{cancelReview();choose(true)};
+$('batchYear').onchange=clearBatch;
 $('allThemes').onchange=clearBatch;
 $('question').oninput=()=>{
  resetQuestion();questions();
@@ -94,18 +99,20 @@ $('generate').onclick=async()=>{
  $('generate').disabled=true;
  try{
   await sheet.decode();await document.fonts.ready;
-  for(const p of checkedPlans)for(const i of indices){
+  const year=+$('batchYear').value;
+  for(const p of checkedPlans)for(const i of indices)for(const page of [p.term?'01-Maturity':'01-Income','02-Death-Y'+year,'03-Features']){
    if(id!==runId)return;
-   $('batchStatus').textContent=(entries.length+1)+' / '+checkedPlans.length*indices.length;
-   render(canvas,{...p,story:null},budget,i,sheet);
+   $('batchStatus').textContent=(entries.length+1)+' / '+checkedPlans.length*indices.length*3;
+   const story=page.startsWith('02')?storyFor([p],'first',year,budget):null;
+   render(canvas,{...p,story,features:page==='03-Features'},budget,i,sheet);
    const blob=await new Promise(resolve=>canvas.toBlob(resolve,jpg?'image/jpeg':'image/png',.95));
    const data=new Uint8Array(await blob.arrayBuffer());
    if(id!==runId)return;
-   const name=p.name.replaceAll(' ','-')+'-'+themes[i].split(' ')[0]+(jpg?'.jpg':'.png');
+   const name=p.name.replaceAll(' ','-')+'-'+page+'-'+themes[i].split(' ')[0]+(jpg?'.jpg':'.png');
    entries.push({name,data});
    const a=document.createElement('a'),img=new Image();
-   a.href=URL.createObjectURL(blob);urls.push(a.href);a.download=name;img.src=a.href;img.alt=name;
-   a.append(img,p.name+' ↓');$('batchImages').append(a);
+   a.href=URL.createObjectURL(blob);urls.push(a.href);a.download=name;img.loading='lazy';img.src=a.href;img.alt=name;
+   a.append(img,p.name+' • '+page+' ↓');$('batchImages').append(a);
   }
   $('zip').href=URL.createObjectURL(archive(entries));urls.push($('zip').href);$('zip').hidden=false;
   $('batchStatus').textContent=entries.length+' ફ્લાયર • સેવ કરવા ચિત્ર પસંદ કરો. શેર કરતા પહેલાં LIC ક્વોટ તપાસો.';
@@ -142,7 +149,7 @@ function revoke(){
  $('notice').textContent='';$('share').disabled=true;$('ok').checked=false;
 }
 function clear(){
- options=[];checkedPlans=[];clearBatch();photoTopics=[];intents=[];
+ options=[];checkedPlans=[];$('batchYear').replaceChildren();clearBatch();photoTopics=[];intents=[];
  $('question').value='';resetQuestion();$('answers').textContent='';$('copyAnswer').hidden=true;$('copyNote').textContent='';$('bundle').open=false;$('planList').replaceChildren();$('choiceText').textContent='';
  resetReview();$('reader').textContent='';$('ai').dataset.pending='no';revoke();theme=0;
  for(const {thumb} of styles)thumb.width=1;
@@ -218,20 +225,20 @@ for(const [id,min,max] of [['term',13,40],['ppt',5,22]]){
  for(let n=min;n<=max;n++)$(id).add(new Option(n+' વર્ષ',String(n)));
 }
 for(const [to,from] of [['wifeTerm','term'],['wifePpt','ppt']])$(to).innerHTML=$(from).innerHTML;
-const single={survive:'પૉલિસીની સફર',first:'વીમાધારકનું અવસાન',accident:'અકસ્માતે અવસાન'};
+const single={survive:'મેચ્યોરિટી',first:'મૃત્યુ લાભ',features:'મુખ્ય વિશેષતાઓ',accident:'અકસ્માતે અવસાન'};
 const couple={survive:'બંને જીવિત',first:'પતિનું અવસાન',second:'પત્નીનું અવસાન',both:'બંનેનું અવસાન',accident:'પતિનું અકસ્માતે અવસાન',otherAccident:'પત્નીનું અકસ્માતે અવસાન'};
 function storyList(value){
- const list=$('pair').checked?couple:single;
+ const list=$('pair').checked?couple:{...single,survive:active.term?'મેચ્યોરિટી':'આજીવન આવક'};
  $('story').replaceChildren(...Object.entries(list).map(([k,v])=>new Option(v,k)));
  $('story').value=Object.hasOwn(list,value)?value:'survive';
 }
 function refreshStory(){
  revoke();
- const pair=$('pair').checked, event=$('story').value, budget=+$('budget').value;
+ const pair=$('pair').checked, features=!pair&&$('story').value==='features', event=features?'survive':$('story').value, budget=+$('budget').value;
  $('spouse').hidden=!pair;$('when').hidden=event==='survive';
  $('exports').hidden=true;
  const note=msg=>$('storyNote').textContent=msg;
- const {story:previous,...base}=active;
+ const {story:previous,features:oldFeatures,...base}=active;
  const policies=[base];
  if(pair){
   const age=+$('wifeAge').value,goal=$('wifePlan').value;
@@ -248,6 +255,7 @@ function refreshStory(){
  $('year').value=year;
  const story=storyFor(policies,event,year,budget);
  // Keep render state out of the policy facts and AI request.
+ active.features=features;
  active.story=pair||event!=='survive'?story:null;
  const msg=[];
  if(pair){
@@ -434,7 +442,7 @@ $('ok').onchange=()=>{
  $('flyer').toBlob(blob=>{
   if(token!==revision||!blob||!$('ok').checked||current!==active||!$('save').hidden)return;
   const url=URL.createObjectURL(blob);
-  $('save').href=url;$('save').download='LIC-'+current.id+'-'+(current.story?current.story.event+'-Y'+current.story.year+'-':'')+themes[theme].replace(/[^a-z]+/gi,'-')+(jpg?'.jpg':'.png');$('save').textContent=(jpg?'JPG':'PNG')+' ડાઉનલોડ';$('save').hidden=false;
+  $('save').href=url;$('save').download='LIC-'+current.id+'-'+(current.features?'Features-':current.story?current.story.event+'-Y'+current.story.year+'-':'')+themes[theme].replace(/[^a-z]+/gi,'-')+(jpg?'.jpg':'.png');$('save').textContent=(jpg?'JPG':'PNG')+' ડાઉનલોડ';$('save').hidden=false;
   $('preview').src=url;$('preview').hidden=false;$('flyer').hidden=true;
   $('notice').textContent='ફોટો સેવ કરવા ઉપરના ચિત્રને દબાવી રાખી શકો છો.';
   $('share').disabled=false;
