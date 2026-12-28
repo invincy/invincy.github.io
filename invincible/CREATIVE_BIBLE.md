@@ -29,6 +29,18 @@ not limited to the AdiChimp brand or a particular ChatGPT Project.
 
 ## Visual identity
 
+### Palette for all visual work
+
+Choose colours for the subject and the first thing the viewer should notice. Start with a dominant base, a contrasting colour for type and one focal accent. Use related shades for depth. Keep large areas quieter than details and preserve natural colours where they carry meaning. Repeat the same colour for the same action across frames. Check the phone-size result in colour and grayscale. If the focal point disappears, adjust lightness, scale or spacing before adding colour.
+
+### LIC customer illustrations only
+
+- Choose a reference by the customer's question. Saffron & Pine pairs muted wheat #E5C47D with pine #17453D for a family-led story. Midnight Mulberry uses plum #211C3B, mint #82E8C2 and peach #FFB97E for separate payment and income timelines. Lagoon uses pale aqua #B7D9DC and deep teal #103D50 to lead with benefits. Label any cumulative total clearly and separate it from maturity.
+- Use one open composition with breathing room, short Gujarati + English labels and a prominent family of three inside a light, clearly outlined shield when relevant. Use purposeful cutout illustrations for money changing hands. Avoid jars, glaring yellow, heavy cards and repeated boxes. Optional soft washes sit behind the premium amount alone and behind payouts as one group.
+- Read ages left to right. Small straight blue arrows point down to the line for premiums. Mark when payments stop. Green arrows descend from the line for income. Label one recurring amount with its frequency and ages. Stagger larger downward arrows and amounts for boosters and maturity. In motion, show who pays and who receives.
+- Verify every amount and date with the applicable calculator and plan terms. Show only benefits the plan offers. Distinguish optional, deferred and guaranteed amounts. Check Gujarati shaping, rupees, spacing and every arrow at phone size.
+
+
 - Default new shorts to portrait 9:16, normally 1080×1920 at 30 fps. Preserve an existing project's format unless the user requests a change.
 - Aim for premium documentary restraint: real terrain/imagery, warm white text, deep navy or the existing dark documentary card colour, and selective muted gold accents. Keep natural terrain colours; use semantic river/border/highlight colours when they communicate meaning. Do not recolour all geography gold or apply this video palette to unrelated dashboard/LIC pages.
 - Reuse versioned presentation settings in `creator/map-defaults.js` and [Documentary Terrain](docs/documentary-terrain.md). Saved maps retain their settings; a new style default must not rewrite old projects. Do not introduce a parallel CSS/JSON theme system.
