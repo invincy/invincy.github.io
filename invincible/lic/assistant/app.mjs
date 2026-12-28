@@ -1,6 +1,6 @@
 import {storyChoices,evidence,goalsFor,localGoal,cloudReview} from './insight.mjs?v=7';
 import {storyFor,readNeeds,compare,extraCover,band,tier,costLabel} from './model.mjs?v=7';
-import {render,rs,themes} from './flyer.mjs?v=7';
+import {render,rs,themes} from './flyer.mjs?v=8';
 const $=id=>document.getElementById(id);
 let userStory=false;
 let serial=0,active,worker,engine,theme=0,revision=0;

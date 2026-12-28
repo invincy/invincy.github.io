@@ -39,7 +39,7 @@ export function render(canvas,p,budget,theme=0,art=null){
   for(const x of xs){g.beginPath();g.arc(x,y,10,0,Math.PI*2);g.fill()}
  }
  function icon(i,x,y,w){
-  if(art)g.drawImage(art,i*360,theme*360,360,360,x-w/2,y-w/2,w,w);
+  if(art)g.drawImage(art,i*360,(i===1&&night?2:theme)*360,360,360,x-w/2,y-w/2,w,w);
  }
  function shield(x,y,k,edge){
   if(!art)return;
@@ -76,21 +76,27 @@ export function render(canvas,p,budget,theme=0,art=null){
   function lane(r,top){
    const q=r.p,start=92,right=1090,y=top+181;
    const span=q.term||Math.max(q.startYear+5,year+2),x=t=>start+(right-start)*t/span;
-   const at=x(r.at),hit=x(year-.25);
+   const hit=r.component?right:x(year-.25),at=r.component?hit:x(r.at);
    text(r.role+'  /  '+q.name,62,top+43,39,ink,700);
    text('ઉંમર '+q.age+'  •  '+rs(q.bsa),1138,top+42,30,ink,406,'right');
-   text('≈ '+rs(q.installment)+' દર મહિને  ·  PPT '+q.ppt,64,top+103,33,blue,545);
-   text(r.died?'અવસાન પછી પ્રીમિયમ નહીં':event==='survive'?'વર્ષ '+q.ppt+' પછી પ્રીમિયમ પૂરું':r.remaining?'આગળ '+r.remaining+' વર્ષ પ્રીમિયમ ચાલુ':'પ્રીમિયમ પૂરું',1137,top+103,33,r.died?rust:blue,510,'right');
-   const end=r.component?hit:right;
-   axis(y,[start,end],ink);
-   for(let j=0;j<r.paid;j++)down(x(j),y-52,43,Math.min(11,(right-start)/span*.34),blue);
+   const halt=r.died&&year<=q.ppt?hit:r.component?start+(hit-start)*q.ppt/year:x(q.ppt);
+   const move=r.died&&halt<600;
+   text('≈ '+rs(q.installment)+' દર મહિને  ·  PPT '+q.ppt,move?1137:64,top+103,33,blue,455,move?'right':'left');
+   text(r.died?'':event==='survive'?'વર્ષ '+q.ppt+' પછી પ્રીમિયમ પૂરું':r.remaining?'આગળ '+r.remaining+' વર્ષ પ્રીમિયમ ચાલુ':'પ્રીમિયમ પૂરું',1137,top+103,33,r.died?rust:blue,510,'right');
+   axis(y,[start,right],ink);
+   const step=(halt-start)/r.paid;
+   for(let j=0;j<r.paid;j++)down(start+j*step,y-52,43,Math.min(11,step*.34),blue);
+   if(r.died){
+    g.fillStyle=rust;g.fillRect(halt-2,y-66,4,65);
+    icon(1,halt,y-89,74);
+   }
    if(r.died)marker(hit,y);
    else if(event!=='survive'){g.fillStyle=rust;g.fillRect(hit-3,y-51,6,70)}
    if(r.income)for(let j=r.from;j<=r.to;j++)down(x(j),y+15,55,Math.min(13,(right-start)/span*.42),green);
    if(r.booster)down(x(r.boostYear),y+12,100,26,accent);
    if(r.lifetime)for(let j=q.startYear;j<=span;j++)down(x(j),y+15,61,10,green);
    if(!r.lifetime)down(at,y+24,107,44,green);
-   icon(r.died?1:0,128,top+385,129);
+   icon(r.died?2:0,128,top+385,129);
    const timing=r.component?'મૃત્યુ સમયે':r.lifetime?'વર્ષ '+r.at+'થી':'વર્ષ '+r.at;
    text(timing+'  ·  '+r.caption,1138,top+366,32,ink,526,'right');
    text(rs(r.amount),1138,top+444,61,green,490,'right');
@@ -101,17 +107,50 @@ export function render(canvas,p,budget,theme=0,art=null){
    if(r.booster)text('વર્ષ '+r.boostYear+' • બૂસ્ટર '+rs(r.booster),222,top+475,28,accent,535);
    if(r.flexi)text('+ બાકી Flexi રિઝર્વ',222,top+471,28,green,400);
   }
-  lane(lines[0],pair?474:530);
+  // Fit the event on screen even in year one. The labels carry exact
+  // policy years, while the spacing reserves room for the payment symbols.
+  function singleClaim(r){
+   const q=r.p,y=818,left=98,right=1042;
+   const hit=r.component?902:Math.max(346,Math.min(879,left+(right-left)*year/q.term));
+   const early=year<=q.ppt;
+   const last=early?hit:Math.max(300,Math.min(hit-146,left+(hit-left)*q.ppt/year));
+   text('ઉંમર '+q.age+' વર્ષ   •   મૂળ વીમો '+rs(q.bsa)+'   •   PPT '+q.ppt+' વર્ષ',65,516,35,ink,1068);
+   const labelX=Math.min(954,Math.max(last,260));
+   mid(early?'અહીં પ્રીમિયમ બંધ':'વર્ષ '+q.ppt+' • પ્રીમિયમ પૂરું',labelX,610,37,rust,380);
+   icon(1,last,693,125);
+   g.fillStyle=rust;g.fillRect(last-2,754,4,y-754);
+   axis(y,[left,last,r.component?hit:right]);
+   ticks(left,last-24,r.paid,y-93,blue);
+   marker(hit,y);
+   text('શરૂઆત',62,y+69,32,blue,174);
+   if(r.component)mid('વર્ષ '+year+' • અવસાન',hit,y+76,35,rust,338);
+   else mid('વર્ષ '+year+' • અવસાન',hit,y+150,35,rust,287);
+   if(r.component){
+    down(hit,y+103,205,99,green);
+    mid('મૃત્યુ વીમા રકમ',hit,1194,38,ink,454);
+    mid(rs(r.amount),hit,1289,72,green,458);
+    mid('+ જમા થયેલા GA',hit,1360,38,green,461);
+    if(r.flexi)mid('+ બાકી Flexi રિઝર્વ',hit,1419,36,green,467);
+    icon(2,303,1117,249);
+    mid('પરિવારને મળતો લાભ',303,1310,39,ink,500);
+   }else{
+    const n=Math.max(0,r.to-r.from+1);
+    if(n)ticks(hit+42,right-30,n,y+24,green);
+    down(right,y+24,211,91,green);
+    icon(4,right,1171,179);
+    text('વર્ષ '+q.term+' • મુદતના અંતે',1129,1329,38,ink,505,'right');
+    text(rs(r.amount),1129,1411,65,green,505,'right');
+    icon(2,270,1115,194);
+    mid(n?(n===1?'વર્ષ '+r.from:'વર્ષ '+r.from+'–'+r.to+' દર વર્ષે'):'વાર્ષિક હપ્તા',270,1280,38,ink,465);
+    mid(n?rs(r.income):'બાકી નથી',270,1368,61,green,462);
+   }
+   text(accident?'અકસ્માતનો વધારાનો લાભ ગણ્યો નથી.':r.component?'અંતિમ મૃત્યુ લાભ LIC પાસે ચકાસો.':'રકમ બોનસ સિવાયની છે. મુદતની તારીખ બદલાતી નથી.',62,1483,30,ink,1071);
+  }
   if(pair){
+   lane(lines[0],474);
    g.fillStyle=accent;g.fillRect(64,981,1072,2);
    lane(lines[1],1001);
-  }else{
-   const r=lines[0];
-   icon(2,212,1270,253);
-   text(accident?'DAB હોય તો શું બદલાય?':r.component?'પરિવારને શું મળશે?':'પરિવારને ક્યારે મળશે?',389,1200,44,ink,743);
-   text(accident?'અહીં માત્ર મૂળ પ્લાનનો લાભ છે.':r.component?'મૃત્યુ વીમા રકમ સાથે જમા થયેલા GA.':'વાર્ષિક લાભ લાગુ પડે તો વર્ષગાંઠે મળે.',389,1284,36,green,744);
-   text(accident?'રાઇડર અને તેની શરતો LIC પાસે તપાસો.':r.component?'અંતિમ રકમ માટે LICની ગણતરી જરૂરી.':'મુદતની રકમ મૂળ તારીખે મળે.',389,1351,34,ink,744);
-  }
+  }else singleClaim(lines[0]);
   g.fillStyle=accent;g.fillRect(64,1521,1072,2);
   text(accident?'DAB સહિત કોઈ રાઇડરનો લાભ કે ખર્ચ સામેલ નથી.':p.riders?p.riders+' સામેલ નથી • LIC પાસે તપાસો.':'માત્ર મૂળ પ્લાન • રાઇડર, લોન અને વધારાના ચાર્જ સિવાય',64,1581,32,rust,1072);
   text('સૂચક ઉદાહરણ • બધી પૉલિસી ચાલુ હોવી જરૂરી • અંતિમ લાભ અને પાત્રતા LIC પાસે તપાસો.',64,1636,28,ink,1072);
@@ -171,10 +210,10 @@ export function render(canvas,p,budget,theme=0,art=null){
    text('કુલ પ્રીમિયમ',60,1351,34);text(rs(p.totalPremium),60,1423,54,blue);
    text('જીવિત હોય અને તમામ પ્રીમિયમ ભર્યાં હોય તો • Regular Income વિકલ્પ • Flexi રિઝર્વ નથી',60,1531,30,ink,1080);
   }else{
-   icon(1,158,1121,132);text('પ્રીમિયમ પૂરું',62,1253,34,blue);
-   down(1077,1022,232,105,green);icon(4,796,1123,184);
+   icon(1,123,1121,132);text('પ્રીમિયમ પૂરું',62,1253,34,blue);
+   down(1077,1022,198,94,green);icon(4,1077,1330,184);
    text('કુલ પ્રીમિયમ',62,1344,35);text(rs(p.totalPremium),62,1428,53,blue);
-   mid('મૂળ મેચ્યોરિટી',840,1317,39);mid(rs(p.guaranteedMaturity),840,1412,73,green);
+   text('મૂળ મેચ્યોરિટી',950,1317,39,ink,436,'right');text(rs(p.guaranteedMaturity),950,1412,73,green,436,'right');
    text('મૃત્યુ થાય તો શરતો મુજબ પરિવારને બાકીની પાત્ર વર્ષગાંઠે '+rs(p.annualIncome)+' અને મુદત પૂરી થતાં '+rs(p.deathMaturity),60,1490,29,ink,1080);
    text('મૃત્યુ લાભ અને જીવિત વ્યક્તિની મેચ્યોરિટી અલગ છે • બોનસની ખાતરી નથી',60,1532,29,ink,1080);
   }
