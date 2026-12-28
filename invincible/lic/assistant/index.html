@@ -89,10 +89,21 @@
 #batchImages img{width:100%;display:block}
 #batchImages a{font-size:13px;overflow-wrap:anywhere}
 #bundle{border-block:1px solid #c6d7e6;padding-block:8px}
-#library12 .row{margin-top:12px}#library12 select{max-width:100%}#library12 label{display:block;margin-top:8px}#library12 #jump12 button{flex:1;font-size:14px;padding:5px}#library12 #status12{font-size:14px;color:#844216}#library12 #note12{color:#06543d;font-weight:650}#library12 small{display:block}#library12 #related12{max-height:170px;overflow-y:auto}#related12 button{font-size:14px;text-align:left;width:100%;margin:3px 0}</style></head><body><main>
+#library12 .row{margin-top:12px}#library12 select{max-width:100%}#library12 label{display:block;margin-top:8px}#library12 #jump12 button{flex:1;font-size:14px;padding:5px}#library12 #status12{font-size:14px;color:#844216}#library12 #note12{color:#06543d;font-weight:650}#library12 small{display:block}#library12 #related12{max-height:170px;overflow-y:auto}#related12 button{font-size:14px;text-align:left;width:100%;margin:3px 0}#pitches select,#pitches input{min-width:0;width:100%}
+#pitch-film{display:block;width:100%;height:auto;margin:10px auto}
+#pitches .bar,#pitch-steps{display:flex;gap:5px;align-items:center;margin-bottom:8px}
+#pitches button{padding:6px 9px;font-size:14px;min-width:0}
+#pitch-steps button{flex:1}#pitch-steps .active{background:#115955;color:white}
+</style></head><body><main>
 <nav><a href="../">← LIC</a><button id="reset" class="quiet">નવો ગ્રાહક ↻</button></nav>
 <h1>LIC Assistant</h1><a href="?demo=family" target="_blank" rel="noopener">જીવનસાથી ડેમો ↗</a>
 <p>ગ્રાહકની ચેટ પરથી પ્લાન, પ્રીમિયમ અને 3 ગુજરાતી ફ્લાયર</p>
+<details id="pitches">
+<summary><b>10 LIC presentations · ગુજરાતી / हिन्दी</b></summary>
+<div style="max-width:370px;margin:12px auto"><div><div style="display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:6px"><select aria-label="Plan" id="pitch-choices"></select><select aria-label="Language" id="pitch-language"><option value="gu">ગુજરાતી</option><option value="hi">हिन्दी</option></select></div><canvas width="720" height="1280" id="pitch-film"></canvas>
+<div class="bar"><button id="pitch-play">Play</button><input aria-label="Seek" type="range" min="0" max="29.99" step=".01" value="0" id="pitch-time"><span id="pitch-sec">0s</span><button id="pitch-next">Next</button></div><div id="pitch-steps"></div><small id="pitch-notice">Silent 30-second visual drafts. Numbers are examples, subject to policy terms. Confirm eligibility, applicable taxes and current LIC illustration.</small></div>
+</div></details>
+<script type="module" src="pitches.mjs?v=1"></script>
 <details id="library12">
 <summary><b>41 પ્લાન • વિડિયો, ફ્લાયર અને Rider દર</b></summary>
 <small>LIC brochure examples • 29 Dec 2026 • No customer data is sent. Archived plans are separate.</small>
