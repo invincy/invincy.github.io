@@ -50,6 +50,73 @@ export function render(canvas,p,budget,theme=0,art=null){
   g.fillStyle=lagoon?'#e3f5f3':night?'#d9daed':'#f9edcb';g.fill();
   g.save();g.clip();icon(5,0,36,441);g.restore();g.strokeStyle=edge;g.lineWidth=12;g.stroke();g.restore();
  }
+ // Shared policy lanes. All cash labels originate in the policy model.
+ if(p.story){
+  const {lines,title,year,total,accident,event}=p.story,pair=lines.length===2;
+  const accent=night?'#ffcf88':lagoon?'#157672':'#926222';
+  shield(962,217,.84,night?'#f3c38a':lagoon?'#438582':'#c49344');
+  text(pair?'જીવનસાથી   /   બે અલગ પૉલિસી':'LIC   /   '+plan,64,86,37,blue,665);
+  text(title,60,194,67,ink,673);
+  text(event==='survive'?'બંનેની પૉલિસી ચાલુ રહે તો':'પૉલિસી વર્ષ '+year+' પૂરું થાય તે પહેલાં',64,267,38,ink,668);
+  text('શરૂઆતમાં દર મહિને',64,350,31,blue);
+  text('≈ '+rs(total),62,426,66,blue,400);
+  if(total>budget)text('બજેટથી '+rs(total-budget)+' વધુ',472,413,29,rust,393);
+  function marker(x,y){
+   g.save();g.translate(x,y);g.fillStyle=rust;
+   if(accident){
+    shape([[-35,21],[0,-39],[35,21]],rust);
+    g.fillStyle=base;g.fillRect(-3,-17,6,19);g.fillRect(-3,7,6,6);
+   }else{
+    g.beginPath();g.moveTo(0,22);g.bezierCurveTo(-62,-21,-14,-44,0,-20);
+    g.bezierCurveTo(14,-44,62,-21,0,22);g.fill();
+    g.strokeStyle=base;g.lineWidth=4;g.beginPath();g.moveTo(-21,-6);g.lineTo(-7,-6);g.lineTo(-3,-15);g.lineTo(4,2);g.lineTo(8,-6);g.lineTo(20,-6);g.stroke();
+   }
+   g.restore();
+  }
+  function lane(r,top){
+   const q=r.p,start=92,right=1090,y=top+181;
+   const span=q.term||Math.max(q.startYear+5,year+2),x=t=>start+(right-start)*t/span;
+   const at=x(r.at),hit=x(year-.25);
+   text(r.role+'  /  '+q.name,62,top+43,39,ink,700);
+   text('ઉંમર '+q.age+'  •  '+rs(q.bsa),1138,top+42,30,ink,406,'right');
+   text('≈ '+rs(q.installment)+' દર મહિને  ·  PPT '+q.ppt,64,top+103,33,blue,545);
+   text(r.died?'અવસાન પછી પ્રીમિયમ નહીં':event==='survive'?'વર્ષ '+q.ppt+' પછી પ્રીમિયમ પૂરું':r.remaining?'આગળ '+r.remaining+' વર્ષ પ્રીમિયમ ચાલુ':'પ્રીમિયમ પૂરું',1137,top+103,33,r.died?rust:blue,510,'right');
+   const end=r.component?hit:right;
+   axis(y,[start,end],ink);
+   for(let j=0;j<r.paid;j++)down(x(j),y-52,43,Math.min(11,(right-start)/span*.34),blue);
+   if(r.died)marker(hit,y);
+   else if(event!=='survive'){g.fillStyle=rust;g.fillRect(hit-3,y-51,6,70)}
+   if(r.income)for(let j=r.from;j<=r.to;j++)down(x(j),y+15,55,Math.min(13,(right-start)/span*.42),green);
+   if(r.booster)down(x(r.boostYear),y+12,100,26,accent);
+   if(r.lifetime)for(let j=q.startYear;j<=span;j++)down(x(j),y+15,61,10,green);
+   if(!r.lifetime)down(at,y+24,107,44,green);
+   icon(r.died?1:0,128,top+385,129);
+   const timing=r.component?'મૃત્યુ સમયે':r.lifetime?'વર્ષ '+r.at+'થી':'વર્ષ '+r.at;
+   text(timing+'  ·  '+r.caption,1138,top+366,32,ink,526,'right');
+   text(rs(r.amount),1138,top+444,61,green,490,'right');
+   const annual=r.income&&r.from<=r.to;
+   const detail=r.component?'વધારામાં':annual?'વર્ષ '+r.from+'–'+r.to+' દર વર્ષે':r.lifetime?'કવર':r.died?'વાર્ષિક હપ્તા':'કુલ પ્રીમિયમ';
+   text(detail,222,top+365,31,ink,370);
+   text(r.component?'જમા થયેલા GA':annual?rs(r.income):r.lifetime?'આજીવન':r.died?'બાકી નથી':rs(q.totalPremium),222,top+424,42,green,355);
+   if(r.booster)text('વર્ષ '+r.boostYear+' • બૂસ્ટર '+rs(r.booster),222,top+475,28,accent,535);
+   if(r.flexi)text('+ બાકી Flexi રિઝર્વ',222,top+471,28,green,400);
+  }
+  lane(lines[0],pair?474:530);
+  if(pair){
+   g.fillStyle=accent;g.fillRect(64,981,1072,2);
+   lane(lines[1],1001);
+  }else{
+   const r=lines[0];
+   icon(2,212,1270,253);
+   text(accident?'DAB હોય તો શું બદલાય?':r.component?'પરિવારને શું મળશે?':'પરિવારને ક્યારે મળશે?',389,1200,44,ink,743);
+   text(accident?'અહીં માત્ર મૂળ પ્લાનનો લાભ છે.':r.component?'મૃત્યુ વીમા રકમ સાથે જમા થયેલા GA.':'વાર્ષિક લાભ લાગુ પડે તો વર્ષગાંઠે મળે.',389,1284,36,green,744);
+   text(accident?'રાઇડર અને તેની શરતો LIC પાસે તપાસો.':r.component?'અંતિમ રકમ માટે LICની ગણતરી જરૂરી.':'મુદતની રકમ મૂળ તારીખે મળે.',389,1351,34,ink,744);
+  }
+  g.fillStyle=accent;g.fillRect(64,1521,1072,2);
+  text(accident?'DAB સહિત કોઈ રાઇડરનો લાભ કે ખર્ચ સામેલ નથી.':p.riders?p.riders+' સામેલ નથી • LIC પાસે તપાસો.':'માત્ર મૂળ પ્લાન • રાઇડર, લોન અને વધારાના ચાર્જ સિવાય',64,1581,32,rust,1072);
+  text('સૂચક ઉદાહરણ • બધી પૉલિસી ચાલુ હોવી જરૂરી • અંતિમ લાભ અને પાત્રતા LIC પાસે તપાસો.',64,1636,28,ink,1072);
+  return;
+ }
  const first=flex?p.startAge:stop;
  if(lagoon){
   g.beginPath();g.moveTo(0,0);g.lineTo(1200,0);g.lineTo(1200,335);

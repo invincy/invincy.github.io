@@ -1,5 +1,5 @@
 import {computePlan,eligibleTerms} from '../jeevan-lakshya/benefits.mjs';
-import {evidence,localGoal} from './insight.mjs?v=6';
+import {evidence,localGoal} from './insight.mjs?v=7';
 import '../bima-platinum/premium-rates.js';
 import '../bima-platinum/benefits.js';
 import {premiumFor} from '../jeevan-utsav/premium.mjs';
@@ -148,4 +148,33 @@ function reserve(p,target){
    const draw=Math.floor(before.maxDraw/1000)*1000;
    const rows=flexiLedger({...ledger,goals:[{id:'example',year:drawAge-age,requested:draw}]});
  return {end,drawAge,draw,rows,before,after:rows.find(r=>r.year===drawAge-age),last:rows.at(-1)};
+}
+
+// Two independent new policies starting together. Event occurs immediately
+// before the chosen anniversary, with all instalments paid up to that point.
+// LIC Parts C, plans 733, 770, 771. Show benefit components, never a settled claim.
+export function storyFor(policies,event,year,budget){
+ const pair=policies.length===2;
+ const titles=pair?{survive:'બંને જીવિત રહે તો',first:'પતિનું અવસાન થાય તો',second:'પત્નીનું અવસાન થાય તો',both:'બંનેનું અવસાન થાય તો',accident:'પતિનું અકસ્માતે અવસાન',otherAccident:'પત્નીનું અકસ્માતે અવસાન'}:
+ {survive:'પૉલિસીની સફર',first:'અવસાન થાય તો',accident:'અકસ્માતે અવસાન થાય તો'};
+ const maxYear=Math.min(...policies.map(p=>p.term||Math.min(100-p.age,40)));
+ if(![1,2].includes(policies.length)||!Object.hasOwn(titles,event)||!Number.isInteger(year)||year<1||year>maxYear)throw RangeError('Unsupported story');
+ const accident=['accident','otherAccident'].includes(event);
+ const lines=policies.map((p,i)=>{
+  const died=event==='both'||(i===0?['first','accident']:['second','otherAccident']).includes(event);
+  const paid=died?Math.min(year,p.ppt):p.ppt;
+  const row={p,died,paid,role:pair?(i?'પત્ની':'પતિ'):'વીમાધારક',remaining:died?0:Math.max(0,p.ppt-year)};
+  if(p.id==='family'){
+   return {...row,at:p.term,amount:died?p.deathMaturity:p.guaranteedMaturity,
+    caption:'મુદતના અંતે • બોનસ સિવાય',income:died?p.annualIncome:0,from:year,to:p.term-1};
+  }
+  if(p.id==='term'&&!died)return {...row,at:p.term,amount:p.maturity,caption:'મેચ્યોરિટી',income:p.regular,from:p.ppt,to:p.term-1,booster:p.booster,boostYear:p.boosterYear};
+  if(died){
+   const amount=p.id==='term'?p.deathSA:protectionAmounts({bsa:p.bsa,ppt:p.ppt,year,annualizedPremium:p.annualPremium}).sumAssuredOnDeath;
+   return {...row,at:year,amount,caption:'મૃત્યુ વીમા રકમ',component:true,flexi:p.id==='flexi'&&year>p.startYear};
+  }
+  return {...row,at:p.startYear,amount:p.annualIncome,caption:p.id==='flexi'?'દર વર્ષે Flexi જમા':'દર વર્ષે આવક',lifetime:true};
+ });
+ const total=policies.reduce((s,p)=>s+p.installment,0);
+ return {event,year,accident,lines,title:titles[event],total,budget,maxYear};
 }

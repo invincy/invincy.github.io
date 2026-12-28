@@ -75,9 +75,15 @@
 #options .wide{grid-column:1/-1}
 #options small{display:block}
 #filters{color:#0756a5}
+#storyForm{margin:10px 0}
+#storyForm .fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+#storyForm .airow{min-height:44px}
+#pair{width:21px;min-height:21px;margin:0}
+#storyNote{font-weight:600;color:#0756a5}
+#storyForm select{font-size:15px}
 </style></head><body><main>
 <nav><a href="../">← LIC</a><button id="reset" class="quiet">નવો ગ્રાહક ↻</button></nav>
-<h1>LIC Assistant</h1>
+<h1>LIC Assistant</h1><a href="?demo=family" target="_blank" rel="noopener">જીવનસાથી ડેમો ↗</a>
 <p>ગ્રાહકની ચેટ પરથી પ્લાન, પ્રીમિયમ અને 3 ગુજરાતી ફ્લાયર</p>
 <label class="airow"><input id="cloud" type="checkbox" checked>Invincible AI</label>
 <p class="muted">અધિકૃત ખાતામાં જરૂરિયાતના સંકેતો અને વિકલ્પોની સ્થિતિ AI ચેટમાં સેવ થાય છે. ફોટો અને મૂળ મેસેજ મોકલાતા નથી. એક AI વિનંતી વપરાય છે.</p>
@@ -114,11 +120,26 @@
 <p id="warning"></p><p id="reason"></p>
 <details><summary>ગણતરી અને ધારણાઓ</summary><p id="numbers"></p></details>
 <h2>તમારા 3 ફ્લાયર</h2>
-<div id="styles" role="group" aria-label="Flyer design"></div>
+<form id="storyForm" autocomplete="off">
+<label class="airow"><input id="pair" type="checkbox">જીવનસાથી · બે પૉલિસી સાથે જુઓ</label>
+<div id="spouse" hidden>
+<small>ઉપરનો પ્લાન પતિ માટે છે. પત્ની માટે નીચે પસંદ કરો. બંને પૉલિસી એક જ દિવસે શરૂ થયાનું ઉદાહરણ. ઉપરનું બજેટ બંને માટે કુલ ગણાશે.</small>
+<div class="fields">
+<label>પત્નીની ઉંમર<input type="number" id="wifeAge" min="18" max="65" inputmode="numeric" placeholder="18–65" required></label>
+<label>પત્નીનો પ્લાન<select id="wifePlan"><option value="">પસંદ કરો</option><option value="family">733 Lakshya</option><option value="term">770 Platinum</option><option value="flexi">771 Flexi</option><option value="regular">771 Regular</option></select></label>
+<label>Basic Sum Assured ₹<input type="number" id="wifeBsa" min="200000" max="100000000" inputmode="numeric" placeholder="Auto"></label>
+<label>Policy Term<select id="wifeTerm"></select></label>
+<label>Payment Term<select id="wifePpt"></select></label>
+</div></div>
+<label>શું થાય જો…<select id="story"></select></label>
+<label id="when" hidden>ઘટના કયા પૉલિસી વર્ષમાં?<select id="year"></select></label>
+<p id="storyNote" role="status"></p>
+</form>
+<div id="exports"><div id="styles" role="group" aria-label="Flyer design"></div>
 <canvas id="flyer" width="1200" height="1680" aria-label="Gujarati timeline flyer"></canvas>
 <label>ફ્લાયર ફોર્મેટ <select id="format"><option value="png">PNG</option><option value="jpg">JPG</option></select></label>
 <label id="check"><input type="checkbox" id="ok">મેં ઉંમર, બજેટ, લક્ષ્ય અને અંદાજ તપાસ્યાં છે. અંતિમ ક્વોટ LIC પાસેથી લેવો પડશે.</label>
 <div class="row"><a id="save" hidden class="primary" download>PNG ડાઉનલોડ</a><button id="share" disabled hidden>Share</button></div><p id="notice" role="status"></p>
-<img id="preview" hidden style="width:100%" alt="Save image"></section>
+<img id="preview" hidden style="width:100%" alt="Save image"></div></section>
 <footer>ત્રણ કેલ્ક્યુલેટર પર આધારિત ઉદાહરણ • વ્યક્તિગત સલાહ કે અધિકૃત ક્વોટ નથી.<br><a href="../jeevan-lakshya/calculator.html">733 Calculator</a><a href="../bima-platinum/calculator.html">770 Calculator</a><a href="../jeevan-utsav/">771 Life Reserve</a><a href="../agent/">All plans</a></footer>
-</main><script type="module" src="app.mjs?v=6"></script></body></html>
+</main><script type="module" src="app.mjs?v=7"></script></body></html>

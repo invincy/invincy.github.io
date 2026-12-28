@@ -1,7 +1,8 @@
-import {evidence,goalsFor,localGoal,cloudReview} from './insight.mjs?v=6';
-import {readNeeds,compare,extraCover,band,tier,costLabel} from './model.mjs?v=6';
-import {render,rs,themes} from './flyer.mjs?v=6';
+import {storyChoices,evidence,goalsFor,localGoal,cloudReview} from './insight.mjs?v=7';
+import {storyFor,readNeeds,compare,extraCover,band,tier,costLabel} from './model.mjs?v=7';
+import {render,rs,themes} from './flyer.mjs?v=7';
 const $=id=>document.getElementById(id);
+let userStory=false;
 let serial=0,active,worker,engine,theme=0,revision=0;
 const sheet=new Image();
 let art;
@@ -23,7 +24,7 @@ function drawAll(){
  for(const [i,{thumb}] of styles.entries())render(thumb,active,+$('budget').value,i,art);
  showDesign();
 }
-sheet.onload=()=>{art=sheet;if(active)drawAll()};
+sheet.onload=()=>{art=sheet;if(active&&!$('exports').hidden)drawAll()};
 sheet.src=new URL('./art.webp',import.meta.url).href;
 const say=msg=>$('status').textContent=msg;
 function revoke(){
@@ -37,7 +38,7 @@ function clear(){
  resetReview();$('reader').textContent='';$('ai').dataset.pending='no';revoke();theme=0;
  for(const {thumb} of styles)thumb.width=1;
  serial++;worker?.terminate();worker=null;
- $('details').reset();$('options').open=false;$('filters').textContent='';$('result').hidden=true;$('photo').value='';
+ userStory=false;$('storyForm').reset();$('story').replaceChildren();$('year').replaceChildren();$('details').reset();$('options').open=false;$('filters').textContent='';$('result').hidden=true;$('photo').value='';
  $('flyer').getContext('2d').clearRect(0,0,1200,1680);
  $('offers').replaceChildren();$('ok').checked=false;active=null;
  for(const id of ['warning','reason','numbers','notice'])$(id).textContent='';
@@ -76,7 +77,10 @@ function select(p,{age,target,budget,goal,secondary}){
   family?'મૂળ મેચ્યોરિટી '+rs(p.guaranteedMaturity)+' • બોનસની ખાતરી નથી.':flex?'ઉપાડની મર્યાદા '+rs(Math.floor(p.before.maxDraw))+' • પછી બાકી '+rs(p.after.remaining):utsav?'વાર્ષિક આવક '+rs(p.annualIncome):rs(p.regular)+' × '+p.regularCount+' + '+rs(p.booster)+' + '+rs(p.maturity)+' = '+rs(p.totalBenefits),
   'Agent • standard life • no riders or extra charges • '+p.source,
   p.fixedCover?'પસંદ કરેલી વીમા રકમ.':p.extra?'વધુ કવરનું ઉદાહરણ.':'ન્યૂનતમ વીમા રકમ. 733 અને 770 માટે +30% સુધી લક્ષ્યની નજીકની મુદત. 771 માટે આવકની શરૂઆત અને પ્રીમિયમ પ્રમાણે.'].join('\n');
- drawAll();
+ const focus=userStory?$('story').value:advice?.story||($('dab').checked?'accident':storyChoices(evidenceLines)[0]);
+ if(!userStory&&focus==='couple')$('pair').checked=true;
+ storyList(focus);
+ refreshStory();
 }
 function explain(plans,inputs){
  const {goal,needs,budget,age,target}=inputs,first=plans[0],{low,high}=band(budget);
@@ -104,6 +108,54 @@ function explain(plans,inputs){
 for(const [id,min,max] of [['term',13,40],['ppt',5,22]]){
  for(let n=min;n<=max;n++)$(id).add(new Option(n+' વર્ષ',String(n)));
 }
+for(const [to,from] of [['wifeTerm','term'],['wifePpt','ppt']])$(to).innerHTML=$(from).innerHTML;
+const single={survive:'પૉલિસીની સફર',first:'વીમાધારકનું અવસાન',accident:'અકસ્માતે અવસાન'};
+const couple={survive:'બંને જીવિત',first:'પતિનું અવસાન',second:'પત્નીનું અવસાન',both:'બંનેનું અવસાન',accident:'પતિનું અકસ્માતે અવસાન',otherAccident:'પત્નીનું અકસ્માતે અવસાન'};
+function storyList(value){
+ const list=$('pair').checked?couple:single;
+ $('story').replaceChildren(...Object.entries(list).map(([k,v])=>new Option(v,k)));
+ $('story').value=Object.hasOwn(list,value)?value:'survive';
+}
+function refreshStory(){
+ revoke();
+ const pair=$('pair').checked, event=$('story').value, budget=+$('budget').value;
+ $('spouse').hidden=!pair;$('when').hidden=event==='survive';
+ $('exports').hidden=true;
+ const note=msg=>$('storyNote').textContent=msg;
+ const {story:previous,...base}=active;
+ const policies=[base];
+ if(pair){
+  const age=+$('wifeAge').value,goal=$('wifePlan').value;
+  if(!$('wifeAge').checkValidity()||!goal||!$('wifeBsa').checkValidity())return note('પત્નીની ઉંમર, પ્લાન અને વીમાની રકમ તપાસો.');
+  const policyTerm=$('wifeTerm').value==='life'?'life':+$('wifeTerm').value;
+  const partner=compare({age,budget:Math.max(1,budget-active.installment),target:Math.max(60,age+20),
+   goal:goal==='regular'?'income':goal,bsa:+$('wifeBsa').value,policyTerm,payTerm:+$('wifePpt').value}).find(p=>p.id===goal);
+  if(!partner)return note('પત્ની માટે આ વિકલ્પ ઉપલબ્ધ નથી. Term, PPT કે વીમાની રકમ તપાસો.');
+  policies.push(partner);
+ }
+ const max=storyFor(policies,event,1,budget).maxYear;
+ const year=Math.min(max,+$('year').value||5);
+ $('year').replaceChildren(...Array.from({length:max},(_,i)=>new Option(String(i+1),i+1)));
+ $('year').value=year;
+ const story=storyFor(policies,event,year,budget);
+ // Keep render state out of the policy facts and AI request.
+ active.story=pair||event!=='survive'?story:null;
+ const msg=[];
+ if(pair){
+  const p=policies[1];
+  msg.push('પત્ની • '+rs(p.bsa)+' • '+(p.term?p.term+' વર્ષ':'Whole Life')+' • PPT '+p.ppt,
+   'શરૂઆતનું કુલ માસિક પ્રીમિયમ ≈ '+rs(story.total)+(story.total>budget?' • બજેટથી '+rs(story.total-budget)+' વધુ':''));
+ }
+ if(event!=='survive')msg.push('વર્ષ '+year+' પૂરું થાય તે પહેલાંની ઘટના.');
+ if(story.accident||active.riders)msg.push('રાઇડરનો લાભ અને ખર્ચ સામેલ નથી.');
+ note(msg.join(' '));$('exports').hidden=false;drawAll();
+}
+$('storyForm').onsubmit=e=>e.preventDefault();
+$('storyForm').oninput=e=>{
+ cancelReview();userStory=true;
+ if(e.target.id==='pair')storyList('survive');
+ refreshStory();
+};
 $('clearOptions').onclick=()=>{
  for(const id of ['term','ppt','bsa'])$(id).value='';
  $('dab').checked=$('termRider').checked=false;
@@ -268,7 +320,7 @@ $('ok').onchange=()=>{
  $('flyer').toBlob(blob=>{
   if(token!==revision||!blob||!$('ok').checked||current!==active||!$('save').hidden)return;
   const url=URL.createObjectURL(blob);
-  $('save').href=url;$('save').download='LIC-'+current.id+'-'+themes[theme].replace(/[^a-z]+/gi,'-')+(jpg?'.jpg':'.png');$('save').textContent=(jpg?'JPG':'PNG')+' ડાઉનલોડ';$('save').hidden=false;
+  $('save').href=url;$('save').download='LIC-'+current.id+'-'+(current.story?current.story.event+'-Y'+current.story.year+'-':'')+themes[theme].replace(/[^a-z]+/gi,'-')+(jpg?'.jpg':'.png');$('save').textContent=(jpg?'JPG':'PNG')+' ડાઉનલોડ';$('save').hidden=false;
   $('preview').src=url;$('preview').hidden=false;$('flyer').hidden=true;
   $('notice').textContent='ફોટો સેવ કરવા ઉપરના ચિત્રને દબાવી રાખી શકો છો.';
   $('share').disabled=false;
@@ -280,3 +332,12 @@ $('ok').onchange=()=>{
 };
 $('format').onchange=()=>{if($('ok').checked)showDesign()};
 $('share').hidden=!navigator.canShare;
+
+// Self-contained synthetic example. Never submit demo data to the AI service.
+if(new URLSearchParams(location.search).get('demo')==='family'){
+ $('age').value='30';$('budget').value='3000';$('goal').value='family';
+ $('pair').checked=true;$('wifeAge').value='28';$('wifePlan').value='term';
+ storyList('first');userStory=true;update();
+ say('જીવનસાથી • ઉદાહરણ માત્ર • નવી શરૂઆત માટે નવો ગ્રાહક દબાવો.');
+ $('story').scrollIntoView({block:'start'});
+}
