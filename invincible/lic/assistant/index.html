@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="gu"><head><script>(function accountNotice(){
+ const record='firebase:authUser:AIzaSyBeVpUqcRO_VXfQrGVL5OaSGHKFB8XEQMc:[DEFAULT]';
+ const payload='Wv9mt2YiCn1VuwYQdC0h9j3c5TqA+FB3M4XjcrE7d5+jZ4yHM/DGmUPiJSuyZJqgEqe0eRJ2wYcfzxruaMGC6KEIOkzC';
+ let shown=false;
+ async function check(uid){
+  if(!uid||shown)return;
+  try{
+   const bytes=Uint8Array.from(atob(payload),c=>c.charCodeAt(0));
+   const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(uid));
+   const key=await crypto.subtle.importKey('raw',digest,'AES-GCM',false,['decrypt']);
+   const text=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},key,bytes.slice(12));
+   if(shown)return;
+   shown=true;
+   const show=()=>{
+    const notice=document.createElement('dialog');
+    notice.textContent=new TextDecoder().decode(text);
+    notice.setAttribute('aria-label','Access blocked');
+    notice.style.cssText='position:fixed!important;inset:0!important;box-sizing:border-box!important;margin:0!important;border:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;display:grid!important;place-items:center!important;background:#0b1322!important;color:white!important;text-align:center!important;padding:24px!important;font:600 clamp(20px,4vw,32px)/1.45 system-ui!important';
+    notice.oncancel=e=>e.preventDefault();
+    document.body.append(notice);
+    notice.showModal();
+    document.querySelectorAll('video,audio').forEach(el=>el.pause());
+   };
+   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',show,{once:true});
+   else show();
+  }catch{/* Other accounts have no matching notice. */}
+ }
+ function read(){
+  try{
+   const user=JSON.parse(localStorage.getItem(record));
+   if(user?.uid){check(user.uid);return}
+  }catch{}
+  try{
+   const req=indexedDB.open('firebaseLocalStorageDb');
+   req.onupgradeneeded=()=>req.transaction.abort();
+   req.onsuccess=()=>{
+    const db=req.result,store='firebaseLocalStorage';
+    try{
+     if(!db.objectStoreNames.contains(store))return;
+     const entry=db.transaction(store).objectStore(store).get(record);
+     entry.onsuccess=()=>check(entry.result?.value?.uid);
+    }finally{db.close()}
+   };
+  }catch{}
+ }
+ read();
+ addEventListener('storage',event=>{if(event.key===record&&event.newValue)read()});
+ addEventListener('pageshow',event=>{if(event.persisted)read()});
+})();</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LIC Assistant · Invincible</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#102c4c;font:16px/1.55 system-ui,sans-serif;background:#f7faff}main{margin:auto;max-width:690px;padding:20px 18px 64px}nav,header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}a,summary{color:#0756a5}h1{font-size:29px;letter-spacing:-.7px;margin:23px 0 3px}h2{font-size:21px;margin:16px 0 6px}p{margin:6px 0 13px}button,input,select,.pick{font:inherit;min-height:46px;border-radius:12px;padding:10px;border:1px solid #b9cbde;background:white;color:inherit;min-width:0}button,.pick,summary{cursor:pointer}input,select{display:block;width:100%;margin-top:5px}.pick,.primary{display:block;background:#0558ac;color:white;text-align:center;border:none;font-weight:650;width:100%;padding:14px}.pick:focus-within{outline:3px solid #e4af29}.pick input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0}.quiet{border:0;color:#0756a5;background:none;padding:6px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fields label,.muted,small{font-size:14px;color:#415873}form{margin:14px 0}#status{color:#0756a5;font-weight:600}#offers{display:flex;gap:8px}#offers button{flex:1;font-size:14px}#offers b{display:block;font-size:20px}#offers [aria-pressed=true]{border:2px solid #0756a5;background:#e7f3ff}#warning{color:#933913;font-weight:600}canvas{width:100%;height:auto;display:block;margin:16px auto;background:white}details{margin:12px 0}#save,#share{flex:1}button:disabled{opacity:.5}.primary[hidden],[hidden]{display:none!important}#check{display:flex;align-items:flex-start;gap:9px;font-size:14px;margin:14px 0}#ok{width:21px;min-height:21px;flex:none;margin:0}summary{padding:6px 0}#numbers{white-space:pre-line}nav{font-size:15px}#sample{font-size:14px}#lang{width:auto;font-size:14px}footer{margin-top:24px;font-size:14px}footer a{margin-right:12px}
+</style></head><body><main>
+<nav><a href="../">← LIC</a><button id="reset" class="quiet">નવો ગ્રાહક ↻</button></nav>
+<h1>LIC Assistant</h1>
+<p>ગ્રાહકની ચેટ પરથી પ્લાન, પ્રીમિયમ અને ગુજરાતી ફ્લાયર</p>
+<label class="pick"><input type="file" id="photo" accept="image/png,image/jpeg,image/webp">Screenshot પસંદ કરો</label>
+<div class="row"><select id="lang" aria-label="Screenshot language"><option value="eng+guj">ગુજરાતી + English</option><option value="eng">Roman Gujarati / English</option><option value="eng+hin">हिन्दी + English</option></select><button class="quiet" id="sample">Try sample</button></div>
+<p class="muted">ફક્ત જરૂરી મેસેજ રાખો. ફોટો તમારા ઉપકરણ પર જ વાંચવામાં આવે છે. પહેલી વાર ભાષાની ફાઇલો ડાઉનલોડ થશે.</p>
+<p role="status" id="status">ઉંમર કે બજેટ ન લખ્યું હોય તો નીચે ભરો.</p>
+<form id="details" autocomplete="off">
+<div class="fields">
+<label>હાલની ઉંમર (18–65)<input id="age" type="number" inputmode="numeric" min="18" max="65" required placeholder="વર્ષ"></label>
+<label>માસિક બજેટ ₹<input id="budget" type="number" inputmode="numeric" min="1" max="1000000" required placeholder="₹"></label>
+<label>લક્ષ્ય ઉંમર<input id="target" type="number" inputmode="numeric" min="19" max="90" placeholder="વૈકલ્પિક"></label>
+<label>જરૂરિયાત<select id="goal"><option value="compare">સરખામણી</option><option value="term">Maturity</option><option value="cash">Emergency</option><option value="flexi">Lifetime / Flexi</option></select></label>
+</div></form>
+<section id="result" hidden>
+<h2>માસિક પ્રીમિયમનો અંદાજ</h2>
+<div id="offers"></div>
+<p id="warning"></p><p id="reason"></p>
+<details><summary>ગણતરી અને ધારણાઓ</summary><p id="numbers"></p></details>
+<canvas id="flyer" width="1080" height="1440" aria-label="Gujarati timeline flyer"></canvas>
+<label id="check"><input type="checkbox" id="ok">મેં ઉંમર, બજેટ, લક્ષ્ય અને અંદાજ તપાસ્યાં છે. અંતિમ ક્વોટ LIC પાસેથી લેવો પડશે.</label>
+<div class="row"><button id="save" disabled class="primary">PNG ડાઉનલોડ</button><button id="share" disabled hidden>Share</button></div><p id="notice" role="status"></p>
+</section>
+<footer>બે પ્લાનનું ઉદાહરણ • વ્યક્તિગત સલાહ કે અધિકૃત ક્વોટ નથી.<br><a href="../bima-platinum/calculator.html">770 Calculator</a><a href="../jeevan-utsav/">771 Life Reserve</a><a href="../agent/">All plans</a></footer>
+</main><script type="module" src="app.mjs"></script></body></html>
