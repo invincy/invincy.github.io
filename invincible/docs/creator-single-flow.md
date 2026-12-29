@@ -1,5 +1,45 @@
 # Creator Studio: one video flow
 
+## Cinematic production review
+
+Use the [Cinematic Skill](https://github.com/Moh4696/cinematic-skill) ideas for cue alignment,
+source records and frame inspection only. Keep the approved AdiChimp project and its
+format-specific references authoritative. Preserve label wording, placement, leader lines,
+font, weight, case, line breaks, spacing, colours, scale, safe areas, crop, lens, framing,
+motion, transitions, voice, mix and pacing. Do not import external templates, renderer,
+camera defaults, music, captions or approval rules.
+
+After final-speed timing, use Studio's measured timing JSON. Run per Short, chapter or
+authorized master in a private workspace. Use the matching draft only when available.
+
+```sh
+node scripts/production-review.mjs timing.json fresh-review options.json
+```
+
+The optional third argument is a local JSON file. Each field is optional. Paths resolve
+from the working directory. Example structure with placeholder values:
+
+```json
+{"previous":"approved-timing.json","draft":"draft.mp4","assets":[
+  {"title":"Plate 1","author":"Creator name","source":"Original URL or library ID",
+   "license":"Exact licence and version","evidence":"Rights record or permalink"}
+]}
+```
+
+Use existing library search first. For gaps, inspect the original Commons file page and
+verify creator, reuse terms, modifications and required attribution. Record every used
+asset. Missing records need review. The separate credits.json is a private ledger,
+never proof of permission or automatic on-screen text.
+
+Read review.json. Positive shifts mean later speech. Only compare the same approved
+script and language. Treat repeated words in sequence. If alignment is uncertain, inspect
+audio manually. Never estimate missing word times or automatically move approved cues.
+For an authorized timing edit, compare matching spoken beats against the approved cut.
+With a local MP4, FFprobe checks track durations and FFmpeg saves original-size midpoint
+frames. Inspect those plus actual entrances, exits and motion at playback size for each
+format. Review sync and mix by ear. No flags does not mean approval. Keep reports private
+and record gaps when a take, asset list, approved reference or draft is unavailable.
+
 ## Video clips shorter than their scenes
 
 Quick Review and Motion Studio load the timeline when a source clip ends before
