@@ -29,6 +29,26 @@ not limited to the AdiChimp brand or a particular ChatGPT Project.
 
 ## Visual identity
 
+### Chapter playback and reusable scene sources
+
+Prioritize reliable chapter playback in Invincible Learn. Keep delivering
+optimized chapters while preserving the option to render scenes in real time
+later. A real-time build or format conversion can wait.
+
+For every new scene, including scenes added during revisions, save the editable
+source and its dependencies in the existing private project or Source library.
+Keep the following parts when they apply to the scene.
+
+- Native scene files and code, 3D models, rigs, materials, textures, layered
+  artwork, map data and original audio assets.
+- Animation clips, actions, keyframes, procedural motion, camera and lighting
+  settings, and measured cues that synchronize motion with sound.
+
+In the handoff, link the stable scene ID to the source revision and asset IDs
+or recovery paths. Reference shared originals once. Verify that the scene can
+be reopened with its assets and animation intact, and record any missing
+dependencies. A rendered chapter alone cannot recover the editable scene.
+
 ### Palette for all visual work
 
 Choose colours for the subject and the first thing the viewer should notice. Start with a dominant base, a contrasting colour for type and one focal accent. Use related shades for depth. Keep large areas quieter than details and preserve natural colours where they carry meaning. Repeat the same colour for the same action across frames. Check the phone-size result in colour and grayscale. If the focal point disappears, adjust lightness, scale or spacing before adding colour.

@@ -2,6 +2,10 @@
 
 ## Invincible Learn delivery
 
+Prioritize chapter playback now. Follow the [scene preservation checklist](../CREATIVE_BIBLE.md#chapter-playback-and-reusable-scene-sources)
+for every new scene so its models, assets and animation remain available for
+future real-time rendering.
+
 Use the approved private Source revision and a native Studio snapshot per chapter
 (manifest, brands, mapAssets, measured cues and final sound layers). Resolve the
 originals locally. In cloud-render run npm ci and install Playwright Chromium or
