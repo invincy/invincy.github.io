@@ -9,19 +9,19 @@ const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,
 const money=v=>v==null?'Unknown':new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:2}).format(v);
 const displayDate=value=>new Intl.DateTimeFormat('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(value+'T12:00:00Z'));
 const uuid=()=>crypto.randomUUID(),empty='<div class="empty">No records in this view.</div>';
-let user=null,generation=0,space='',data=null,tab='Overview',query='',filters={},saving=false,onSubmit=null,operationId='',pendingImport=null,bulkQueue=[],stopWorkspace=()=>{},watchedSpace='',submittedSignature=null,sharingAvailable=false;
+let user=null,generation=0,space='',data=null,tab='Overview',query='',filters={},saving=false,onSubmit=null,operationId='',pendingImport=null,bulkQueue=[],stopWorkspace=()=>{},watchedSpace='',submittedSignature=null;
 const tabs=['Overview','Leads','Policies','Customers','Premiums','Follow-ups','Families','Agencies','Studio','Imports','Settings'];
 const rows=c=>data?.[c]?.rows||[],role=()=>data?.workspace?.members?.[user?.uid],edit=()=>['owner','editor'].includes(role()),owner=()=>role()==='owner';
 function notice(s,error=false){$('status').textContent=s;$('status').className=error?'error':/^Synced · [a-z]+$/.test(s)?'quiet':'';}
 async function api(action,payload={}){const token=generation,account=user?.uid,workspaceId=space;if(!account)throw Error('Open Dashboard to restore your Invincible session.');const result=await executeCrm({action,workspaceId,...payload},()=>token===generation&&account===user?.uid&&workspaceId===space);if(token!==generation||account!==user?.uid||workspaceId!==space)throw Error('Account or workspace changed; result discarded.');return result;}
-async function refresh(){if(!space)return;const id=++refreshId;const fresh=await api('load');if(id!==refreshId)return;data=fresh;cacheSummary();if(watchedSpace!==space){stopWorkspace();watchedSpace=space;const token=generation,watching=space;stopWorkspace=watchWorkspace(space,w=>{if(token!==generation||watching!==space||watchedSpace!==watching)return;if(!w&&data?.workspace?.deleting){stopWorkspace();watchedSpace='';return;}if(!w?.members?.[user.uid]){stopWorkspace();generation++;saving=false;close();clearPreview();data=null;render();notice('Workspace access was removed.',true);}else if(data){
+async function refresh(){if(!space)return;const id=++refreshId;const fresh=await api('load');if(id!==refreshId)return;data=fresh;if(watchedSpace!==space){stopWorkspace();watchedSpace=space;const token=generation,watching=space;stopWorkspace=watchWorkspace(space,w=>{if(token!==generation||watching!==space||watchedSpace!==watching)return;if(!w&&data?.workspace?.deleting){stopWorkspace();watchedSpace='';return;}if(!w?.members?.[user.uid]){stopWorkspace();generation++;saving=false;close();clearPreview();data=null;render();notice('Workspace access was removed.',true);}else if(data){
  if(w.writeRevision!=null&&w.writeRevision<=data.workspace.writeRevision)return;
  const changed=w.writeRevision>data.workspace.writeRevision;
  data.workspace={...w,id:watching};const current=spaces.find(s=>s.id===watching);if(current&&current.name!==w.name){current.name=w.name;$('workspace').selectedOptions[0].textContent=spaceName(current)+' · '+(w.shared?'Shared':'Private');}render();
  if(changed&&!saving)refresh().catch(e=>{if(token===generation)notice(storageError(e),true);});
  }},error=>{if(token!==generation||watching!==space||watchedSpace!==watching)return;stopWorkspace();generation++;saving=false;close();clearPreview();data=null;render();notice(storageError(error),true);});}render();notice(`Synced · ${role()}${Object.values(data).some(v=>v?.truncated)?' · Lists show the first 1,000 records. Owner export contains all records.':''}`);}
 function spaceName(w){return spaces.filter(s=>s.name===w.name&&s.shared===w.shared).length>1?w.name+' · '+w.id.slice(-6):w.name;}
-async function listSpaces(){const result=await api('list');spaces=result.workspaces;sharingAvailable=result.sharedAvailable===true;$('workspace').innerHTML='<option value="">Choose workspace</option>'+result.workspaces.map(w=>`<option value="${esc(w.id)}">${esc(spaceName(w))} · ${w.shared?"Shared":"Private"}</option>`).join('');if(!spaces.some(w=>w.id===space)){clearPreview();stopWorkspace();watchedSpace='';data=null;space=spaces[0]?.id||'';tab='Overview';render();}$('workspace').value=space;$('invitations').innerHTML=result.invitations.map(i=>`<div class="card">Invitation: ${esc(i.name)} · ${esc(i.role)} <button data-accept="${esc(i.id)}">Accept invitation</button></div>`).join('');if(space)await refresh();else{data=null;render();notice('Create your personal workspace or a shared workspace to begin.');}}
+async function listSpaces(){const result=await api('list');spaces=result.workspaces;$('newWorkspace').hidden=spaces.some(w=>!w.shared);$('workspace').hidden=spaces.length<2;$('workspace').innerHTML='<option value="">Choose workspace</option>'+result.workspaces.map(w=>`<option value="${esc(w.id)}">${esc(spaceName(w))} · ${w.shared?"Shared":"Private"}</option>`).join('');if(!spaces.some(w=>w.id===space)){clearPreview();stopWorkspace();watchedSpace='';data=null;space=spaces[0]?.id||'';tab='Overview';render();}$('workspace').value=space;if(space)await refresh();else{data=null;render();notice('Create your private workspace to begin.');}}
 function button(label,action,id='',disabled=false){return `<button data-action="${esc(action)}" data-id="${esc(id)}" ${disabled?'disabled':''}>${esc(label)}</button>`;}
 // History holds only navigation metadata. Form values stay in this tab's DOM.
 let activeSpace='',routeKey='',returnY=0,parents=[],popping=false;
@@ -124,18 +124,10 @@ function remember(){
 function restore(){
  try{return JSON.parse(localStorage.getItem(preference()))||{}}catch{return {}}
 }
-async function showPending(host){
- try{
-  const invites=await api('pendingInvitations');
-  if(!host.isConnected)return;
-  host.innerHTML='<h2>Pending invitations</h2>'+(invites.map(i=>'<article class="toolbar"><span>'+esc(i.email)+' · '+esc(i.role)+'</span><button data-action="cancelInvite" data-id="'+esc(i.email)+'" data-expiry="'+esc(i.expiresAt)+'">Cancel invitation</button></article>').join('')||'<p class="muted">No pending invitations.</p>');
- }catch(error){if(host.isConnected)host.textContent='Could not load pending invitations. '+storageError(error);}
-}
 function panel(){
  const w=data?.workspace;
  $('workspaceTools').hidden=!w;
  $('workspaceTools').innerHTML=w?'<span class="access">'+(w.shared?'Shared':'Private')+' · '+esc(role())+'</span>'+
- (owner()?'<button data-action="share" class="share">'+icon('Share')+'<span>Share</span></button>':'')+
  '<button data-tab="Settings" aria-label="Manage members and settings" title="Members and settings">'+icon('Settings')+'<span>Members</span></button>'+
  (owner()?'<button class="danger" data-action="delete" aria-label="Delete workspace" title="Delete workspace">'+icon('Delete')+'</button>':''):'';
  $('tabs').hidden=!w||tab==='Overview';
@@ -153,23 +145,6 @@ function summaryCards(counts){
 }
 const previewKey=()=>preference()+'.summary';
 function clearPreview(){try{localStorage.removeItem(previewKey());}catch{}}
-function cacheSummary(){
- if(!data||!space||data.workspace.deleting)return;
- const tasks=rows('followups'),pending=tasks.filter(f=>f.status!=='Completed').sort(byDue);
- const counts={Leads:pending.filter(f=>f.lead).length,Customers:rows('customers').filter(c=>!c.mergedInto).length,Policies:rows('policies').length,'Follow-ups':pending.length,Families:rows('households').length};
- const schedule=pending.slice(0,3).map(f=>({kind:actionKind(f.nextAction),due:f.due,time:f.dueTime||''}));
- try{localStorage.setItem(previewKey(),JSON.stringify({space,counts,schedule,at:Date.now()}));}catch{}
-}
-function preview(){
- try{
-  const s=JSON.parse(localStorage.getItem(previewKey()));
-  if(!s||s.space!==space||Date.now()-s.at>86400000)return;
-  const counts=Object.fromEntries(['Leads','Customers','Policies','Follow-ups','Premiums','Families'].map(k=>[k,Number.isInteger(s.counts[k])?s.counts[k]:'–']));
-  const items=s.schedule.map(r=>'<div class="previewRow">'+esc(r.kind)+' · '+esc(r.due)+' '+esc(r.time)+'</div>').join('');
-  $('content').innerHTML='<div inert><h2>'+esc(tab==='Overview'?'Last workspace':tab)+'</h2><div class="modules">'+summaryCards(counts)+'</div>'+items+'</div>';
-  notice('Saved summary · Syncing…');
- }catch{}
-}
 function overview(customers,policies,upcoming,events){
  const tasks=rows('followups'),pending=tasks.filter(f=>f.status!=='Completed').sort(byDue);
  const counts={Leads:tasks.filter(f=>f.lead&&f.status!=='Completed').length,Customers:customers.length,Policies:policies.length,'Follow-ups':pending.length,Premiums:upcoming.length,Families:rows('households').length};
@@ -200,27 +175,15 @@ function switchTab(next){
 function showSection(next){
  tab=next;query='';filters={};render();window.scrollTo(0,next==='Overview'?returnY:0);
 }
-function shareWorkspace(){
- if(!owner())return;
- if(data.workspace.shared)return action('invite');
- const shared=spaces.filter(w=>w.shared&&w.role==='owner'&&!w.deleting);
- modal('Share with a teammate','<p class="wide">This workspace is private. Choose a shared workspace below. Your private records will stay here.</p>'+
- shared.map(w=>'<button type="button" data-action="shareExisting" data-id="'+esc(w.id)+'">'+icon('Share')+esc(spaceName(w))+'</button>').join('')+
- '<button type="button" data-action="shareNew" class="primary wide">Create shared workspace</button>',null);
-}
-function createSpace(sharedOnly=false){
- const hasPrivate=spaces.some(w=>!w.shared);
- const canShare=sharingAvailable;
- const options=(canShare?'<option value="shared">Shared · invite by Google email</option>':'')+
- (!hasPrivate&&!sharedOnly?'<option value="personal">Private · only me</option>':'');
- if(!options)return notice('Shared workspace access is unavailable. Check your sign-in and Firebase rules.',true);
+function createSpace(){
+ if(spaces.some(w=>!w.shared))return;
  const id=uuid();
- modal('Create workspace',field('name','Workspace name','')+'<label>Visibility<select name="kind">'+options+'</select></label><small class="wide">Only you have access until someone accepts your invitation.</small>',async v=>{
+ modal('Create private workspace',field('name','Workspace name',''),async v=>{
   if(!v.name.trim())throw Error('Enter a workspace name.');
   if(spaces.some(w=>w.name.toLowerCase()===v.name.trim().toLowerCase()))throw Error('Choose a different name so you can tell these workspaces apart.');
-  const result=await api('create',{name:v.name,shared:v.kind==='shared',operationId:id});
+  const result=await api('create',{name:v.name,shared:false,operationId:id});
   stopWorkspace();watchedSpace='';space=result.id;data=null;tab='Overview';query='';filters={};
-  await listSpaces();savedMessage=v.kind==='shared'?'Workspace saved. Select Share to invite someone.':'Private workspace saved.';
+  await listSpaces();savedMessage='Private workspace saved.';
  },'Save workspace');
 }
 
@@ -252,9 +215,9 @@ function render(){
  if(tab==='Agencies')html=`<div class="toolbar">${button('Add agency portfolio','agency','',!owner())}</div><div class="grid">`+rows('agencies').map(a=>`<article class="card"><h2>${esc(a.name||a.code)}</h2><span class="pill">${esc(a.code)}</span><p>${esc(a.phone)} · ${esc(a.branch)} · ${esc(a.division)}</p><p>${policies.filter(p=>p.originalAgencyCode===a.code).length} policies · ${a.active?'Active':'Inactive'}</p>${button('Edit portfolio / brand','agency',a.id,!owner())}</article>`).join('')+'</div>';
  if(tab==='Studio')html=campaignHtml()+studioHtml();
  if(tab==='Imports')html='<p class="muted">Original reports and field history stay private in this workspace. Rollback preserves later field edits and customer links.</p><div class="grid">'+rows('imports').sort((a,b)=>b.at.localeCompare(a.at)).map(i=>`<article class="card"><h2>${esc(i.at?.slice(0,16))}</h2><p>${i.count} reports · ${esc(i.parserVersion)}</p>${button('Reverse import fields','rollback',i.id,!owner())}</article>`).join('')+'</div>';
- if(tab==='Settings')html=`<h2>${esc(data.workspace.name)}</h2><p class="muted">${esc(role())} · ${data.workspace.shared?'Shared workspace':'Private personal workspace'}</p><div class="actions">${(owner()?button('Rename workspace','rename')+button('Share workspace','share'):'')}${button('Due view settings','settings','',!owner())}${button('Export JSON','export','',!owner())}</div><h2>Members</h2>`+Object.entries(data.workspace.members).map(([uid,r])=>`<div class="toolbar"><span>${esc(uid===user.uid?'Me':data.workspace.memberProfiles?.[uid]?.name||uid)} · ${esc(r)}</span>${data.workspace.shared?colourControl(uid):''}${r!=='owner'?button('Remove access','removeMember',uid,!owner()):''}</div>`).join('')+'<p class="muted">Invitations are available inside Invincible after normal sign-in with the verified invited email. They expire after seven days. No invitation email is sent.</p>';
+ if(tab==='Settings')html=`<h2>${esc(data.workspace.name)}</h2><p class="muted">${esc(role())} · ${data.workspace.shared?'Shared workspace':'Private personal workspace'}</p><div class="actions">${(owner()?button('Rename workspace','rename'):'')}${button('Due view settings','settings','',!owner())}${button('Export JSON','export','',!owner())}</div><h2>Members</h2>`+Object.entries(data.workspace.members).map(([uid,r])=>`<div class="toolbar"><span>${esc(uid===user.uid?'Me':data.workspace.memberProfiles?.[uid]?.name||uid)} · ${esc(r)}</span>${data.workspace.shared?colourControl(uid):''}${r!=='owner'?button('Remove access','removeMember',uid,!owner()):''}</div>`).join('');
  $('content').innerHTML=html||empty;
- if(tab==='Settings'&&owner()&&data.workspace.shared){const host=document.createElement('section');$('content').append(host);showPending(host);}
+
  if(tab==='Studio')drawPoster();
 }
 function premiumRow(e){
@@ -468,22 +431,11 @@ async function action(name,id,element){
  if(name==='campaignLeads'){switchTab('Leads');filters.campaignOnly=true;render();return;}
  if(name==='toggleCampaignLeads'){filters.campaignOnly=!filters.campaignOnly;render();return;}
 
- if(name==='cancelInvite'&&owner()){
-  const expiresAt=element.dataset.expiry;
-  return modal('Cancel invitation?', '<p class="wide">'+esc(id)+' will no longer be able to accept this invitation.</p>',()=>api('cancelInvitation',{email:id,expiresAt,operationId}),'Cancel invitation');
- }
  if(name==='rename'&&owner())return modal('Rename workspace',field('name','Workspace name',data.workspace.name),async v=>{
    if(spaces.some(w=>w.id!==space&&w.name.toLowerCase()===v.name.trim().toLowerCase()))throw Error('Choose a different workspace name.');
    await api('renameWorkspace',{name:v.name,operationId});await listSpaces();savedMessage='Workspace renamed.';
  },'Save name');
  if(name==='start')return createSpace();
- if(name==='share')return shareWorkspace();
- if(name==='shareNew')return createSpace(true);
- if(name==='shareExisting'){
-   close();$('workspace').value=id;await $('workspace').onchange();
-   if(space===id&&owner()&&data.workspace.shared)return action('invite');
-   return;
- }
  if(name==='pasteReport')return importModal();
  if(name==='lead'||name==='quickTask')return salesEditor({},name==='lead');
  if(name==='followup'){
@@ -501,13 +453,6 @@ async function action(name,id,element){
  if(name==='timeline'){const result=await api('customerTimeline',{id});return modal('Customer activity timeline',timeline(result.rows),null);}
  if(name==='taskHistory'){const result=await api('followupHistory',{id});return modal('Follow-up history',timeline(result.rows),null);}
  if(name==='verify')return modal('Confirm an installment payment',field('due','Scheduled installment',element.dataset.due,'date')+field('evidence','Evidence / receipt reference (avoid bank or identity numbers)','','textarea'),v=>api('verifyPayment',{policyId:id,...v,operationId}));
- if(name==='invite'&&owner()&&data.workspace.shared)return modal('Share '+data.workspace.name,
- field('email','Google account email','','email')+field('role','Access','editor','text',[['editor','Editor · view and update'],['viewer','Viewer · read only']])+
- '<p class="wide muted">This gives access to all records in this workspace. The invitation appears in LIC Agent for 7 days. No email is sent.</p>',async v=>{
-  if(v.email.trim().toLowerCase()===user.email?.toLowerCase())throw Error('You already own this workspace.');
-  await api('invite',{...v,operationId});
-  tab='Settings';savedMessage='Invitation saved for '+v.email+'. Ask them to open LIC Agent with that Google account and tap Accept invitation.';
- },'Save invitation');
  if(name==='memberColour')return chooseColour(id);
  if(name==='settings')return modal('Due view settings',field('offsets','Days relative to due date (comma separated)',data.workspace.reminderDays.join(', '))+'<p class="wide muted">Premiums appear one calendar month before due. Negative offsets can extend that window. Zero = on due. Positive = payment verification after due. Due alerts are calculated when you open or return to this page. Nothing runs while the app is closed.</p>',v=>api('settings',{operationId,reminderDays:v.offsets.split(',').map(s=>Number(s.trim()))}));
  if(name==='removeMember')return modal('Revoke workspace access',`<p class="wide">Remove access for ${esc(id)}?</p>`,()=>api('removeMember',{uid:id,operationId}),'Remove access');
@@ -549,7 +494,7 @@ document.addEventListener('click',e=>{
  if(menu&&!e.target.closest('.toolsMenu summary'))menu.open=false;
  const b=e.target.closest('main [data-tab]');if(b)switchTab(b.dataset.tab)});
 document.addEventListener('change',e=>{if(e.target.id==='sectionChoice')switchTab(e.target.value)});
-document.addEventListener('click',async e=>{const b=e.target.closest('[data-action], [data-accept]');if(!b||b.disabled)return;try{if(b.dataset.accept){const accepted=await api('accept',{invitationId:b.dataset.accept});stopWorkspace();watchedSpace='';space=accepted.workspaceId;data=null;tab='Overview';render();await listSpaces();}else await action(b.dataset.action,b.dataset.id,b);}catch(error){notice(storageError(error),true);}});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-action]');if(!b||b.disabled)return;try{await action(b.dataset.action,b.dataset.id,b);}catch(error){notice(storageError(error),true);}});
 document.addEventListener('input',e=>{
  if(e.target.id==='query'){query=e.target.value;const start=e.target.selectionStart;render();$('query')?.focus();$('query')?.setSelectionRange(start,start);}
  if(tab==='Studio'&&e.target.closest('#content'))drawPoster();
@@ -565,7 +510,7 @@ document.addEventListener('change',async e=>{
  if(tab==='Studio'&&e.target.closest('#content')){const get=n=>document.querySelector(`[name="${n}"]`),c=rows('customers').find(c=>c.id===get('posterCustomer')?.value),a=rows('agencies').find(a=>a.id===get('posterAgency')?.value);if(e.target.name==='posterSaved'){const t=rows('posterTemplates').find(t=>t.id===e.target.value);if(t)for(const [key,value]of Object.entries({posterText:t.message,posterCategory:t.category,posterColor:t.color,posterFormat:t.format,posterLanguage:t.language}))get(key).value=value;}if(e.target.name==='posterAgency'&&a)get('posterColor').value=a.brand?.color||'#d6b66c';if(['posterCustomer','posterLanguage','posterCategory'].includes(e.target.name)&&c)get('posterText').value=messageFor(c,rows('policies').find(p=>p.customerId===c.id),get('posterLanguage').value,({'Birthday':'birthday','Policy anniversary':'anniversary','Premium reminder':'premium'})[get('posterCategory').value]||'general');drawPoster();}
 });
 render();
-observeAuth(async current=>{if(user&&current?.uid!==user.uid)clearPreview();generation++;stopWorkspace();watchedSpace='';saving=false;dismiss();activeSpace='';routeKey='';user=current;spaces=[];tab='Overview';bulkQueue=[];space='';data=null;query='';filters={};$('invitations').replaceChildren();$('workspace').innerHTML='<option value="">Choose workspace</option>';render();if(!current){notice('Open Dashboard and use your existing Google sign-in to access CRM.');return;}try{
+observeAuth(async current=>{$('newWorkspace').hidden=true;if(user&&current?.uid!==user.uid)clearPreview();generation++;stopWorkspace();watchedSpace='';saving=false;dismiss();activeSpace='';routeKey='';user=current;spaces=[];tab='Overview';bulkQueue=[];space='';data=null;query='';filters={};$('invitations').replaceChildren();$('workspace').innerHTML='<option value="">Choose workspace</option>';render();if(!current){notice('Open Dashboard and use your existing Google sign-in to access CRM.');return;}try{
  const previous=restore();space=previous.space||'';tab=tabs.includes(previous.tab)?previous.tab:'Overview';
  const requested=destination.get('space');
  if(requested){space=requested;tab='Overview';history.replaceState(null,'',location.pathname+location.hash);}
@@ -573,7 +518,7 @@ observeAuth(async current=>{if(user&&current?.uid!==user.uid)clearPreview();gene
  if(destination.has('tasks'))tab='Follow-ups';
  const adding=destination.has('add'),taskId=destination.get('task');
  for(const key of ['add','task','tasks','leads','space'])destination.delete(key);
- if(space)preview();
+ clearPreview();
  await listSpaces();
  if(space===requested&&edit()){
   const target=taskId;
