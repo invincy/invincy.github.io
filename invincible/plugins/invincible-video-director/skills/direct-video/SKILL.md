@@ -1,6 +1,6 @@
 ---
 name: direct-invincible-video
-description: Use for Invincible or AdiChimp documentary films, Shorts, science/geography/map animation, narrated Learn and LIC presentations, posters, creative assets, and Creator Studio video-production requests in ordinary chats or Projects, including HyperFrames, visual direction, scene JSON, assets, Motion Studio previews, and export. Preserve the existing project and use bounded, revision-safe operations.
+description: Activate on “Use Invincible Master Instructor”. Use for Invincible or AdiChimp documentary films, Shorts, science/geography/map animation, narrated Learn and LIC presentations, posters, creative assets, and Creator Studio video-production requests in ordinary chats or Projects, including HyperFrames, visual direction, scene JSON, assets, Motion Studio previews, and export. Preserve the existing project and use bounded, revision-safe operations.
 ---
 
 # Operate an Invincible Creator Studio project
@@ -8,6 +8,18 @@ description: Use for Invincible or AdiChimp documentary films, Shorts, science/g
 Use the saved Creator Studio project as the source of truth. Reuse the named project for edits. For an explicitly requested new film, inspect the project list first and use the native Creator Studio project-creation flow if the live tool catalogue has no creation action.
 
 ## Mandatory Master Instructor preflight
+
+On “Use Invincible Master Instructor”, include the literal trigger and actual task
+in preflight. Use the exact authorized project from context when known. Automatically
+run production review on available inputs without another prompt. With a checkout,
+pass --timing FILE --review-out NEW_PRIVATE_DIR to scripts/master-instructor.mjs
+and --review-options FILE for a matching prior take, credit ledger or draft MP4.
+Use operator-selected private paths only. With MCP, inspect productionReview and
+finish any outstanding checks using available tools. If the server is older, read
+docs/creator-single-flow.md (Cinematic production review) from the current repository.
+Recheck after timing or draft changes. Preserve approved labels, typography, framing,
+motion and sound. Report missing inputs or tools, never infer approval or select
+an unrelated project. Skip media work for unrelated tasks.
 
 For relevant creative production (including posters, Learn, script, audio and
 feedback), call the existing authenticated `get_creator_master_preflight` when

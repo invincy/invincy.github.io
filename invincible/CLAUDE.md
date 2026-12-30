@@ -2,6 +2,7 @@
 
 @AGENTS.md
 
+On “Use Invincible Master Instructor”, follow AGENTS.md including automatic production review.
 For creative work follow the Master Instructor preflight in AGENTS.md; run
 `node scripts/master-instructor.mjs --request "your actual request"` from the repo.
 Do not assume access to the Studio account; use the existing authorized MCP or
