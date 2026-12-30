@@ -49,7 +49,7 @@ async function openPlan(){
  const panel=$(video?'pitches':'library12');
  panel.hidden=false;
  if(video){
-  await import('../assistant/pitches.mjs?v=19');
+  await import('../assistant/pitches.mjs?v=20');
  }else{
   panel.open=true;
   await import('../assistant/interface.mjs?v=17');

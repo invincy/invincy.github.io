@@ -150,6 +150,27 @@ function revoke(){
  $('preview').removeAttribute('src');$('preview').hidden=true;$('flyer').hidden=false;
  $('notice').textContent='';$('share').disabled=true;$('ok').checked=false;
 }
+let compared=false;
+function showStep(step){
+ $('customer').hidden=step!=='details';
+ $('result').hidden=step==='details';
+ $('comparisonStep').hidden=step!=='results';
+ $('flyerStep').hidden=step!=='flyers';
+ if(step==='results')$('compareAi').append($('ai'),$('login'));
+ else if(step==='details')$('status').after($('ai'),$('login'));
+ window.scrollTo(0,0);
+}
+function openFlyers(){
+ showStep('flyers');
+ $('flyersHeading').focus({preventScroll:true});
+}
+$('editDetails').onclick=()=>{
+ cancelReview();compared=false;
+ showStep('details');
+ $('age').focus({preventScroll:true});
+};
+$('openFlyers').onclick=openFlyers;
+$('backToResults').onclick=()=>{showStep('results');$('resultsHeading').focus({preventScroll:true})};
 function clear(){
  options=[];checkedPlans=[];$('batchYear').replaceChildren();clearBatch();photoTopics=[];intents=[];
  $('question').value='';resetQuestion();$('answers').textContent='';$('copyAnswer').hidden=true;$('copyNote').textContent='';$('bundle').open=false;$('planList').replaceChildren();$('choiceText').textContent='';
@@ -161,10 +182,26 @@ function clear(){
  $('flyer').getContext('2d').clearRect(0,0,1200,1680);
  $('offers').replaceChildren();$('ok').checked=false;active=null;
  for(const id of ['warning','reason','numbers','notice'])$(id).textContent='';
+ compared=false;$('compareError').textContent='';$('target').setCustomValidity('');showStep('details');
  say('ઉંમર કે બજેટ ન લખ્યું હોય તો નીચે ભરો.');
 }
 $('reset').onclick=clear;
-$('details').onsubmit=e=>e.preventDefault();
+$('details').onsubmit=e=>{
+ e.preventDefault();
+ $('compareError').textContent='';
+ const age=+$('age').value,target=+$('target').value;
+ if(target&&target<=age){
+  $('target').setCustomValidity('Target age must exceed current age.');
+  $('compareError').textContent='Target age must exceed current age.';
+  $('target').reportValidity();
+  return;
+ }
+ compared=true;
+ update();
+ if($('result').hidden){compared=false;$('compareError').textContent=$('status').textContent;return}
+ showStep('results');
+ $('resultsHeading').focus({preventScroll:true});
+};
 let evidenceLines=[],advice,reviewed=false,delay;
 function resetReview(){
  clearTimeout(delay);
@@ -282,6 +319,7 @@ $('clearOptions').onclick=()=>{
  $('bsa').dispatchEvent(new Event('input',{bubbles:true}));
 };
 function update(defer=false){
+ if(!compared)return;
  clearBatch();questions();
  clearTimeout(delay);
  revoke();$('result').hidden=true;active=null;
@@ -351,6 +389,8 @@ async function review(plans){
  }finally{if(current())$('ai').dataset.pending='no'}
 }
 $('details').oninput=e=>{
+ $('target').setCustomValidity('');
+ $('compareError').textContent='';
  cancelReview();if(worker){worker.terminate();worker=null}
  if(e.target.id==='goal')evidenceLines=[];
  if(advice||e.target.id==='goal'||reviewed){advice=null;reviewed=true;$('ai').textContent='સ્થાનિક ગણતરી • સુધારેલી વિગતો'}
@@ -462,12 +502,12 @@ $('share').hidden=!navigator.canShare;
 if(new URLSearchParams(location.search).get('demo')==='family'){
  $('age').value='30';$('budget').value='3000';$('goal').value='family';
  $('pair').checked=true;$('wifeAge').value='28';$('wifePlan').value='term';
- storyList('first');userStory=true;update();
+ storyList('first');userStory=true;compared=true;update();openFlyers();
  say('જીવનસાથી • ઉદાહરણ માત્ર • નવી શરૂઆત માટે નવો ગ્રાહક દબાવો.');
  $('story').scrollIntoView({block:'start'});
 }
 
 if(new URLSearchParams(location.search).get('demo')==='retirement'){
  $('age').value='30';$('budget').value='2000';$('target').value='60';$('goal').value='retirement';
- update();say('નિવૃત્તિ • ઉદાહરણ માત્ર');$('bundle').scrollIntoView({block:'start'});
+ compared=true;update();openFlyers();say('નિવૃત્તિ • ઉદાહરણ માત્ર');$('bundle').scrollIntoView({block:'start'});
 }

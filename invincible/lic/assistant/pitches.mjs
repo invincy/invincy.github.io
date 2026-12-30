@@ -301,6 +301,7 @@ function choose(manual){
  el('pick').hidden=true;el('setup').hidden=false;
  el('mode').textContent=story[Number(guided)+(ui.value==='hi'?2:0)];
  el('fields').hidden=!rows.length;
+ el('edit').hidden=guided;
  el('goal-wrap').hidden=!guided||!!rows.length;
  el('age').disabled=el('term').disabled=!guided;
  if(rows.length){
@@ -319,7 +320,9 @@ function labels(){
  for(const [i,id] of ['narrated','guided'].entries()){
   const btn=el(id);
   btn.querySelector('b').textContent=U(story[i],story[2+i]);
-  btn.querySelector('small').textContent=i?U('Present yourself','खुद समझाएँ'):U('▶ Aoede','▶ Aoede');
+  btn.querySelector('small').textContent=i
+   ?rows.length?U('Edit age & premium years','उम्र और प्रीमियम अवधि बदलें'):U('Choose your scenario','अपना उदाहरण चुनें')
+   :U('▶ Aoede · Fixed example','▶ Aoede · तय उदाहरण');
   btn.querySelector('i').style.backgroundPosition=story[6+i*2]*20+'% '+story[7+i*2]*50+'%';
  }
  el('change').textContent=U('Change','बदलें');
@@ -410,6 +413,7 @@ el('switch').onclick=()=>{lang.value=lang.value==='hi'?'gu':'hi';language()};
 el('change').onclick=()=>{el('setup').hidden=true;el('pick').hidden=false};
 el('narrated').onclick=()=>choose(false);
 el('guided').onclick=()=>choose(true);
+el('edit').onclick=()=>choose(true);
 el('age').onchange=terms;
 el('term').onchange=el('goal').onchange=update;
 el('start').onclick=start;

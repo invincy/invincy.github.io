@@ -104,7 +104,7 @@ if(oldLink.searchParams.has('pitch')||oldLink.searchParams.has('plan')){
 <label class="airow"><input id="termRider" type="checkbox">Term Rider · વધારાનું જીવન કવર</label>
 <small>રાઇડર માટે પાત્રતા અને પ્રીમિયમ LIC પાસે તપાસો. ગણતરીમાં માત્ર મૂળ પ્લાન છે.</small>
 <button id="clearOptions" class="quiet" type="button">વધુ વિગતો સાફ કરો</button>
-</details><small id="filters" aria-live="polite"></small></form>
+</details><small id="filters" aria-live="polite"></small><p><button class="primary" type="submit">Compare plans →</button></p><p id="compareError" role="status"></p></form>
 </div>
 <div class="sheet"><label>ગ્રાહકનો પ્રશ્ન · વૈકલ્પિક<input id="question" placeholder="PWB, bonus, maturity…" maxlength="450"></label>
 <p id="answers" role="status"></p><button id="copyAnswer" class="quiet" hidden>જવાબ કૉપી કરો</button><small id="copyNote"></small>
@@ -119,15 +119,15 @@ if(oldLink.searchParams.has('pitch')||oldLink.searchParams.has('plan')){
 <a href="https://licpolicyadvisor.in/downloads/lic-bonus-rates-2026.pdf" target="_blank" rel="noopener">Bonus PDF</a> ·
 <a href="https://licsodho.in/lic-rates-2026" target="_blank" rel="noopener">Rate table</a> ·
 <a href="https://www.licindia.in/documents/20121/1244453/RiderEndorsement_PWB%2BRider-V04-withlogo.pdf/23833609-66a6-4204-cafe-567826cb1f08?t=1729681502430" target="_blank" rel="noopener">LIC PWB</a></details>
-<a href="?demo=family" target="_blank" rel="noopener">જીવનસાથી ડેમો ↗</a></div><section id="result" hidden>
-<h2>માસિક પ્રીમિયમનો અંદાજ</h2>
-<p id="range"></p><p id="summary"></p><div id="offers"></div>
+<a href="?demo=family" target="_blank" rel="noopener">જીવનસાથી ડેમો ↗</a></div></div><section id="result" hidden>
+<div id="comparisonStep"><button type="button" id="editDetails" class="quiet">← Edit details</button><h2 id="resultsHeading" tabindex="-1">માસિક પ્રીમિયમનો અંદાજ</h2><p><button type="button" id="openFlyers" class="primary">View flyers →</button></p>
+<div id="compareAi"></div><p id="range"></p><p id="summary"></p><div id="offers"></div>
 <details open><summary>શા માટે આ ક્રમ?</summary><ul id="comparison"></ul><small>જરૂરિયાત અને લક્ષ્ય પ્રમાણે +30% સુધીની સરખામણી. ઓછા પ્રીમિયમના વિકલ્પ પણ બતાવ્યા છે. બજેટથી વધુ હોય તો તમારી સંમતિ પછી જ આગળ વધો.</small></details>
 <aside id="ulip" hidden><a href="https://licindia.in/unit-linked-plans" target="_blank" rel="noopener">ULIP • LIC ↗</a>
 <p id="market"></p><p>માત્ર માહિતી • બજારનું જોખમ છે. વળતરની ખાતરી નથી. પ્રથમ 5 વર્ષ ઉપાડ નહીં. આ વિકલ્પ માટે ગણતરી કે ક્વોટ નથી.</p></aside>
 <p id="warning"></p><p id="reason"></p>
 <details><summary>ગણતરી અને ધારણાઓ</summary><p id="numbers"></p></details>
-<details id="bundle"><summary>એક કે વધુ પ્લાનના ફ્લાયર બનાવો</summary>
+</div><div id="flyerStep" hidden><button type="button" id="backToResults" class="quiet">← Comparison</button><h2 id="flyersHeading" tabindex="-1">Flyers</h2><details id="bundle"><summary>એક કે વધુ પ્લાનના ફ્લાયર બનાવો</summary>
 <small>અલગ વિકલ્પો • સંયુક્ત પૉલિસી નહીં. એક જ 771નો Regular અથવા Flexi વિકલ્પ પસંદ થાય છે.</small>
 <div class="row"><button id="suggest">સૂચવેલા</button><button id="allPlans">બધા ઉપલબ્ધ</button></div>
 <div id="planList"></div><p id="choiceText"></p><button id="copyPlans" class="quiet">સરખામણી કૉપી કરો</button><small id="copyPlansNote"></small>
@@ -158,6 +158,6 @@ if(oldLink.searchParams.has('pitch')||oldLink.searchParams.has('plan')){
 <label>ફ્લાયર ફોર્મેટ <select id="format"><option value="png">PNG</option><option value="jpg">JPG</option></select></label>
 <label id="check"><input type="checkbox" id="ok">મેં ઉંમર, બજેટ, લક્ષ્ય અને અંદાજ તપાસ્યાં છે. અંતિમ ક્વોટ LIC પાસેથી લેવો પડશે.</label>
 <div class="row"><a id="save" hidden class="primary" download>PNG ડાઉનલોડ</a><button id="share" disabled hidden>Share</button></div><p id="notice" role="status"></p>
-<img id="preview" hidden style="width:100%" alt="Save image"></div></section>
-</div><footer>ત્રણ કેલ્ક્યુલેટર પર આધારિત ઉદાહરણ • વ્યક્તિગત સલાહ કે અધિકૃત ક્વોટ નથી.<br><a href="../jeevan-lakshya/calculator.html?v=10">733 Calculator</a><a href="../bima-platinum/calculator.html">770 Calculator</a><a href="../jeevan-utsav/">771 Life Reserve</a><a href="../agent/">All plans</a></footer>
-</main><script type="module" src="interface.mjs?v=17"></script><script type="module" src="app.mjs?v=17"></script></body></html>
+<img id="preview" hidden style="width:100%" alt="Save image"></div></div></section>
+<footer>ત્રણ કેલ્ક્યુલેટર પર આધારિત ઉદાહરણ • વ્યક્તિગત સલાહ કે અધિકૃત ક્વોટ નથી.<br><a href="../jeevan-lakshya/calculator.html?v=10">733 Calculator</a><a href="../bima-platinum/calculator.html">770 Calculator</a><a href="../jeevan-utsav/">771 Life Reserve</a><a href="../agent/">All plans</a></footer>
+</main><script type="module" src="interface.mjs?v=17"></script><script type="module" src="app.mjs?v=18"></script></body></html>
