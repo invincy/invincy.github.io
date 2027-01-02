@@ -1397,3 +1397,31 @@ body.lic-scene-controls[data-lic-plan="733"] #stageContainer[data-flow-step="con
 @media(prefers-reduced-motion:reduce){#configurationPanel .customizer-box{animation:none}}
 #goalChoices .goal-card-btn :is(img,span){pointer-events:none}
 [data-flow-step="configure"] :is(#goalChoices,#scene1,#goalHint){display:none}
+
+/* Compact Plan 733 setup. Allow natural scrolling for a keyboard, larger text or expanded details. */
+@media(max-width:650px) and (orientation:portrait){
+ body.lic-setup-open #configurationPanel{padding:max(6px,env(safe-area-inset-top)) 14px max(8px,env(safe-area-inset-bottom))!important;box-sizing:border-box}
+ #configurationPanel .lic-setup-bar{margin:0}
+ #configurationPanel #scene5{display:block!important;margin:0!important}
+ #configurationPanel .setup-heading h2{font-size:21px!important;margin:4px 0 8px!important}
+ #configurationPanel .lic-setup-age{display:grid;grid-template-columns:1.35fr 1fr;gap:4px 10px;align-items:end;margin-bottom:8px}
+ #configurationPanel .lic-age-tabs{margin:0;padding:2px}
+ #configurationPanel .lic-age-tabs button{min-height:40px;padding:2px;font-size:13px}
+ #configurationPanel .lic-setup-hint{grid-column:1/-1;margin:0;font-size:12px;line-height:1.3}
+ #configurationPanel .lic-setup-grid{gap:8px 10px}
+ #configurationPanel .lic-setup-field{font-size:13px!important;gap:2px!important}
+ #configurationPanel #lakshyaSetupFields :is(input,select){height:44px;min-height:44px;padding:6px 7px}
+ body.lic-setup-open #configurationPanel .setup-quote{grid-template-columns:1fr auto;align-items:center;gap:3px 8px;margin:10px 0 0;padding:8px 10px;border-radius:12px;background:#e9f1ff!important}
+ #configurationPanel .setup-quote strong{font-size:21px;line-height:1.2;margin:0}
+ #configurationPanel .setup-quote small{grid-column:1/-1;line-height:1.32}
+ body.lic-setup-open #configurationPanel #setupEstimate{font-size:13px;font-weight:600;color:#143866!important}
+ #configurationPanel .lic-setup-advanced{margin:0}
+ #configurationPanel .lic-setup-advanced summary{padding:10px 2px}
+ #configurationPanel #openPreviewBtn{margin:0;min-height:46px;padding:8px}
+}
+@media(max-width:650px) and (orientation:portrait) and (max-height:620px){
+ #configurationPanel .setup-heading h2{font-size:18px!important;margin:0 0 4px!important}
+ #configurationPanel .lic-setup-grid{row-gap:4px}
+ #configurationPanel .lic-setup-age{margin-bottom:4px}
+ body.lic-setup-open #configurationPanel .setup-quote{margin-top:6px;padding:5px 7px;row-gap:1px}
+}

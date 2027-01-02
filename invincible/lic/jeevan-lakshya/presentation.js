@@ -336,8 +336,8 @@ if(COMPOSITION_EXPORT){
 
 setupController=globalThis.LICPlanSetup.mount($('lakshyaSetupFields'),{profile:{age,ppt:term-3,term,bsa:sa,basis:'cover',budget:computePlan({age,term,sumAssured:sa}).annual??0},minAge:18,maxAge:50,
  ids:{age:'profileAge',term:'profileTerm',ppt:'profilePpt',bsa:'profileCover'},
- fields:p=>[{key:'ppt',label:'Premium Paying Term (PPT)',numeric:true,options:eligibleTerms(p.age).map(t=>t-3)},{key:'basis',label:'Choose by',options:[['cover','Sum assured'],['budget','Annual budget']]},
- {key:'budget',label:'Yearly base budget (₹)',min:1,step:1,hidden:p.basis!=='budget'},
+ fields:p=>[{key:'ppt',label:'Pay for (PPT)',numeric:true,options:eligibleTerms(p.age).map(t=>t-3)},{key:'basis',label:'Choose by',options:[['cover','Sum assured'],['budget','Annual budget']]},
+ {key:'budget',label:'Yearly budget (₹)',min:1,step:1,hidden:p.basis!=='budget'},
  {key:'bsa',hidden:p.basis==='budget',label:'Sum Assured (₹)',min:200000,max:1000000000,step:p.bsa<=400000?10000:50000},{key:'term',label:'Policy term',numeric:true,options:eligibleTerms(p.age)}],
  normalize(p,key){if(key==='ppt')p.term=p.ppt+3;const valid=eligibleTerms(p.age);if(!valid.includes(p.term))p.term=valid.at(-1);p.ppt=p.term-3;
   if(key==='basis'&&p.basis==='budget'){

@@ -53,13 +53,25 @@ if (controls) {
     }
   });
   if ('serviceWorker' in navigator) {
+    const manual = controls.querySelector('[data-check-app]');
     const showUpdate = () => {
+      if (manual) {
+        manual.hidden = Boolean(registration?.waiting);
+        if (registration?.waiting) say('New LIC version available. Save open work before updating.');
+      }
       update.hidden = !registration?.waiting;
     };
     const watch = (worker) => {
       worker?.addEventListener('statechange', () => {
         if (worker.state === 'installed') setTimeout(showUpdate, 0);
-        if (worker.state === 'activated' && !replacing) showUpdate();
+        if (worker.state === 'activated' && !replacing) {
+          if (manual) say('');
+          showUpdate();
+        }
+        if (manual && worker.state === 'redundant') {
+          showUpdate();
+          if (!registration.waiting) say('Update did not finish. Check again when online.');
+        }
       });
     };
     async function check(force = false) {
@@ -72,8 +84,27 @@ if (controls) {
         /* Offline or a deployment in progress. Retry next time. */
       }
     }
+    manual?.addEventListener('click', async () => {
+      if (!navigator.onLine) return say('Connect to the internet to check for updates.');
+      manual.disabled = true;
+      say('Checking for updates…');
+      try {
+        await registration.update();
+        showUpdate();
+        if (!registration.waiting) say(registration.installing ? 'Downloading update…' : 'No pending update.');
+      } catch {
+        say('Could not check for updates. Please retry.');
+      } finally {
+        manual.disabled = false;
+      }
+    });
     navigator.serviceWorker.addEventListener('controllerchange', () => {
-      if (replacing) location.reload();
+      if (replacing && manual) {
+        replacing = false;
+        const fresh = new URL(location.href);
+        fresh.searchParams.set('rev', String(Date.now()));
+        location.replace(fresh.href);
+      } else if (replacing) location.reload();
       else if (registration?.active) showUpdate();
     });
     update.addEventListener('click', async () => {
