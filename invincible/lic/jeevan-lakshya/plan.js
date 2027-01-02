@@ -44,7 +44,7 @@ function render(){
   }catch(error){$('#profileError').textContent=error.message;$('#profileError').hidden=false;$('#results').hidden=true;$('#benefitGrid').hidden=true;}
 }
 $('#referenceRate').onchange=()=>{if(!$('#referenceRate').checked)$('#bonusRate').value=0;render()};
-if(shareView.shared){$('#referenceRate').checked=false;$('#rateChoice').hidden=true;}
+if(shareView.shared)$('#rateChoice').hidden=true;
 $('#profileForm').addEventListener('submit',e=>e.preventDefault());
 $('#customerAge').addEventListener('input',()=>{terms();render();});
 ['policyTerm','targetSumAssured','customerName','childGoal','bonusRate','fabRate'].forEach(id=>$('#'+id).addEventListener('input',render));

@@ -1,4 +1,4 @@
-import {eligibleTerms,computePlan} from './benefits.mjs?v=2';
+import {eligibleTerms,computePlan,estimate733,coverForAnnualBudget} from './benefits.mjs?v=11';
 import {createNarrator} from './narration.mjs?v=26';
 import {getPlan,sharingFor} from '../shared/plans.mjs';
 const COMPOSITION_EXPORT=new URLSearchParams(location.search).get('render')==='video'&&window.parent!==window&&(()=>{try{return window.parent.location.origin===window.location.origin;}catch{return false;}})();
@@ -22,7 +22,7 @@ const copy={
  details:['Plan 733','Explore the <span class="gold">details</span>','તમારા પરિવાર માટે આયોજન કરો','Review the assumptions and full cash-flow calculation.']
 };
 let setupController=null;
-let state='configure',age=30,term=25,sa=200000,goal='Education';
+let state='configure',age=30,term=25,sa=900000,goal='Education';
 if(shareView.result){const r=shareView.result;age=r.age;term=r.term;sa=r.sa;goal=r.goal;}
 if(!shareView.shared){
  const preset=new URLSearchParams(location.search);
@@ -108,7 +108,7 @@ function control(){
  toggle.setAttribute('aria-pressed',String(!paused));
  stage.dataset.sequenceReady=String(ready);stage.dataset.paused=String(paused);
 }
-function model(){return computePlan({age,term,sumAssured:sa});}
+function model(){return estimate733({age,term,sumAssured:sa});}
 function quote(){
  if(setupController&&!setupController.getResult())return null;
  const valid=eligibleTerms(age);
@@ -124,7 +124,15 @@ function quote(){
  $('setupBasis').textContent=p.premiumStatus==='brochure'?'Brochure sample · yearly premium':p.annual===null?'Premium unavailable':'Indicative base premium · confirm with LIC';
  $('setupError').textContent=p.annual===null?'Premium is unavailable for this age and term. Choose another combination.':'';
  $('openPreviewBtn').disabled=p.annual===null;
- $('previewPremium').textContent=money(p.annual);$('premiumBasis').textContent=p.premiumStatus==='brochure'?'Brochure sample':p.annual===null?'LIC quote required':'Indicative · confirm with LIC';$('previewTerm').textContent='Pay '+p.ppt+' years · policy term '+p.term+' years';$('previewMaturity').textContent=shortMoney(p.guaranteedMaturity);$('previewMaturity').setAttribute('aria-label',money(p.guaranteedMaturity));$('incomeAmount').textContent=money(p.annualIncome)+' / year';$('deathMaturityAmount').textContent=shortMoney(p.deathMaturity);$('deathMaturityAmount').setAttribute('aria-label',money(p.deathMaturity));$('riderAmount').textContent=money(sa);$('riderScenarioAmount').textContent=money(sa)+' cover · equal to BSA';const url=shareView.shared?sharing.url(shareView.result,'calculator.html'):'calculator.html?'+new URLSearchParams({age,term,sa,goal});document.querySelectorAll('a[href^="calculator.html"]').forEach(a=>a.href=url);
+ $('previewPremium').textContent=money(p.annual);$('premiumBasis').textContent=p.premiumStatus==='brochure'?'Brochure sample':p.annual===null?'LIC quote required':'Indicative · confirm with LIC';$('previewTerm').textContent='Pay '+p.ppt+' years · policy term '+p.term+' years';
+ const split=money(p.guaranteedMaturity)+' guaranteed + '+money(p.bonus)+' assumed bonus';
+ $('setupEstimate').textContent='Estimated maturity at age '+(age+term)+': '+money(p.illustratedMaturity)+' · '+split;
+ $('previewMaturity').textContent=shortMoney(p.illustratedMaturity);
+ $('previewMaturity').setAttribute('aria-label',money(p.illustratedMaturity)+' estimated');
+ $('previewSplit').textContent=money(p.guaranteedMaturity)+' guaranteed';
+ $('previewBonus').textContent='+ '+money(p.bonus)+' assumed';
+ $('previewBonusNote').textContent='Assumes ₹'+p.bonusRate+' per ₹1,000 each year for '+term+' years. Bonuses are not guaranteed. No final bonus assumed.';
+ $('incomeAmount').textContent=money(p.annualIncome)+' / year';$('deathMaturityAmount').textContent=shortMoney(p.deathMaturity);$('deathMaturityAmount').setAttribute('aria-label',money(p.deathMaturity));$('riderAmount').textContent=money(sa);$('riderScenarioAmount').textContent=money(sa)+' cover · equal to BSA';const url=shareView.shared?sharing.url(shareView.result,'calculator.html'):'calculator.html?'+new URLSearchParams({age,term,sa,goal});document.querySelectorAll('a[href^="calculator.html"]').forEach(a=>a.href=url);
  return p.annual===null?null:p;
 }
 function reveal(id){
@@ -326,12 +334,23 @@ if(COMPOSITION_EXPORT){
  },seek(seconds,duration){const target=seconds*1000;let next;while((next=compositionQueue.filter(t=>t.at<=target).sort((a,b)=>a.at-b.at)[0])){compositionQueue=compositionQueue.filter(t=>t!==next);compositionTime=next.at;next.fn();}compositionTime=target;for(const a of stage.getAnimations({subtree:true})){a.pause();a.currentTime=seconds*1000;}if(state==='protection'&&benefitIndex===2)syncIncome(seconds,duration);},stop:cancelSequence};
 }
 
-setupController=globalThis.LICPlanSetup.mount($('lakshyaSetupFields'),{profile:{age,ppt:term-3,term,bsa:sa},minAge:18,maxAge:50,
+setupController=globalThis.LICPlanSetup.mount($('lakshyaSetupFields'),{profile:{age,ppt:term-3,term,bsa:sa,basis:'cover',budget:computePlan({age,term,sumAssured:sa}).annual??0},minAge:18,maxAge:50,
  ids:{age:'profileAge',term:'profileTerm',ppt:'profilePpt',bsa:'profileCover'},
- fields:p=>[{key:'ppt',label:'Premium Paying Term (PPT)',numeric:true,options:eligibleTerms(p.age).map(t=>t-3)},{key:'bsa',label:'Sum Assured (₹)',min:200000,max:1000000000,step:p.bsa<=400000?10000:50000},{key:'term',label:'Policy term',numeric:true,options:eligibleTerms(p.age)}],
- normalize(p,key){if(key==='ppt')p.term=p.ppt+3;const valid=eligibleTerms(p.age);if(!valid.includes(p.term))p.term=valid.at(-1);p.ppt=p.term-3;return p;},
- validate:p=>{const r=computePlan({age:p.age,term:p.term,sumAssured:p.bsa});if(r.annual===null)throw Error('Premium unavailable for this combination.');return r;},
- onChange(result,p,error){age=p.age;term=p.term;sa=p.bsa;$('openPreviewBtn').disabled=!result;$('setupError').textContent=error;if(result)quote();else{$('setupPremium').textContent='—';$('setupTerm').textContent='';$('setupBasis').textContent='';}}
+ fields:p=>[{key:'ppt',label:'Premium Paying Term (PPT)',numeric:true,options:eligibleTerms(p.age).map(t=>t-3)},{key:'basis',label:'Choose by',options:[['cover','Sum assured'],['budget','Annual budget']]},
+ {key:'budget',label:'Yearly base budget (₹)',min:1,step:1,hidden:p.basis!=='budget'},
+ {key:'bsa',hidden:p.basis==='budget',label:'Sum Assured (₹)',min:200000,max:1000000000,step:p.bsa<=400000?10000:50000},{key:'term',label:'Policy term',numeric:true,options:eligibleTerms(p.age)}],
+ normalize(p,key){if(key==='ppt')p.term=p.ppt+3;const valid=eligibleTerms(p.age);if(!valid.includes(p.term))p.term=valid.at(-1);p.ppt=p.term-3;
+  if(key==='basis'&&p.basis==='budget'){
+   try{p.budget=computePlan({age:p.age,term:p.term,sumAssured:p.bsa}).annual??0;}catch{p.budget=0;}
+  }
+  if(p.basis==='budget'){
+   try{p.bsa=coverForAnnualBudget(p.age,p.term,p.budget);}catch{p.bsa=0;}
+  }
+  return p;},
+ validate:p=>{
+  if(p.basis==='budget'&&!p.bsa)coverForAnnualBudget(p.age,p.term,p.budget);
+  const r=computePlan({age:p.age,term:p.term,sumAssured:p.bsa});if(r.annual===null)throw Error('Premium unavailable for this combination.');return r;},
+ onChange(result,p,error){age=p.age;term=p.term;sa=p.bsa;$('openPreviewBtn').disabled=!result;$('setupError').textContent=error;if(result)quote();else{$('setupEstimate').textContent='';$('setupPremium').textContent='—';$('setupTerm').textContent='';$('setupBasis').textContent='';}}
 });
 
 if(shareView.shared)$('configurationPanel').querySelectorAll('input,select').forEach(input=>input.disabled=true);

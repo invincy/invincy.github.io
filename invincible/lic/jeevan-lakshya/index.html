@@ -179,7 +179,7 @@
   <div class="lic-setup-bar" data-plan-share-header><a class="lic-setup-back" href="../agent/">← LIC Plans</a></div><div id="scene5" class="customizer-box">
     <div class="setup-heading"><span>LIC Jeevan Lakshya</span><h2 id="setupTitle" tabindex="-1">Plan details</h2></div>
     <div id="lakshyaSetupFields"></div>
-    <div class="setup-quote" aria-live="polite"><span>Annual base premium</span><strong id="setupPremium"></strong><small id="setupTerm"></small><small id="setupBasis"></small></div>
+    <div class="setup-quote" aria-live="polite"><span>Annual base premium</span><strong id="setupPremium"></strong><small id="setupTerm"></small><small id="setupEstimate"></small><small id="setupBasis"></small></div>
     <p id="setupError" class="setup-error" role="alert"></p>
     <details class="lic-setup-advanced"><summary>Rider information</summary><div class="rider-scenario"><b>Term Rider scenario</b><small id="riderScenarioAmount"></small><small>Rider premium quoted separately.</small></div></details>
   </div>
@@ -188,7 +188,7 @@
 <section id="previewPanel" class="preview-panel" hidden aria-label="Premium and maturity">
   <span id="paymentMotion" class="money-flow" hidden aria-label="Premium moves from the parent into Plan 733"><svg class="money-route" aria-hidden="true"><path class="flow-line"/><path class="flow-arrow"/></svg><img class="money-packet" src="assets/premium-notes.svg" alt=""></span>
   <div id="premiumPill" class="flow-glass premium-pill"><span>Annual base premium</span><strong id="previewPremium"></strong><small id="previewTerm"></small><small id="premiumBasis"></small><small>Rider premium quoted separately</small></div>
-  <div id="maturityPill" class="flow-glass maturity-pill" hidden aria-describedby="previewBonusNote"><span>Maturity</span><strong id="previewMaturity"></strong><small>+ declared bonuses<sup>2</sup></small></div>
+  <div id="maturityPill" class="flow-glass maturity-pill" hidden aria-describedby="previewBonusNote"><span>Estimated maturity</span><strong id="previewMaturity"></strong><small id="previewSplit"></small><br><small id="previewBonus"></small></div>
   <div id="maturityMoney" class="money-flow" hidden aria-label="Maturity moves from the gold coin to the family"><svg class="money-route" aria-hidden="true"><path class="flow-line"/><path class="flow-arrow"/></svg><img class="money-packet" src="assets/maturity-stack.svg" alt=""></div>
   <p id="maturityMessage" lang="hi" hidden><span lang="en">Policy term</span> पूरी होने पर मिलता है <span lang="en">Basic Sum Assured</span>, साथ में <span lang="en">LIC</span> के घोषित <span lang="en">bonuses</span>।</p>
   <small id="previewBonusNote" class="pitch-footnote" hidden><sup>2</sup> Declared LIC bonuses vest. Future rates and amounts depend on LIC declarations. Final Additional Bonus applies if declared.</small>
@@ -268,6 +268,6 @@
 </div><!-- /.app-viewport-wrapper -->
 
 <script type="module">if(new URLSearchParams(location.search).get("view")!=="shared")import("../../site-nav.js?v=7");</script>
-<script type="module" src="presentation.js?v=36"></script>
+<script type="module" src="presentation.js?v=37"></script>
 <script src="../shared/sharing.js?v=1"></script><script src="../shared/video-tools.js?v=1"></script><script type="module" src="../shared/share-dialog.mjs?v=11"></script></body>
 </html>

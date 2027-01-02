@@ -81,3 +81,21 @@ export function estimate733(profile){
  const bonusRate=reference733(profile.term,profile.sumAssured);
  return {...computePlan({...profile,bonusRate,fabRate:0}),bonusRate,bonusFY:'2025–26'};
 }
+
+// Search each rebate band separately. A larger BSA can cost less at a threshold.
+export function coverForAnnualBudget(age,term,budget){
+ if(!Number.isSafeInteger(budget)||budget<1)throw RangeError('Enter an annual budget in whole rupees.');
+ const premium=sumAssured=>computePlan({age,term,sumAssured}).annual;
+ const minimum=premium(200000);
+ if(minimum===null)throw RangeError('Premium unavailable for this age and term.');
+ for(const [start,end,step] of [[1000000,1e9,50000],[500000,950000,50000],[450000,450000,50000],[200000,400000,10000]]){
+  let lo=0,hi=(end-start)/step;
+  while(lo<=hi){
+   const mid=Math.floor((lo+hi)/2);
+   if(premium(start+mid*step)<=budget)lo=mid+1;
+   else hi=mid-1;
+  }
+  if(hi>=0)return start+hi*step;
+ }
+ throw RangeError('Minimum annual base premium is ₹'+minimum.toLocaleString('en-IN')+'.');
+}
